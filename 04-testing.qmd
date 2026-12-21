@@ -1,0 +1,266 @@
+# Testing compositions: groups, ANOVA and regression {#sec-testing}
+
+```{r}
+#| include: false
+library(compcore)
+has_comp_effect <- exists("comp_effect")
+```
+
+On ilr coordinates a composition is an ordinary multivariate response, so
+the t-test, ANOVA and regression all become one model, `lm(Z ~ x)`, with
+one joint test per term. Base R does this already. Each test below follows
+the same three steps: transform, test jointly, then translate the
+coefficients back to parts.
+
+::: {.callout-note}
+`comp_effect()` is not in the released compcore yet. Until it is, the
+chunks that call it show code without output.
+:::
+
+## A design with a known answer
+
+A diet study: 150 mice, three diets, both sexes, ages 3 to 24 months. The
+planted effects are on the log amounts. The western diet raises
+neutrophils and lowers lymphocytes, the keto diet raises monocytes, and
+with each month of age neutrophils rise and lymphocytes fall. Sex does
+nothing.
+
+```{r design}
+set.seed(1)
+n <- 150
+diets <- c("control", "western", "keto")
+mice <- data.frame(diet = factor(rep(diets, each = n / 3), levels = diets),
+                   sex = sample(c("F", "M"), n, replace = TRUE),
+                   age = runif(n, 3, 24))
+
+shift <- rbind(dietwestern = c(neut = 0.25, lymph = -0.15, mono = 0, eos = 0),
+               dietketo = c(0, 0, 0.25, 0),
+               age = c(0.01, -0.02, 0, 0))
+X <- model.matrix(~ diet + age, mice)[, rownames(shift)]
+baseline <- log(c(neut = 50, lymph = 30, mono = 15, eos = 5))
+noise <- matrix(rnorm(4 * n, sd = 0.3), n)
+amounts <- exp(sweep(X %*% shift, 2, baseline, "+") + noise)
+
+props <- closure(amounts)
+Psi <- comp_ilr_basis(4, parts = colnames(props))
+Z <- comp_ilr(props, Psi)
+```
+
+Proportions cannot show which amounts moved, only how the parts moved
+relative to one another. The recoverable truth is therefore the planted
+shift on the clr scale, with the mean over parts removed:
+
+```{r truth}
+truth <- shift - rowMeans(shift)
+round(truth, 3)
+```
+
+## Two groups {#sec-two-groups}
+
+The multivariate t-test is Hotelling's T-squared. Fit the coordinates on
+the group and ask for the joint test:
+
+```{r two-groups}
+two <- mice$diet != "keto"
+fit2 <- lm(Z[two, ] ~ diet, data = droplevels(mice[two, ]))
+anova(fit2, test = "Hotelling-Lawley")
+```
+
+The test has `D - 1 = 3` numerator degrees of freedom, one per coordinate.
+With two groups, the four statistics R offers (Pillai, Wilks,
+Hotelling-Lawley and Roy) all give this same exact p-value.
+
+The `dietwestern` row of the coefficients is the difference between the
+groups in ilr units. Multiplying by the basis gives clr effects, and
+inverting the transform gives each group's centre as proportions:
+
+```{r two-groups-back}
+b <- coef(fit2)
+round(rbind(estimate = drop(Psi %*% b["dietwestern", ]),
+            planted = truth["dietwestern", ]), 3)
+
+centres <- comp_ilr_inv(rbind(b["(Intercept)", ], colSums(b)), Psi)
+rownames(centres) <- c("control", "western")
+round(rbind(centres, change = centres["western", ] - centres["control", ]), 3)
+```
+
+These centres are geometric means closed to one, which differ a little
+from the averages of the raw proportions.
+
+`comp_effect()` (@sec-comp-effect) does the same translation and adds
+standard errors. It needs the covariance of the coefficients across
+coordinates. `vcov()` of a multivariate `lm` holds every term for every
+coordinate, with rows named `z1:dietwestern`, `z2:dietwestern` and so on,
+so pick out one term by name:
+
+```{r term-vcov}
+term_vcov <- function(fit, term) {
+  i <- paste0(colnames(coef(fit)), ":", term)
+  vcov(fit)[i, i]
+}
+round(term_vcov(fit2, "dietwestern"), 5)
+```
+
+```{r two-groups-effect}
+#| eval: !expr has_comp_effect
+comp_effect(b["dietwestern", ], term_vcov(fit2, "dietwestern"), Psi,
+            ref = centres["control", ])
+```
+
+::: {.callout-warning}
+## Fit with `lm()`, not `manova()`
+`manova()` gives the same tests, but `vcov()` of a `manova` fit returns a
+matrix of the wrong size, without a warning. Use `lm()` when the
+coefficients will be back-transformed.
+:::
+
+## The basis does not matter
+
+Rotate the basis and test again. The p-values for single coordinates
+change, because each coordinate is now a different log-contrast. The joint
+p-value does not.
+
+```{r invariance}
+Q <- qr.Q(qr(matrix(rnorm(9), 3)))
+Psi2 <- comp_ilr_basis(4, rotation = Q, parts = colnames(props))
+fit2_rot <- lm(comp_ilr(props, Psi2)[two, ] ~ diet,
+               data = droplevels(mice[two, ]))
+
+p_values <- function(fit) {
+  each <- sapply(summary(fit), function(s) s$coefficients["dietwestern", 4])
+  c(setNames(each, c("z1", "z2", "z3")), joint = anova(fit)["diet", "Pr(>F)"])
+}
+signif(rbind(pivot = p_values(fit2), rotated = p_values(fit2_rot)), 3)
+```
+
+Report the joint test. Coordinate p-values are worth reporting only for a
+basis chosen in advance for its meaning.
+
+::: {.callout-tip}
+## Cross-check with the compositions package
+The `compositions` package has its own classes and a different default
+basis, so its coordinates won't match the ones here. The joint p-value
+does:
+
+```{r compositions}
+Zc <- unclass(compositions::ilr(compositions::acomp(props)))
+fit_c <- lm(Zc[two, ] ~ diet, data = droplevels(mice[two, ]))
+c(compcore = anova(fit2)["diet", "Pr(>F)"],
+  compositions = anova(fit_c)["diet", "Pr(>F)"])
+```
+:::
+
+## Several groups: ANOVA
+
+With three diets the model is the same and the diet term has two rows of
+coefficients, each against control:
+
+```{r anova}
+fit3 <- lm(Z ~ diet, data = mice)
+anova(fit3, test = "Pillai")
+```
+
+With more than two groups the four statistics no longer agree exactly.
+Pillai's trace is R's default and the most robust of them when the groups
+differ in spread.
+
+A small p-value says that some diet differs. The coefficients say which
+and how:
+
+```{r anova-back}
+diet_terms <- c("dietwestern", "dietketo")
+round(coef(fit3)[diet_terms, ] %*% t(Psi), 3)
+round(truth[diet_terms, ], 3)
+```
+
+`comp_effect()` takes both rows at once, with their covariances stacked in
+an array:
+
+```{r anova-effect}
+#| eval: !expr has_comp_effect
+V <- sapply(diet_terms, function(term) term_vcov(fit3, term),
+            simplify = "array")
+control <- comp_ilr_inv(rbind(coef(fit3)["(Intercept)", ]), Psi)
+eff <- comp_effect(coef(fit3)[diet_terms, ], V, Psi, ref = control)
+round(eff$prop, 3)
+round(eff$prop_se, 3)
+```
+
+To compare western with keto directly, make one of them the reference with
+`relevel()` and refit.
+
+## Regression
+
+Continuous predictors and covariates go in the same formula:
+
+```{r regression}
+fit <- lm(Z ~ sex + age + diet, data = mice)
+anova(fit)
+```
+
+`anova()` on one model tests terms in the order they were written, each
+adjusted only for those before it. To test a term adjusted for all the
+others, compare the models with and without it:
+
+```{r drop-term}
+anova(fit, update(fit, . ~ . - age))
+```
+
+The age coefficient is per month. Multiply by 12 for the effect of a year:
+
+```{r regression-back}
+round(12 * rbind(estimate = drop(Psi %*% coef(fit)["age", ]),
+                 planted = truth["age", ]), 3)
+```
+
+Both planted directions are recovered. The neutrophil estimate is about two
+standard errors above its planted value, an ordinary miss for one of
+several estimates.
+
+In `comp_effect()` a year is `dose = 12`. With `ref = props`, the proportion
+change is for a mouse at the centre of the data:
+
+```{r regression-effect}
+#| eval: !expr has_comp_effect
+year <- comp_effect(coef(fit)["age", ], term_vcov(fit, "age"), Psi,
+                    ref = props, dose = 12)
+round(rbind(change = year$prop[1, ], se = year$prop_se[1, ]), 3)
+round(rbind(logratio = year$logratio[1, ], se = year$logratio_se[1, ]), 3)
+```
+
+The change in proportion depends on where the mouse starts; the log-ratio
+effects do not.
+
+## Small samples
+
+`comp_effect()` also prints a Wald p-value. It treats the residual
+covariance as known, which suits a GWAS with thousands of individuals but
+not a small experiment. For two groups its true false-positive rate at a
+nominal 0.05 can be worked out exactly:
+
+```{r small-n}
+k <- 3                         # coordinates
+per_group <- c(5, 10, 20, 50, 500)
+df <- 2 * per_group - 2        # residual degrees of freedom
+wald_fpr <- pf(qchisq(0.95, k) * (df - k + 1) / (df * k), k, df - k + 1,
+               lower.tail = FALSE)
+setNames(round(wald_fpr, 3), paste("n =", per_group))
+```
+
+Take the p-value from `anova()`, and use `comp_effect()` for the effects.
+
+The joint test also needs at least as many residual degrees of freedom as
+coordinates, so many parts and few animals is a hard limit. Merge rare
+parts first if necessary. All of these tests assume independent
+individuals with a common residual covariance. Littermates, inbred strains
+and pedigrees break the first assumption, and the next chapters deal with
+them.
+
+## Exercises {.unnumbered}
+
+1. Set every entry of `shift` to zero and repeat the two-group test 1,000
+   times with new noise. What share of p-values fall below 0.05?
+2. Run `t.test()` on each raw proportion for western against control. Which
+   parts look different, and which of them had a planted shift?
+3. Add a `diet:age` interaction to the regression. Which rows of `vcov()`
+   would you need to back-transform it?
