@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; 02-what-is-compositional – Quantitative genetics of compositional traits</title>
+<title>2&nbsp; What makes a trait compositional – Quantitative genetics of compositional traits</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -89,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-preface.html">Foundations</a></li><li class="breadcrumb-item"><a href="./02-what-is-compositional.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">02-what-is-compositional</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-preface.html">Foundations</a></li><li class="breadcrumb-item"><a href="./02-what-is-compositional.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What makes a trait compositional</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -138,7 +173,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-what-is-compositional.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">02-what-is-compositional</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What makes a trait compositional</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -290,15 +325,24 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#compositional-traits" id="toc-compositional-traits" class="nav-link active" data-scroll-target="#compositional-traits"><span class="header-section-number">2.1</span> Compositional traits</a></li>
+  <li><a href="#correlations-from-closure" id="toc-correlations-from-closure" class="nav-link" data-scroll-target="#correlations-from-closure"><span class="header-section-number">2.2</span> Correlations from closure</a></li>
+  <li><a href="#log-ratios" id="toc-log-ratios" class="nav-link" data-scroll-target="#log-ratios"><span class="header-section-number">2.3</span> Log-ratios</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-preface.html">Foundations</a></li><li class="breadcrumb-item"><a href="./02-what-is-compositional.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">02-what-is-compositional</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-preface.html">Foundations</a></li><li class="breadcrumb-item"><a href="./02-what-is-compositional.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What makes a trait compositional</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">02-what-is-compositional</span></h1>
+<h1 class="title"><span id="sec-compositional" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What makes a trait compositional</span></span></h1>
 </div>
 
 
@@ -315,8 +359,71 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="compositional-traits" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="compositional-traits"><span class="header-section-number">2.1</span> Compositional traits</h2>
+<p>A trait is compositional when it is made of parts of a whole and only the relative sizes of the parts carry information. Cell-type proportions from a blood differential or from deconvolved expression, body composition, milk components, microbiome relative abundances and time budgets are all examples. Whether they arrive as proportions, percentages or counts, the total is either fixed by design (100%, 24 hours) or uninformative (how many cells were counted, how deeply a sample was sequenced).</p>
+<p>Because the total is fixed, the parts cannot vary on their own. That constraint, closure, is behind every problem below.</p>
+</section>
+<section id="correlations-from-closure" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="correlations-from-closure"><span class="header-section-number">2.2</span> Correlations from closure</h2>
+<p>Take four parts whose absolute amounts vary independently, then express each individual’s amounts as shares of its total, which is all a blood smear or a sequencing run shows.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>amounts <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">neut =</span> <span class="fu">rlnorm</span>(n, <span class="fu">log</span>(<span class="dv">50</span>), <span class="fl">0.4</span>),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">lymph =</span> <span class="fu">rlnorm</span>(n, <span class="fu">log</span>(<span class="dv">30</span>), <span class="fl">0.4</span>),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                 <span class="at">mono =</span> <span class="fu">rlnorm</span>(n, <span class="fu">log</span>(<span class="dv">15</span>), <span class="fl">0.4</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">eos =</span> <span class="fu">rlnorm</span>(n, <span class="fu">log</span>(<span class="dv">5</span>), <span class="fl">0.4</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>props <span class="ot">&lt;-</span> <span class="fu">closure</span>(amounts)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(amounts), <span class="dv">2</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        neut lymph mono   eos</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; neut   1.00 -0.01 0.03  0.00</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; lymph -0.01  1.00 0.00 -0.02</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; mono   0.03  0.00 1.00  0.01</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; eos    0.00 -0.02 0.01  1.00</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(props), <span class="dv">2</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        neut lymph  mono   eos</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; neut   1.00 -0.80 -0.44 -0.27</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; lymph -0.80  1.00 -0.13 -0.01</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; mono  -0.44 -0.13  1.00  0.12</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; eos   -0.27 -0.01  0.12  1.00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The proportions are correlated, mostly negatively, although the amounts are independent. Neutrophils make up half the total, so when they go up every other share goes down. These correlations come from the arithmetic of closure, not from biology, and the same happens to genetic correlations between proportions (Section 6).</p>
+<p>Correlations between proportions also depend on which other parts were measured. Drop eosinophils and close the remaining three parts again:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sub <span class="ot">&lt;-</span> <span class="fu">closure</span>(props[, <span class="fu">c</span>(<span class="st">"neut"</span>, <span class="st">"lymph"</span>, <span class="st">"mono"</span>)])</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">four_parts =</span> <span class="fu">cor</span>(props[, <span class="st">"lymph"</span>], props[, <span class="st">"mono"</span>]),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">three_parts =</span> <span class="fu">cor</span>(sub[, <span class="st">"lymph"</span>], sub[, <span class="st">"mono"</span>])), <span class="dv">3</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  four_parts three_parts </span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      -0.130      -0.115</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The lymphocyte-monocyte correlation changed though nothing about those two cell types did. A method whose answer about two parts depends on which other parts were measured is subcompositionally incoherent, and studies that measured different sets of parts cannot be compared on that scale.</p>
+</section>
+<section id="log-ratios" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="log-ratios"><span class="header-section-number">2.3</span> Log-ratios</h2>
+<p>The ratio of two parts does not depend on the total, so it is the same in amounts, proportions, percentages or any subcomposition:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>i <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(<span class="at">amounts =</span> amounts[i, <span class="st">"lymph"</span>] <span class="sc">/</span> amounts[i, <span class="st">"mono"</span>],</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>      <span class="at">proportions =</span> props[i, <span class="st">"lymph"</span>] <span class="sc">/</span> props[i, <span class="st">"mono"</span>],</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>      <span class="at">subcomposition =</span> sub[i, <span class="st">"lymph"</span>] <span class="sc">/</span> sub[i, <span class="st">"mono"</span>])</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       amounts proportions subcomposition</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,] 1.504304    1.504304       1.504304</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,] 3.925187    3.925187       3.925187</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3,] 1.546552    1.546552       1.546552</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Logarithms of ratios can take any real value and behave well under addition. Aitchison (1986) built a statistical theory of compositions on them. A log-ratio such as <code>log(neut / lymph)</code> is an ordinary quantitative trait, with a heritability and genetic correlations that closure does not distort.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<ol type="1">
+<li>Simulate five independent parts, close them, and plot the correlation between parts 1 and 2 before and after closure.</li>
+<li>Drop part 5 and re-close. Which correlations change sign?</li>
+</ol>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
