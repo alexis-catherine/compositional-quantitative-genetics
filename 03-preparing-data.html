@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; 03-preparing-data – Quantitative genetics of compositional traits</title>
+<title>3&nbsp; Preparing data – Quantitative genetics of compositional traits</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -89,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-preface.html">Foundations</a></li><li class="breadcrumb-item"><a href="./03-preparing-data.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">03-preparing-data</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-preface.html">Foundations</a></li><li class="breadcrumb-item"><a href="./03-preparing-data.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preparing data</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -144,7 +179,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-preparing-data.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">03-preparing-data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preparing data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -290,15 +325,23 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#coordinates-the-ilr-transform" id="toc-coordinates-the-ilr-transform" class="nav-link active" data-scroll-target="#coordinates-the-ilr-transform"><span class="header-section-number">3.1</span> Coordinates: the ilr transform</a></li>
+  <li><a href="#zeros" id="toc-zeros" class="nav-link" data-scroll-target="#zeros"><span class="header-section-number">3.2</span> Zeros</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-preface.html">Foundations</a></li><li class="breadcrumb-item"><a href="./03-preparing-data.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">03-preparing-data</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-preface.html">Foundations</a></li><li class="breadcrumb-item"><a href="./03-preparing-data.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preparing data</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">03-preparing-data</span></h1>
+<h1 class="title"><span id="sec-preparing" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preparing data</span></span></h1>
 </div>
 
 
@@ -315,8 +358,120 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="coordinates-the-ilr-transform" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="coordinates-the-ilr-transform"><span class="header-section-number">3.1</span> Coordinates: the ilr transform</h2>
+<p>With <code>D</code> parts there are many log-ratios, but only <code>D - 1</code> are free. A multivariate model needs exactly <code>D - 1</code> traits that carry all the information without redundancy. The isometric log-ratio (ilr) transform (Egozcue et al.&nbsp;2003) gives such a set. Each coordinate is a scaled log-ratio of the geometric means of two groups of parts, and the coordinates are orthonormal, so distances and variances behave as in ordinary Euclidean space.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Z <span class="ot">&lt;-</span> <span class="fu">comp_ilr</span>(props[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, ])</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Z</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            z1        z2        z3</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,] 1.235381 0.6854914 0.6098395</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,] 1.285008 1.4098933 0.5081915</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3,] 1.237233 0.7113096 0.6153877</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"basis")</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               z1         z2         z3</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; neut   0.8660254  0.0000000  0.0000000</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; lymph -0.2886751  0.8164966  0.0000000</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; mono  -0.2886751 -0.4082483  0.7071068</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; eos   -0.2886751 -0.4082483 -0.7071068</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"basis")attr(,"contrasts")</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "neut / lymph+mono+eos" "lymph / mono+eos"      "mono / eos"</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(<span class="fu">attr</span>(Z, <span class="st">"basis"</span>), <span class="st">"contrasts"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "neut / lymph+mono+eos" "lymph / mono+eos"      "mono / eos"</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">comp_ilr_inv</span>(Z), <span class="dv">4</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        neut  lymph   mono    eos</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,] 0.5502 0.2312 0.1537 0.0649</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,] 0.5028 0.3605 0.0919 0.0448</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3,] 0.5491 0.2352 0.1521 0.0637</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The <code>D x (D - 1)</code> matrix that defines the coordinates is the basis. Its columns are orthonormal and each sums to zero. The default is the pivot basis of Hron et al.&nbsp;(2012), in which coordinate <code>j</code> contrasts part <code>j</code> with every part after it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Psi <span class="ot">&lt;-</span> <span class="fu">comp_ilr_basis</span>(<span class="dv">4</span>, <span class="at">parts =</span> <span class="fu">colnames</span>(props))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">crossprod</span>(Psi), <span class="dv">10</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    z1 z2 z3</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; z1  1  0  0</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; z2  0  1  0</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; z3  0  0  1</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(Psi)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            z1            z2            z3 </span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; -1.110223e-16 -1.110223e-16  1.110223e-16</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Every other valid basis is a rotation of this one. <code>comp_sbp_basis()</code> builds balances from a sequential binary partition, for coordinates with a meaning of their own (see <code>vignette("compcore")</code>).</p>
+</section>
+<section id="zeros" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="zeros"><span class="header-section-number">3.2</span> Zeros</h2>
+<p>A zero has no logarithm, so a composition with a zero part has no log-ratio coordinates. Zeros are common for rare parts in count data: a 200-cell differential may not include an eosinophil. <code>comp_ilr()</code> stops at zeros and says where they are, and <code>comp_replace_zeros()</code> offers two ways to replace them:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">closure</span>(<span class="fu">rbind</span>(<span class="fu">c</span>(<span class="at">neut =</span> <span class="dv">120</span>, <span class="at">lymph =</span> <span class="dv">75</span>, <span class="at">mono =</span> <span class="dv">5</span>, <span class="at">eos =</span> <span class="dv">0</span>),</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">c</span>(<span class="at">neut =</span> <span class="dv">90</span>, <span class="at">lymph =</span> <span class="dv">95</span>, <span class="at">mono =</span> <span class="dv">12</span>, <span class="at">eos =</span> <span class="dv">3</span>)))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">comp_replace_zeros</span>(Y, <span class="at">delta =</span> <span class="fl">1e-3</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Replacing 1 zeros in 1 rows (eos: 1).</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        neut    lymph     mono   eos</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,] 0.5994 0.374625 0.024975 0.001</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,] 0.4500 0.475000 0.060000 0.015</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">comp_replace_zeros</span>(Y, <span class="at">method =</span> <span class="st">"squeeze"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Replacing 1 zeros in 1 rows (eos: 1).</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       neut  lymph   mono    eos</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,] 0.425 0.3125 0.1375 0.1250</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,] 0.350 0.3625 0.1550 0.1325</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The multiplicative method (Martin-Fernández et al.&nbsp;2003) puts <code>delta</code> in place of each zero and shrinks the other parts of that row, leaving their ratios unchanged. It works one row at a time, so it gives the same answer whether the data are subset before or after. The squeeze (Smithson and Verkuilen 2006) moves every row slightly toward the equal composition; it needs no tuning value but changes all ratios a little, and by an amount that depends on the number of rows, so apply it once to the full data set before any subsetting.</p>
+<p>Either choice affects log-ratios that involve the replaced part, and <code>delta</code> sets how extreme those log-ratios are. A replaced zero is an outlier on the log scale, and a smaller <code>delta</code> adds residual variance to every log-ratio with that part, which lowers heritability estimates. For counts, take <code>delta</code> near 0.65 divided by a typical row total (about 0.003 for a 200-cell differential), which places zeros just below one observed count. The squeeze places zeros at <code>1 / (D N)</code> for <code>N</code> rows whatever the counts, so in a large data set it behaves like a very small <code>delta</code>.</p>
+<p>To see the size of the effect, take a composition whose rarest part averages about 1%, count 200 cells from each of 2,000 individuals, and compare the variance of <code>log(eos / lymph)</code> after replacement with its variance in the true proportions:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>true_props <span class="ot">&lt;-</span> <span class="fu">closure</span>(<span class="fu">cbind</span>(amounts[<span class="dv">1</span><span class="sc">:</span><span class="dv">2000</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>],</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">eos =</span> <span class="fu">rlnorm</span>(<span class="dv">2000</span>, <span class="fu">log</span>(<span class="dv">1</span>), <span class="fl">0.6</span>)))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">apply</span>(true_props, <span class="dv">1</span>, <span class="cf">function</span>(p) <span class="fu">rmultinom</span>(<span class="dv">1</span>, <span class="dv">200</span>, p)))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(counts) <span class="ot">&lt;-</span> <span class="fu">colnames</span>(true_props)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(counts[, <span class="st">"eos"</span>] <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.1675</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>logratio_var <span class="ot">&lt;-</span> <span class="cf">function</span>(Y) <span class="fu">var</span>(<span class="fu">log</span>(Y[, <span class="st">"eos"</span>] <span class="sc">/</span> Y[, <span class="st">"lymph"</span>]))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>deltas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1e-5</span>, <span class="fl">1e-4</span>, <span class="fl">1e-3</span>, <span class="fl">0.65</span> <span class="sc">/</span> <span class="dv">200</span>, <span class="fl">0.01</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>replaced <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">length</span>(deltas))</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_along</span>(deltas)) {</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  Yj <span class="ot">&lt;-</span> <span class="fu">suppressMessages</span>(<span class="fu">comp_replace_zeros</span>(<span class="fu">closure</span>(counts),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>                                            <span class="at">delta =</span> deltas[j]))</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  replaced[j] <span class="ot">&lt;-</span> <span class="fu">logratio_var</span>(Yj)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>squeezed <span class="ot">&lt;-</span> <span class="fu">suppressMessages</span>(<span class="fu">comp_replace_zeros</span>(<span class="fu">closure</span>(counts),</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>                                                <span class="at">method =</span> <span class="st">"squeeze"</span>))</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">true =</span> <span class="fu">logratio_var</span>(true_props),</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        <span class="fu">setNames</span>(replaced, <span class="fu">paste0</span>(<span class="st">"delta = "</span>, <span class="fu">signif</span>(deltas, <span class="dv">2</span>))),</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        <span class="at">squeeze =</span> <span class="fu">logratio_var</span>(squeezed)), <span class="dv">2</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;           true  delta = 1e-05  delta = 1e-04  delta = 0.001 delta = 0.0032 </span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;           0.54           7.57           3.74           1.40           0.77 </span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   delta = 0.01        squeeze </span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;           0.54           3.46</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>About one individual in six has no eosinophil in the count. With <code>delta = 1e-5</code> the variance of the log-ratio is fourteen times its true value, and the squeeze, which here puts zeros at <code>1 / (4 x 2000)</code>, is not much better. The rule of thumb removes most of the inflation. The value that does best depends on the counts and on how rare the part is, which is why it is worth repeating an analysis over a few values of <code>delta</code>.</p>
+<p>Zeros in estimated proportions, such as those from cell-type deconvolution, reflect estimation error rather than a missing count, so the rule of thumb does not carry over. There, and whenever many records have zeros in the same part, check that conclusions hold over a grid of <code>delta</code> values, or merge that part with a related one.</p>
+<p>Deconvolution adds a second problem: near-zeros. Methods such as BayesPrism rarely return an exact zero; a cell type they find absent gets a value such as <code>1e-6</code>. Literal replacement changes nothing there, since nothing is exactly zero, and those values become log-ratios far out in the tail. <code>below_delta = TRUE</code> treats every value below <code>delta</code> as a zero, so <code>delta</code> acts as a detection limit:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Yd <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">c</span>(<span class="at">cm =</span> <span class="fl">0.62</span>, <span class="at">fib =</span> <span class="fl">0.30</span>, <span class="at">endo =</span> <span class="fl">0.0799990</span>, <span class="at">imm =</span> <span class="fl">1e-6</span>),</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>            <span class="fu">c</span>(<span class="at">cm =</span> <span class="fl">0.55</span>, <span class="at">fib =</span> <span class="fl">0.33</span>, <span class="at">endo =</span> <span class="fl">0.0900000</span>, <span class="at">imm =</span> <span class="fl">0.03</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">comp_replace_zeros</span>(Yd, <span class="at">delta =</span> <span class="fl">1e-3</span>)                      <span class="co"># unchanged</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        cm  fib     endo   imm</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,] 0.62 0.30 0.079999 1e-06</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,] 0.55 0.33 0.090000 3e-02</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">comp_replace_zeros</span>(Yd, <span class="at">delta =</span> <span class="fl">1e-3</span>, <span class="at">below_delta =</span> <span class="cn">TRUE</span>)  <span class="co"># 1e-6 -&gt; 1e-3</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Replacing 1 values below `delta` in 1 rows (imm: 1).</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             cm       fib       endo   imm</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,] 0.6193806 0.2997003 0.07991908 0.001</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,] 0.5500000 0.3300000 0.09000000 0.030</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The choice can matter far more than the choice between exact-zero methods: in deconvolved mouse liver proportions it moved one QTL peak from <code>-log10 p</code> near 4 to above 7 while leaving the other loci where they were. When the proportions come from deconvolution, run the analysis with and without <code>below_delta</code>, and over a few values of <code>delta</code>, and report which results hold under all of them.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<ol type="1">
+<li>Build an SBP basis that contrasts granulocytes (neut, eos) with agranulocytes (lymph, mono) using <code>comp_sbp_basis()</code>. Check that its columns are orthonormal.</li>
+<li>Rerun the <code>delta</code> grid with 50 cells per individual instead of 200. How does the best <code>delta</code> change?</li>
+</ol>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
