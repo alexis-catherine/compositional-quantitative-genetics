@@ -1,1 +1,159 @@
-# 04-back-transform
+# Reading results on the proportion scale {#sec-backtransform}
+
+```{r}
+#| include: false
+library(compcore)
+set.seed(1)
+n <- 5000
+amounts <- cbind(neut = rlnorm(n, log(50), 0.4),
+                 lymph = rlnorm(n, log(30), 0.4),
+                 mono = rlnorm(n, log(15), 0.4),
+                 eos = rlnorm(n, log(5), 0.4))
+props <- closure(amounts)
+Psi <- comp_ilr_basis(4, parts = colnames(props))
+```
+
+## Results that do not depend on the basis
+
+A model fitted to ilr coordinates gives `(D - 1) x (D - 1)` genetic and
+residual covariance matrices, `VA` and `VR`. Their entries depend on the
+basis: the heritability of `z1` in one basis is the heritability of a
+different log-contrast from `z1` in another.
+
+Any log-ratio can be written as a vector `w` of weights on the centred
+log-ratio (clr) scale: +1 on `a` and -1 on `b` for `log(a / b)`. Its
+genetic variance is `w' Psi VA Psi' w`. Rotating the basis by an orthogonal
+`Q` turns `VA` into `Q' VA Q` and `Psi` into `Psi Q`, so `Psi VA Psi'`, and
+every log-ratio heritability, is unchanged.
+
+```{r invariance}
+VA <- matrix(c(0.30, 0.10, 0.05,
+               0.10, 0.20, 0.02,
+               0.05, 0.02, 0.15), 3)
+VR <- diag(c(0.4, 0.3, 0.5))
+
+Q <- qr.Q(qr(matrix(rnorm(9), 3)))
+Psi2 <- comp_ilr_basis(4, rotation = Q, parts = colnames(props))
+VA2 <- t(Q) %*% VA %*% Q
+VR2 <- t(Q) %*% VR %*% Q
+
+W <- parse_logratios(c("neut/lymph", "mono/eos", "neut+lymph/mono+eos"),
+                     colnames(props))
+round(rbind(pivot = logratio_summaries(VA, VA + VR, Psi, W),
+            rotated = logratio_summaries(VA2, VA2 + VR2, Psi2, W)), 3)
+```
+
+The heritabilities of the coordinates themselves do change:
+
+```{r coord-h2}
+round(rbind(pivot = diag(VA) / diag(VA + VR),
+            rotated = diag(VA2) / diag(VA2 + VR2)), 3)
+```
+
+The variation matrix holds the variance of every pairwise log-ratio, so
+the ratio of its genetic and phenotypic versions gives every pairwise
+log-ratio heritability at once:
+
+```{r variation}
+round(variation_matrix(VA, Psi) / variation_matrix(VA + VR, Psi), 3)
+```
+
+Three summaries describe the whole composition at once, and none of them
+depends on the basis either:
+
+* `h2_trace`, the trace heritability, is `tr(VA) / tr(VA + VR)`. The
+  trace of an ilr-scale covariance matrix is the sum of the clr variances,
+  the total variance of the composition, so `h2_trace` is the share of
+  that total that is genetic. It is a single number for the whole
+  composition, not the heritability of any one log-ratio.
+* `h2_min` and `h2_max` are the lowest and highest heritability of any
+  log-contrast, the eigenvalues of `(VA + VR)^-1 VA`. `h2_trace` always
+  lies between them.
+* g_max is the leading eigenvector of `VA`, written as clr loadings: the
+  direction in which the composition has most genetic variance.
+  `gmax_share` is its share of `tr(VA)`.
+
+`comp_vc_summary()` returns all of them, with the pairwise log-ratio
+summaries:
+
+```{r vc-summary}
+s <- comp_vc_summary(VA, VR, Psi)
+round(s[c("h2_trace", "h2_min", "h2_max", "gmax_share")], 3)
+round(s[grep("^gmax\\[", names(s))], 3)
+```
+
+Report log-ratio heritabilities, genetic correlations between log-ratios,
+and proportion-scale summaries, all of which are basis-free. Report
+coordinate heritabilities only for a basis chosen for its meaning.
+
+## Two scales: log-ratios and proportions
+
+Log-ratios are the natural scale for a model, but many questions are about
+the proportions themselves, such as the heritability of the neutrophil
+percentage. `comp_to_proportion()` pushes the ilr-scale genetic and
+residual distributions through the inverse transform. The default
+`"exact"` method integrates over the phenotypic distribution by Monte
+Carlo; `"delta"` uses the Jacobian at the centre only.
+
+```{r prop-scale}
+mu <- as.numeric(comp_ilr(rbind(c(0.5, 0.3, 0.15, 0.05)), Psi))
+ps <- comp_to_proportion(mu, VA, VR, Psi, n_mc = 2e4, seed = 1)
+round(ps$h2, 3)
+```
+
+The two scales can give quite different answers, especially for rare
+parts. A part that is 5% of the whole can barely move in absolute terms,
+so its proportion can have low heritability while the log-ratios involving
+it are clearly heritable. Neither answer is wrong; they describe different
+traits. Say which scale each result is on.
+
+The delta method can be far off for rare parts, which is why `"exact"` is
+the default. With a part at 0.5% and three times the variance:
+
+```{r delta}
+mu_rare <- as.numeric(comp_ilr(rbind(c(0.5, 0.3, 0.195, 0.005)), Psi))
+round(rbind(
+  exact = comp_to_proportion(mu_rare, 3 * VA, 3 * VR, Psi, n_mc = 2e4,
+                             seed = 1)$h2,
+  delta = comp_to_proportion(mu_rare, 3 * VA, 3 * VR, Psi,
+                             method = "delta")$h2), 3)
+```
+
+### Genetic correlations and closure
+
+Genetic correlations between proportions describe how two percentages, as
+measured, move together genetically. Part of each is forced by closure: the
+rows of a proportion-scale covariance matrix sum to zero, so the genetic
+covariances of one part with all the others add to minus its own genetic
+variance.
+
+```{r closure-rg}
+round(ps$rG, 2)
+round(rowSums(ps$VA), 12)
+```
+
+A genetic correlation between two single parts that is free of closure
+cannot be estimated, because proportions carry no information about
+absolute amounts. What can be estimated is the genetic correlation between
+log-ratios, such as each part against a common reference, or between
+balances of a partition chosen in advance. Report those as the main
+result:
+
+```{r logratio-rg}
+W_ref <- parse_logratios(c("neut/lymph", "mono/lymph", "eos/lymph"),
+                         colnames(props))
+round(logratio_summaries(VA, VA + VR, Psi, W_ref), 3)
+```
+
+## Effects of a locus or variant {#sec-comp-effect}
+
+::: {.callout-note}
+Coming soon: back-transforming QTL and GWAS effects with `comp_effect()`.
+:::
+
+## Exercises {.unnumbered}
+
+1. Make up your own `VA` and `VR`, rotate the basis, and confirm that
+   `h2_trace` doesn't change but the coordinate heritabilities do.
+2. Move eos from 5% to 0.5% of the composition. How far apart do the
+   `"exact"` and `"delta"` proportion heritabilities get?
