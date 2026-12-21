@@ -15,7 +15,7 @@ book:
   chapters:
     - index.qmd
     - part: "Foundations"
-      chapters: [01-preface.qmd, 02-what-is-compositional.qmd, 03-preparing-data.qmd, 04-back-transform.qmd]
+      chapters: [01-what-is-compositional.qmd, 02-preparing-data.qmd, 03-back-transform.qmd, 04-testing.qmd]
     - part: "Pedigree heritability"
       chapters: [05-animal-model.qmd, 06-priors.qmd, 07-random-regression.qmd, 08-case-study.qmd]
     - part: "QTL mapping in diversity populations"
