@@ -1,0 +1,7 @@
+install.packages("renv")
+renv::init(bare = TRUE)        # creates renv/ and .Rprofile; R restarts
+renv::install(c("kbroman/qtl2",
+                "alexis-catherine/compcore", "alexis-catherine/qtl2comp",
+                "alexis-catherine/compqg",   "alexis-catherine/rrQG",
+                "rmarkdown", "knitr"))
+renv::snapshot(type = "all")   # writes renv.lock
