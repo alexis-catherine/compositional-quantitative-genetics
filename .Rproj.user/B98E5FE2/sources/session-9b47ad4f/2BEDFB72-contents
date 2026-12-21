@@ -1,4 +1,0 @@
-renv::init(bare = TRUE)
-renv::install(c("alexis-catherine/compcore", "alexis-catherine/qtl2comp",
-                "alexis-catherine/compqg", "alexis-catherine/rrQG", "kbroman/qtl2"))
-renv::snapshot()
