@@ -6,8 +6,8 @@ execute:
 book:
   title: "Quantitative genetics of compositional traits"
   author: "Alexis Garretson"
-  site-url: https://alexisgarretson.com/compositional-qg/
-  repo-url: https://github.com/alexis-catherine/compositional-qg
+  site-url: https://alexisgarretson.com/compositional-quantitative-genetics/
+  repo-url: https://github.com/alexis-catherine/compositional-quantitative-genetics
   chapters:
     - index.qmd
     - part: "Foundations"
