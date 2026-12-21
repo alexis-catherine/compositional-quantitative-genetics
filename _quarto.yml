@@ -19,8 +19,8 @@ book:
     - part: "GWAS"
       chapters: [14-GWAS-of-composition.qmd, 15-per-part.qmd, 16-case-study.qmd]
     - part: "Choosing an approach"
-      chapters: [17-descision-guide.qmd]
-  appendices: [a-glossary.qmd]
+      chapters: [17-decision-guide.qmd]
+  appendices: [a-glossary.qmd, references.qmd]
 format:
   html:
     theme: cosmo
