@@ -1,1 +1,81 @@
-# 02-what-is-compositional
+# What makes a trait compositional {#sec-compositional}
+
+```{r}
+#| include: false
+library(compcore)
+```
+## Compositional traits
+
+A trait is compositional when it is made of parts of a whole and only the
+relative sizes of the parts carry information. Cell-type proportions from
+a blood differential or from deconvolved expression, body composition,
+milk components, microbiome relative abundances and time budgets are all
+examples. Whether they arrive as proportions, percentages or counts, the
+total is either fixed by design (100%, 24 hours) or uninformative (how
+many cells were counted, how deeply a sample was sequenced).
+
+Because the total is fixed, the parts cannot vary on their own. That
+constraint, closure, is behind every problem below.
+
+## Correlations from closure
+
+Take four parts whose absolute amounts vary independently, then express
+each individual's amounts as shares of its total, which is all a blood
+smear or a sequencing run shows.
+
+```{r closure}
+set.seed(1)
+n <- 5000
+amounts <- cbind(neut = rlnorm(n, log(50), 0.4),
+                 lymph = rlnorm(n, log(30), 0.4),
+                 mono = rlnorm(n, log(15), 0.4),
+                 eos = rlnorm(n, log(5), 0.4))
+props <- closure(amounts)
+
+round(cor(amounts), 2)
+round(cor(props), 2)
+```
+
+The proportions are correlated, mostly negatively, although the amounts
+are independent. Neutrophils make up half the total, so when they go up
+every other share goes down. These correlations come from the arithmetic
+of closure, not from biology, and the same happens to genetic
+correlations between proportions (Section 6).
+
+Correlations between proportions also depend on which other parts were
+measured. Drop eosinophils and close the remaining three parts again:
+
+```{r subcomposition}
+sub <- closure(props[, c("neut", "lymph", "mono")])
+round(c(four_parts = cor(props[, "lymph"], props[, "mono"]),
+        three_parts = cor(sub[, "lymph"], sub[, "mono"])), 3)
+```
+
+The lymphocyte-monocyte correlation changed though nothing about those two
+cell types did. A method whose answer about two parts depends on which
+other parts were measured is subcompositionally incoherent, and studies
+that measured different sets of parts cannot be compared on that scale.
+
+## Log-ratios
+
+The ratio of two parts does not depend on the total, so it is the same in
+amounts, proportions, percentages or any subcomposition:
+
+```{r ratios}
+i <- 1:3
+cbind(amounts = amounts[i, "lymph"] / amounts[i, "mono"],
+      proportions = props[i, "lymph"] / props[i, "mono"],
+      subcomposition = sub[i, "lymph"] / sub[i, "mono"])
+```
+
+Logarithms of ratios can take any real value and behave well under
+addition. Aitchison (1986) built a statistical theory of compositions on
+them. A log-ratio such as `log(neut / lymph)` is an ordinary quantitative
+trait, with a heritability and genetic correlations that closure does not
+distort.
+
+## Exercises {.unnumbered}
+
+1. Simulate five independent parts, close them, and plot the correlation
+   between parts 1 and 2 before and after closure.
+2. Drop part 5 and re-close. Which correlations change sign?

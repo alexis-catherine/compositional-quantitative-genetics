@@ -1,3 +1,7 @@
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
 project:
   type: book
   output-dir: _book
