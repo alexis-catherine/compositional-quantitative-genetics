@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>testing – Quantitative genetics of compositional traits</title>
+<title>4&nbsp; Testing compositions: groups, ANOVA and regression – Quantitative genetics of compositional traits</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -80,7 +115,7 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -89,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-what-is-compositional.html">Foundations</a></li><li class="breadcrumb-item"><a href="./04-testing.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">04-testing.html</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-what-is-compositional.html">Foundations</a></li><li class="breadcrumb-item"><a href="./04-testing.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Testing compositions: groups, ANOVA and regression</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -150,7 +185,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-testing.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">04-testing.html</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Testing compositions: groups, ANOVA and regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -290,15 +325,309 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#a-design-with-a-known-answer" id="toc-a-design-with-a-known-answer" class="nav-link active" data-scroll-target="#a-design-with-a-known-answer"><span class="header-section-number">4.1</span> A design with a known answer</a></li>
+  <li><a href="#sec-two-groups" id="toc-sec-two-groups" class="nav-link" data-scroll-target="#sec-two-groups"><span class="header-section-number">4.2</span> Two groups</a></li>
+  <li><a href="#the-basis-does-not-matter" id="toc-the-basis-does-not-matter" class="nav-link" data-scroll-target="#the-basis-does-not-matter"><span class="header-section-number">4.3</span> The basis does not matter</a></li>
+  <li><a href="#several-groups-anova" id="toc-several-groups-anova" class="nav-link" data-scroll-target="#several-groups-anova"><span class="header-section-number">4.4</span> Several groups: ANOVA</a></li>
+  <li><a href="#regression" id="toc-regression" class="nav-link" data-scroll-target="#regression"><span class="header-section-number">4.5</span> Regression</a></li>
+  <li><a href="#small-samples" id="toc-small-samples" class="nav-link" data-scroll-target="#small-samples"><span class="header-section-number">4.6</span> Small samples</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-what-is-compositional.html">Foundations</a></li><li class="breadcrumb-item"><a href="./04-testing.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">04-testing.html</span></a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-what-is-compositional.html">Foundations</a></li><li class="breadcrumb-item"><a href="./04-testing.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Testing compositions: groups, ANOVA and regression</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-testing" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Testing compositions: groups, ANOVA and regression</span></span></h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
+</header>
 
+
+<p>On ilr coordinates a composition is an ordinary multivariate response, so the t-test, ANOVA and regression all become one model, <code>lm(Z ~ x)</code>, with one joint test per term. Base R does this already. Each test below follows the same three steps: transform, test jointly, then translate the coefficients back to parts.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>comp_effect()</code> is not in the released compcore yet. Until it is, the chunks that call it show code without output.</p>
+</div>
+</div>
+<section id="a-design-with-a-known-answer" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="a-design-with-a-known-answer"><span class="header-section-number">4.1</span> A design with a known answer</h2>
+<p>A diet study: 150 mice, three diets, both sexes, ages 3 to 24 months. The planted effects are on the log amounts. The western diet raises neutrophils and lowers lymphocytes, the keto diet raises monocytes, and with each month of age neutrophils rise and lymphocytes fall. Sex does nothing.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">150</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>diets <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"western"</span>, <span class="st">"keto"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>mice <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">diet =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(diets, <span class="at">each =</span> n <span class="sc">/</span> <span class="dv">3</span>), <span class="at">levels =</span> diets),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                   <span class="at">sex =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"F"</span>, <span class="st">"M"</span>), n, <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                   <span class="at">age =</span> <span class="fu">runif</span>(n, <span class="dv">3</span>, <span class="dv">24</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>shift <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">dietwestern =</span> <span class="fu">c</span>(<span class="at">neut =</span> <span class="fl">0.25</span>, <span class="at">lymph =</span> <span class="sc">-</span><span class="fl">0.15</span>, <span class="at">mono =</span> <span class="dv">0</span>, <span class="at">eos =</span> <span class="dv">0</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>               <span class="at">dietketo =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.25</span>, <span class="dv">0</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>               <span class="at">age =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="sc">-</span><span class="fl">0.02</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span> diet <span class="sc">+</span> age, mice)[, <span class="fu">rownames</span>(shift)]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>baseline <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="fu">c</span>(<span class="at">neut =</span> <span class="dv">50</span>, <span class="at">lymph =</span> <span class="dv">30</span>, <span class="at">mono =</span> <span class="dv">15</span>, <span class="at">eos =</span> <span class="dv">5</span>))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>noise <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">4</span> <span class="sc">*</span> n, <span class="at">sd =</span> <span class="fl">0.3</span>), n)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>amounts <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">sweep</span>(X <span class="sc">%*%</span> shift, <span class="dv">2</span>, baseline, <span class="st">"+"</span>) <span class="sc">+</span> noise)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>props <span class="ot">&lt;-</span> <span class="fu">closure</span>(amounts)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Psi <span class="ot">&lt;-</span> <span class="fu">comp_ilr_basis</span>(<span class="dv">4</span>, <span class="at">parts =</span> <span class="fu">colnames</span>(props))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>Z <span class="ot">&lt;-</span> <span class="fu">comp_ilr</span>(props, Psi)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Proportions cannot show which amounts moved, only how the parts moved relative to one another. The recoverable truth is therefore the planted shift on the clr scale, with the mean over parts removed:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>truth <span class="ot">&lt;-</span> shift <span class="sc">-</span> <span class="fu">rowMeans</span>(shift)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(truth, <span class="dv">3</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               neut  lymph   mono    eos</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; dietwestern  0.225 -0.175 -0.025 -0.025</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; dietketo    -0.062 -0.062  0.188 -0.062</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; age          0.013 -0.018  0.002  0.002</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="sec-two-groups" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-two-groups"><span class="header-section-number">4.2</span> Two groups</h2>
+<p>The multivariate t-test is Hotelling’s T-squared. Fit the coordinates on the group and ask for the joint test:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>two <span class="ot">&lt;-</span> mice<span class="sc">$</span>diet <span class="sc">!=</span> <span class="st">"keto"</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fit2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(Z[two, ] <span class="sc">~</span> diet, <span class="at">data =</span> <span class="fu">droplevels</span>(mice[two, ]))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit2, <span class="at">test =</span> <span class="st">"Hotelling-Lawley"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Analysis of Variance Table</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             Df Hotelling-Lawley approx F num Df den Df    Pr(&gt;F)    </span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; (Intercept)  1           33.222  1063.11      3     96 &lt; 2.2e-16 ***</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; diet         1            0.157     5.04      3     96  0.002762 ** </span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Residuals   98                                                      </span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The test has <code>D - 1 = 3</code> numerator degrees of freedom, one per coordinate. With two groups, the four statistics R offers (Pillai, Wilks, Hotelling-Lawley and Roy) all give this same exact p-value.</p>
+<p>The <code>dietwestern</code> row of the coefficients is the difference between the groups in ilr units. Multiplying by the basis gives clr effects, and inverting the transform gives each group’s centre as proportions:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit2)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">estimate =</span> <span class="fu">drop</span>(Psi <span class="sc">%*%</span> b[<span class="st">"dietwestern"</span>, ]),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">planted =</span> truth[<span class="st">"dietwestern"</span>, ]), <span class="dv">3</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;           neut  lymph   mono    eos</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; estimate 0.210 -0.157 -0.027 -0.026</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; planted  0.225 -0.175 -0.025 -0.025</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>centres <span class="ot">&lt;-</span> <span class="fu">comp_ilr_inv</span>(<span class="fu">rbind</span>(b[<span class="st">"(Intercept)"</span>, ], <span class="fu">colSums</span>(b)), Psi)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(centres) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"western"</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(centres, <span class="at">change =</span> centres[<span class="st">"western"</span>, ] <span class="sc">-</span> centres[<span class="st">"control"</span>, ]), <span class="dv">3</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          neut  lymph   mono    eos</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; control 0.577  0.228  0.149  0.047</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; western 0.649  0.178  0.132  0.042</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; change  0.072 -0.050 -0.017 -0.005</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>These centres are geometric means closed to one, which differ a little from the averages of the raw proportions.</p>
+<p><code>comp_effect()</code> (<a href="03-back-transform.html#sec-comp-effect" class="quarto-xref"><span>Section 3.3</span></a>) does the same translation and adds standard errors. It needs the covariance of the coefficients across coordinates. <code>vcov()</code> of a multivariate <code>lm</code> holds every term for every coordinate, with rows named <code>z1:dietwestern</code>, <code>z2:dietwestern</code> and so on, so pick out one term by name:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>term_vcov <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, term) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="fu">colnames</span>(<span class="fu">coef</span>(fit)), <span class="st">":"</span>, term)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">vcov</span>(fit)[i, i]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">term_vcov</span>(fit2, <span class="st">"dietwestern"</span>), <span class="dv">5</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                z1:dietwestern z2:dietwestern z3:dietwestern</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; z1:dietwestern        0.00438       -0.00019        0.00001</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; z2:dietwestern       -0.00019        0.00454        0.00011</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; z3:dietwestern        0.00001        0.00011        0.00441</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">comp_effect</span>(b[<span class="st">"dietwestern"</span>, ], <span class="fu">term_vcov</span>(fit2, <span class="st">"dietwestern"</span>), Psi,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">ref =</span> centres[<span class="st">"control"</span>, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Fit with <code>lm()</code>, not <code>manova()</code>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>manova()</code> gives the same tests, but <code>vcov()</code> of a <code>manova</code> fit returns a matrix of the wrong size, without a warning. Use <code>lm()</code> when the coefficients will be back-transformed.</p>
+</div>
+</div>
+</section>
+<section id="the-basis-does-not-matter" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="the-basis-does-not-matter"><span class="header-section-number">4.3</span> The basis does not matter</h2>
+<p>Rotate the basis and test again. The p-values for single coordinates change, because each coordinate is now a different log-contrast. The joint p-value does not.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Q <span class="ot">&lt;-</span> <span class="fu">qr.Q</span>(<span class="fu">qr</span>(<span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">9</span>), <span class="dv">3</span>)))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>Psi2 <span class="ot">&lt;-</span> <span class="fu">comp_ilr_basis</span>(<span class="dv">4</span>, <span class="at">rotation =</span> Q, <span class="at">parts =</span> <span class="fu">colnames</span>(props))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>fit2_rot <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">comp_ilr</span>(props, Psi2)[two, ] <span class="sc">~</span> diet,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>               <span class="at">data =</span> <span class="fu">droplevels</span>(mice[two, ]))</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>p_values <span class="ot">&lt;-</span> <span class="cf">function</span>(fit) {</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  each <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">summary</span>(fit), <span class="cf">function</span>(s) s<span class="sc">$</span>coefficients[<span class="st">"dietwestern"</span>, <span class="dv">4</span>])</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">setNames</span>(each, <span class="fu">c</span>(<span class="st">"z1"</span>, <span class="st">"z2"</span>, <span class="st">"z3"</span>)), <span class="at">joint =</span> <span class="fu">anova</span>(fit)[<span class="st">"diet"</span>, <span class="st">"Pr(&gt;F)"</span>])</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">signif</span>(<span class="fu">rbind</span>(<span class="at">pivot =</span> <span class="fu">p_values</span>(fit2), <span class="at">rotated =</span> <span class="fu">p_values</span>(fit2_rot)), <span class="dv">3</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               z1      z2    z3   joint</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; pivot   0.000407 0.11800 0.993 0.00276</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; rotated 0.061700 0.00211 0.157 0.00276</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Report the joint test. Coordinate p-values are worth reporting only for a basis chosen in advance for its meaning.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Cross-check with the compositions package
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <code>compositions</code> package has its own classes and a different default basis, so its coordinates won’t match the ones here. The joint p-value does:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Zc <span class="ot">&lt;-</span> <span class="fu">unclass</span>(compositions<span class="sc">::</span><span class="fu">ilr</span>(compositions<span class="sc">::</span><span class="fu">acomp</span>(props)))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>fit_c <span class="ot">&lt;-</span> <span class="fu">lm</span>(Zc[two, ] <span class="sc">~</span> diet, <span class="at">data =</span> <span class="fu">droplevels</span>(mice[two, ]))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">compcore =</span> <span class="fu">anova</span>(fit2)[<span class="st">"diet"</span>, <span class="st">"Pr(&gt;F)"</span>],</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">compositions =</span> <span class="fu">anova</span>(fit_c)[<span class="st">"diet"</span>, <span class="st">"Pr(&gt;F)"</span>])</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     compcore compositions </span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  0.002761813  0.002761813</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="several-groups-anova" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="several-groups-anova"><span class="header-section-number">4.4</span> Several groups: ANOVA</h2>
+<p>With three diets the model is the same and the diet term has two rows of coefficients, each against control:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fit3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(Z <span class="sc">~</span> diet, <span class="at">data =</span> mice)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit3, <span class="at">test =</span> <span class="st">"Pillai"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Analysis of Variance Table</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              Df  Pillai approx F num Df den Df    Pr(&gt;F)    </span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; (Intercept)   1 0.96956  1539.64      3    145 &lt; 2.2e-16 ***</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; diet          2 0.21644     5.91      6    292 7.789e-06 ***</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Residuals   147                                             </span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>With more than two groups the four statistics no longer agree exactly. Pillai’s trace is R’s default and the most robust of them when the groups differ in spread.</p>
+<p>A small p-value says that some diet differs. The coefficients say which and how:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>diet_terms <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"dietwestern"</span>, <span class="st">"dietketo"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coef</span>(fit3)[diet_terms, ] <span class="sc">%*%</span> <span class="fu">t</span>(Psi), <span class="dv">3</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               neut  lymph   mono    eos</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; dietwestern  0.210 -0.157 -0.027 -0.026</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; dietketo    -0.088 -0.071  0.167 -0.007</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(truth[diet_terms, ], <span class="dv">3</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               neut  lymph   mono    eos</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; dietwestern  0.225 -0.175 -0.025 -0.025</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; dietketo    -0.062 -0.062  0.188 -0.062</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>comp_effect()</code> takes both rows at once, with their covariances stacked in an array:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>V <span class="ot">&lt;-</span> <span class="fu">sapply</span>(diet_terms, <span class="cf">function</span>(term) <span class="fu">term_vcov</span>(fit3, term),</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">simplify =</span> <span class="st">"array"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>control <span class="ot">&lt;-</span> <span class="fu">comp_ilr_inv</span>(<span class="fu">rbind</span>(<span class="fu">coef</span>(fit3)[<span class="st">"(Intercept)"</span>, ]), Psi)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>eff <span class="ot">&lt;-</span> <span class="fu">comp_effect</span>(<span class="fu">coef</span>(fit3)[diet_terms, ], V, Psi, <span class="at">ref =</span> control)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(eff<span class="sc">$</span>prop, <span class="dv">3</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(eff<span class="sc">$</span>prop_se, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>To compare western with keto directly, make one of them the reference with <code>relevel()</code> and refit.</p>
+</section>
+<section id="regression" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="regression"><span class="header-section-number">4.5</span> Regression</h2>
+<p>Continuous predictors and covariates go in the same formula:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(Z <span class="sc">~</span> sex <span class="sc">+</span> age <span class="sc">+</span> diet, <span class="at">data =</span> mice)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Analysis of Variance Table</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              Df  Pillai approx F num Df den Df    Pr(&gt;F)    </span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; (Intercept)   1 0.97040  1562.87      3    143 &lt; 2.2e-16 ***</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; sex           1 0.00169     0.08      3    143    0.9703    </span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; age           1 0.27122    17.74      3    143 7.620e-10 ***</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; diet          2 0.24624     6.74      6    288 1.075e-06 ***</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Residuals   145                                             </span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>anova()</code> on one model tests terms in the order they were written, each adjusted only for those before it. To test a term adjusted for all the others, compare the models with and without it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit, <span class="fu">update</span>(fit, . <span class="sc">~</span> . <span class="sc">-</span> age))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Analysis of Variance Table</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Model 1: Z ~ sex + age + diet</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Model 2: Z ~ sex + diet</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Res.Df Df Gen.var.  Pillai approx F num Df den Df    Pr(&gt;F)    </span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    145     0.10154                                             </span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2    146  1  0.11168 0.26374   17.075      3    143 1.561e-09 ***</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The age coefficient is per month. Multiply by 12 for the effect of a year:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">12</span> <span class="sc">*</span> <span class="fu">rbind</span>(<span class="at">estimate =</span> <span class="fu">drop</span>(Psi <span class="sc">%*%</span> <span class="fu">coef</span>(fit)[<span class="st">"age"</span>, ]),</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">planted =</span> truth[<span class="st">"age"</span>, ]), <span class="dv">3</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;           neut  lymph   mono   eos</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; estimate 0.252 -0.276 -0.026 0.051</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; planted  0.150 -0.210  0.030 0.030</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Both planted directions are recovered. The neutrophil estimate is about two standard errors above its planted value, an ordinary miss for one of several estimates.</p>
+<p>In <code>comp_effect()</code> a year is <code>dose = 12</code>. With <code>ref = props</code>, the proportion change is for a mouse at the centre of the data:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>year <span class="ot">&lt;-</span> <span class="fu">comp_effect</span>(<span class="fu">coef</span>(fit)[<span class="st">"age"</span>, ], <span class="fu">term_vcov</span>(fit, <span class="st">"age"</span>), Psi,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">ref =</span> props, <span class="at">dose =</span> <span class="dv">12</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">change =</span> year<span class="sc">$</span>prop[<span class="dv">1</span>, ], <span class="at">se =</span> year<span class="sc">$</span>prop_se[<span class="dv">1</span>, ]), <span class="dv">3</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">logratio =</span> year<span class="sc">$</span>logratio[<span class="dv">1</span>, ], <span class="at">se =</span> year<span class="sc">$</span>logratio_se[<span class="dv">1</span>, ]), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The change in proportion depends on where the mouse starts; the log-ratio effects do not.</p>
+</section>
+<section id="small-samples" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="small-samples"><span class="header-section-number">4.6</span> Small samples</h2>
+<p><code>comp_effect()</code> also prints a Wald p-value. It treats the residual covariance as known, which suits a GWAS with thousands of individuals but not a small experiment. For two groups its true false-positive rate at a nominal 0.05 can be worked out exactly:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="dv">3</span>                         <span class="co"># coordinates</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>per_group <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">500</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> per_group <span class="sc">-</span> <span class="dv">2</span>        <span class="co"># residual degrees of freedom</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>wald_fpr <span class="ot">&lt;-</span> <span class="fu">pf</span>(<span class="fu">qchisq</span>(<span class="fl">0.95</span>, k) <span class="sc">*</span> (df <span class="sc">-</span> k <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> (df <span class="sc">*</span> k), k, df <span class="sc">-</span> k <span class="sc">+</span> <span class="dv">1</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>               <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">setNames</span>(<span class="fu">round</span>(wald_fpr, <span class="dv">3</span>), <span class="fu">paste</span>(<span class="st">"n ="</span>, per_group))</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   n = 5  n = 10  n = 20  n = 50 n = 500 </span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   0.222   0.115   0.078   0.060   0.051</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Take the p-value from <code>anova()</code>, and use <code>comp_effect()</code> for the effects.</p>
+<p>The joint test also needs at least as many residual degrees of freedom as coordinates, so many parts and few animals is a hard limit. Merge rare parts first if necessary. All of these tests assume independent individuals with a common residual covariance. Littermates, inbred strains and pedigrees break the first assumption, and the next chapters deal with them.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<ol type="1">
+<li>Set every entry of <code>shift</code> to zero and repeat the two-group test 1,000 times with new noise. What share of p-values fall below 0.05?</li>
+<li>Run <code>t.test()</code> on each raw proportion for western against control. Which parts look different, and which of them had a planted shift?</li>
+<li>Add a <code>diet:age</code> interaction to the regression. Which rows of <code>vcov()</code> would you need to back-transform it?</li>
+</ol>
+
+
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
