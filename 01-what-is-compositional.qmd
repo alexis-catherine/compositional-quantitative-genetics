@@ -44,6 +44,34 @@ every other share goes down. These correlations come from the arithmetic
 of closure, not from biology, and the same happens to genetic
 correlations between proportions (Section 6).
 
+@fig-counts-to-shares shows the first nine individuals both ways. The totals
+on the left differ, but every bar on the right has the same height, so a
+part can only take up more of a bar if another takes up less.
+
+```{r}
+#| label: fig-counts-to-shares
+#| fig-cap: "The same nine simulated individuals as amounts (left) and as shares of their totals (right). Closure removes the differences in total and leaves only the relative sizes of the parts."
+#| fig-alt: "Two stacked bar charts of neutrophils, lymphocytes, monocytes and eosinophils in nine individuals. Bar heights differ in the amounts panel and all equal 1 in the shares panel."
+#| fig-width: 8
+#| fig-height: 4
+#| echo: false
+part_cols <- c(neut = "#332288", lymph = "#999933",
+               mono = "#882255", eos = "#44AA99")
+part_names <- c("Neutrophils", "Lymphocytes", "Monocytes", "Eosinophils")
+
+layout(rbind(1:2, 3), heights = c(6, 1))
+par(mar = c(4, 4.2, 2, 0.5), las = 1)
+barplot(t(amounts[1:9, ]), names.arg = 1:9, col = part_cols, border = NA,
+        xlab = "Individual", ylab = "Amount", ylim = c(0, 160),
+        main = "Amounts")
+barplot(t(props[1:9, ]), names.arg = 1:9, col = part_cols, border = NA,
+        xlab = "Individual", ylab = "Share of total", main = "Shares")
+par(mar = c(0, 0, 0, 0))
+plot.new()
+legend("center", part_names, fill = part_cols, border = NA, horiz = TRUE,
+       bty = "n")
+```
+
 Correlations between proportions also depend on which other parts were
 measured. Drop eosinophils and close the remaining three parts again:
 
