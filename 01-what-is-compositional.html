@@ -400,6 +400,21 @@ Figure&nbsp;1.1: The same sample as amounts. The 22 cells counted reflect how mu
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; eos   -0.27 -0.01  0.12  1.00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The proportions are correlated, mostly negatively, although the amounts are independent. Neutrophils make up half the total, so when they go up every other share goes down. These correlations come from the arithmetic of closure, not from biology, and the same happens to genetic correlations between proportions (Section 6).</p>
+<p><a href="#fig-counts-to-shares" class="quarto-xref">Figure&nbsp;<span>1.2</span></a> shows the first nine individuals both ways. The totals on the left differ, but every bar on the right has the same height, so a part can only take up more of a bar if another takes up less.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-counts-to-shares" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two stacked bar charts of neutrophils, lymphocytes, monocytes and eosinophils in nine individuals. Bar heights differ in the amounts panel and all equal 1 in the shares panel.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-counts-to-shares-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-what-is-compositional_files/figure-html/fig-counts-to-shares-1.png" class="img-fluid figure-img" alt="Two stacked bar charts of neutrophils, lymphocytes, monocytes and eosinophils in nine individuals. Bar heights differ in the amounts panel and all equal 1 in the shares panel." width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-counts-to-shares-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: The same nine simulated individuals as amounts (left) and as shares of their totals (right). Closure removes the differences in total and leaves only the relative sizes of the parts.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 <p>Correlations between proportions also depend on which other parts were measured. Drop eosinophils and close the remaining three parts again:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sub <span class="ot">&lt;-</span> <span class="fu">closure</span>(props[, <span class="fu">c</span>(<span class="st">"neut"</span>, <span class="st">"lymph"</span>, <span class="st">"mono"</span>)])</span>
