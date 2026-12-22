@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>10&nbsp; 10-strain-panels – Quantitative genetics of compositional traits</title>
+<title>10&nbsp; Strain panels – Quantitative genetics of compositional traits</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -89,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-joint-scans.html">QTL mapping in diversity populations</a></li><li class="breadcrumb-item"><a href="./10-strain-panels.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">10-strain-panels</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-joint-scans.html">QTL mapping in diversity populations</a></li><li class="breadcrumb-item"><a href="./10-strain-panels.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Strain panels</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -164,25 +199,25 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-animal-model.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">05-animal-model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The animal model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-priors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">06-priors</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Priors and convergence</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-random-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">07-random-regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Repeated measures and random regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-case-study.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">08-case-study</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Case study: milk composition</span></span></a>
   </div>
 </li>
       </ul>
@@ -196,19 +231,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-joint-scans.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">09-joint-scans</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Joint scans</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-strain-panels.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">10-strain-panels</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Strain panels</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-GxE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">11-GxE</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Gene-by-environment scans</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -290,15 +325,25 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#a-simulated-panel" id="toc-a-simulated-panel" class="nav-link active" data-scroll-target="#a-simulated-panel"><span class="header-section-number">10.1</span> A simulated panel</a></li>
+  <li><a href="#scan" id="toc-scan" class="nav-link" data-scroll-target="#scan"><span class="header-section-number">10.2</span> Scan</a></li>
+  <li><a href="#permutations-by-strain" id="toc-permutations-by-strain" class="nav-link" data-scroll-target="#permutations-by-strain"><span class="header-section-number">10.3</span> Permutations by strain</a></li>
+  <li><a href="#founder-effects" id="toc-founder-effects" class="nav-link" data-scroll-target="#founder-effects"><span class="header-section-number">10.4</span> Founder effects</a></li>
+  <li><a href="#strain-means" id="toc-strain-means" class="nav-link" data-scroll-target="#strain-means"><span class="header-section-number">10.5</span> Strain means</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-joint-scans.html">QTL mapping in diversity populations</a></li><li class="breadcrumb-item"><a href="./10-strain-panels.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">10-strain-panels</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-joint-scans.html">QTL mapping in diversity populations</a></li><li class="breadcrumb-item"><a href="./10-strain-panels.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Strain panels</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">10-strain-panels</span></h1>
+<h1 class="title"><span id="sec-strain-panels" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Strain panels</span></span></h1>
 </div>
 
 
@@ -315,8 +360,151 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>Recombinant inbred panels such as the Collaborative Cross (CC) and BXD are often phenotyped with several mice per strain. Replicates share their genotypes exactly, which matters twice in a scan: the kinship matrix has to tie them together, and permutations have to move whole strains. This article builds a small CC-like panel by hand and maps a composition in it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(qtl2comp)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(compcore)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="a-simulated-panel" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="a-simulated-panel"><span class="header-section-number">10.1</span> A simulated panel</h2>
+<p>Take the marker map and the shape of the genotype probabilities from <code>sim_comp_cross()</code>, and give each of 60 inbred strains one mosaic of founder haplotypes per chromosome, switching founder about every 5 markers. Inbred strains carry two copies of that haplotype, so their founder probabilities are 0 or 1. The founders take the CC names so that plots use qtl2’s colours.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>base <span class="ot">&lt;-</span> <span class="fu">sim_comp_cross</span>(<span class="at">n =</span> <span class="dv">60</span>, <span class="at">n_chr =</span> <span class="dv">3</span>, <span class="at">qtl_effect =</span> <span class="cn">NULL</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>founders <span class="ot">&lt;-</span> <span class="fu">names</span>(qtl2<span class="sc">::</span>CCcolors)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>strains <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">"ind"</span>, <span class="st">"S"</span>, <span class="fu">rownames</span>(base<span class="sc">$</span>pheno))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>strain_probs <span class="ot">&lt;-</span> base<span class="sc">$</span>genoprobs</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>withr<span class="sc">::</span><span class="fu">with_seed</span>(<span class="dv">5</span>, {</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (chr <span class="cf">in</span> <span class="fu">names</span>(strain_probs)) {</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    p <span class="ot">&lt;-</span> strain_probs[[chr]]</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    p[] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">dim</span>(p)[<span class="dv">1</span>])) {</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>      founder <span class="ot">&lt;-</span> <span class="fu">sample.int</span>(<span class="dv">8</span>, <span class="dv">1</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>      <span class="cf">for</span> (m <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">dim</span>(p)[<span class="dv">3</span>])) {</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (stats<span class="sc">::</span><span class="fu">runif</span>(<span class="dv">1</span>) <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">5</span>) founder <span class="ot">&lt;-</span> <span class="fu">sample.int</span>(<span class="dv">8</span>, <span class="dv">1</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        p[i, founder, m] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dimnames</span>(p)[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="fu">list</span>(strains, founders)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    strain_probs[[chr]] <span class="ot">&lt;-</span> p</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(strain_probs, <span class="st">"alleles"</span>) <span class="ot">&lt;-</span> founders</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Three mice of each strain share the strain’s genotypes. Their ids carry the strain name.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>n_rep <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>mouse_strain <span class="ot">&lt;-</span> <span class="fu">rep</span>(strains, <span class="at">each =</span> n_rep)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>mice <span class="ot">&lt;-</span> <span class="fu">paste0</span>(mouse_strain, <span class="st">"_"</span>, <span class="fu">seq_len</span>(n_rep))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(mouse_strain) <span class="ot">&lt;-</span> mice</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>genoprobs <span class="ot">&lt;-</span> strain_probs</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (chr <span class="cf">in</span> <span class="fu">names</span>(genoprobs)) {</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> strain_probs[[chr]][mouse_strain, , , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dimnames</span>(p)[[<span class="dv">1</span>]] <span class="ot">&lt;-</span> mice</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  genoprobs[[chr]] <span class="ot">&lt;-</span> p</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>kinship <span class="ot">&lt;-</span> qtl2<span class="sc">::</span><span class="fu">calc_kinship</span>(genoprobs, <span class="st">"loco"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The composition has four cell types. Each strain gets a polygenic value with covariance from the strain kinship matrix, a QTL in the middle of chromosome 2 at which the PWK and CAST alleles raise fibroblasts against endothelial cells (a clr effect of +1 on fibroblasts and -1 on endothelial cells per strain carrying either allele), and each mouse its own residual.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>parts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">CM =</span> <span class="fl">0.55</span>, <span class="at">Fib =</span> <span class="fl">0.25</span>, <span class="at">Endo =</span> <span class="fl">0.15</span>, <span class="at">Immune =</span> <span class="fl">0.05</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>basis <span class="ot">&lt;-</span> <span class="fu">comp_ilr_basis</span>(<span class="dv">4</span>, <span class="at">parts =</span> <span class="fu">names</span>(parts))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">comp_ilr</span>(<span class="fu">rbind</span>(parts), basis))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>K_strain <span class="ot">&lt;-</span> qtl2<span class="sc">::</span><span class="fu">calc_kinship</span>(strain_probs)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>qtl <span class="ot">&lt;-</span> <span class="fu">dimnames</span>(genoprobs[[<span class="st">"2"</span>]])[[<span class="dv">3</span>]][<span class="dv">25</span>]</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>fib_endo <span class="ot">&lt;-</span> <span class="fu">parse_logratios</span>(<span class="st">"Fib/Endo"</span>, <span class="fu">names</span>(parts))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>qtl_effect <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(basis, fib_endo)[, <span class="dv">1</span>]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>pheno <span class="ot">&lt;-</span> withr<span class="sc">::</span><span class="fu">with_seed</span>(<span class="dv">2</span>, {</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  L <span class="ot">&lt;-</span> <span class="fu">chol</span>(K_strain <span class="sc">+</span> <span class="fu">diag</span>(<span class="fl">1e-6</span>, <span class="fu">nrow</span>(K_strain)))</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  polygenic <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(L, <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">60</span> <span class="sc">*</span> <span class="dv">3</span>), <span class="dv">60</span>)) <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="fl">0.2</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  carrier <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(strain_probs[[<span class="st">"2"</span>]][, <span class="fu">c</span>(<span class="st">"CAST"</span>, <span class="st">"PWK"</span>), qtl])</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  strain_value <span class="ot">&lt;-</span> polygenic <span class="sc">+</span> <span class="fu">outer</span>(carrier, qtl_effect)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  Z <span class="ot">&lt;-</span> <span class="fu">matrix</span>(mu, <span class="fu">length</span>(mice), <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    strain_value[mouse_strain, ] <span class="sc">+</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="fu">length</span>(mice) <span class="sc">*</span> <span class="dv">3</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(<span class="fl">0.8</span>)), <span class="fu">length</span>(mice))</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">comp_ilr_inv</span>(Z, basis)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(pheno) <span class="ot">&lt;-</span> mice</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="scan" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="scan"><span class="header-section-number">10.2</span> Scan</h2>
+<p>The scan takes the mouse-level genotypes, phenotypes and LOCO kinship matrices as they are. In the kinship matrix, replicates of a strain have the same entries as the strain has with itself, so the genetic part of the model is shared by the replicates and only the residual differs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">scan1comp</span>(genoprobs, pheno, kinship)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(out, base<span class="sc">$</span>map)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="10-strain-panels_files/figure-html/scan-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="permutations-by-strain" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="permutations-by-strain"><span class="header-section-number">10.3</span> Permutations by strain</h2>
+<p>Permuting mice one at a time breaks up the replicates: each permuted data set has 180 different genotypes where the panel has 60, something no real panel of these strains could produce, so the null distribution it gives is not the one the data were drawn from. <code>perm_blocks</code> swaps genotypes between whole strains and keeps the replicates together. Use at least 1,000 permutations in practice; 100 keep this article quick.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>perm_strain <span class="ot">&lt;-</span> <span class="fu">scan1comp_perm</span>(genoprobs, pheno, kinship, <span class="at">n_perm =</span> <span class="dv">100</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>                              <span class="at">perm_blocks =</span> mouse_strain, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>perm_mouse <span class="ot">&lt;-</span> <span class="fu">scan1comp_perm</span>(genoprobs, pheno, kinship, <span class="at">n_perm =</span> <span class="dv">100</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                             <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(<span class="at">by_strain =</span> <span class="fu">summary</span>(perm_strain, <span class="at">alpha =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.1</span>))[, <span class="dv">1</span>],</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">by_mouse =</span> <span class="fu">summary</span>(perm_mouse, <span class="at">alpha =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.1</span>))[, <span class="dv">1</span>])</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      by_strain by_mouse</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.05  3.093913 3.107042</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.1   2.758868 2.779905</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>qtl2<span class="sc">::</span><span class="fu">find_peaks</span>(out, base<span class="sc">$</span>map,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">threshold =</span> <span class="fu">summary</span>(perm_strain, <span class="at">alpha =</span> <span class="fl">0.05</span>))</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   lodindex lodcolumn chr pos      lod</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1        1     pheno   2  24 4.600905</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Here the two thresholds are close, because the mixed model already accounts for the replicates through the kinship matrix; they need not be in other designs, and only the strain permutation is justified.</p>
+<p>Sixty strains is a small sample for a test with <code>7 x 3 = 21</code> degrees of freedom. The simulated QTL is large, yet over repeated simulations of this panel its peak ranges from about 2.5 to 4.5 on the <code>-log10 p</code> scale, so expect to detect only large effects in panels of this size.</p>
+<p>With <code>perm_blocks</code>, <code>perm_strata</code> cannot be used as well. In a panel with mice of both sexes, add sex through <code>addcovar</code> as one 0/1 column.</p>
+</section>
+<section id="founder-effects" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="founder-effects"><span class="header-section-number">10.4</span> Founder effects</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>peak <span class="ot">&lt;-</span> <span class="fu">rownames</span>(out)[<span class="fu">which.max</span>(out)]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>eff <span class="ot">&lt;-</span> <span class="fu">scan1comp_coef</span>(genoprobs, pheno, kinship, <span class="at">marker =</span> peak)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>eff</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Founder effects on the clr scale at c2m25 on chromosome 2 </span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          CM    Fib   Endo Immune carriers</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; AJ   -0.342  0.091  0.323 -0.073       24</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; B6   -0.201 -0.702  0.510  0.393        9</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 129   0.008 -0.238  0.372 -0.143       33</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; NOD   0.171 -0.165  0.057 -0.062       33</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; NZO   0.598 -0.099 -0.232 -0.266       15</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; CAST  0.134  0.752 -0.689 -0.196       30</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; PWK  -0.222  0.877 -0.881  0.225       21</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; WSB  -0.146 -0.516  0.540  0.121       15</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(eff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="10-strain-panels_files/figure-html/coef-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Effects are centred over founders, so the simulated pattern appears as CAST and PWK above the other six on fibroblasts and below them on endothelial cells. The difference of two parts’ clr effects is the effect on that pairwise log-ratio. Both show the pattern here. B6, carried by three strains, has effects almost as large that are noise. <code>carriers</code> counts mice, so divide by the number of replicates for the number of strains that carry each allele. However many mice were phenotyped, an allele carried by three strains has three independent genotypes behind its effect.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>eff<span class="sc">$</span>carriers <span class="sc">/</span> n_rep</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   AJ   B6  129  NOD  NZO CAST  PWK  WSB </span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    8    3   11   11    5   10    7    5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="strain-means" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="strain-means"><span class="header-section-number">10.5</span> Strain means</h2>
+<p>Averaging the replicates of each strain and scanning the strain means is a common alternative. It loses the information that the spread among replicates carries about the residual covariance, and the strain means have a residual variance divided by the number of replicates, which the model then takes as part of <code>E</code>. With equal numbers of replicates per strain the two approaches give similar tests; with unequal numbers, scan the mice.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -797,13 +985,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./09-joint-scans.html" class="pagination-link" aria-label="09-joint-scans">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">09-joint-scans</span></span>
+      <a href="./09-joint-scans.html" class="pagination-link" aria-label="Joint scans">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Joint scans</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./11-GxE.html" class="pagination-link" aria-label="11-GxE">
-        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">11-GxE</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./11-GxE.html" class="pagination-link" aria-label="Gene-by-environment scans">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Gene-by-environment scans</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

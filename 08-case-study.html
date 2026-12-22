@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; 08-case-study – Quantitative genetics of compositional traits</title>
+<title>8&nbsp; Case study: milk composition – Quantitative genetics of compositional traits</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -89,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-animal-model.html">Pedigree heritability</a></li><li class="breadcrumb-item"><a href="./08-case-study.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">08-case-study</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-animal-model.html">Pedigree heritability</a></li><li class="breadcrumb-item"><a href="./08-case-study.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Case study: milk composition</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -164,25 +199,25 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-animal-model.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">05-animal-model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The animal model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-priors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">06-priors</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Priors and convergence</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-random-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">07-random-regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Repeated measures and random regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-case-study.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">08-case-study</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Case study: milk composition</span></span></a>
   </div>
 </li>
       </ul>
@@ -196,19 +231,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-joint-scans.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">09-joint-scans</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Joint scans</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-strain-panels.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">10-strain-panels</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Strain panels</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-GxE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">11-GxE</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Gene-by-environment scans</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -290,15 +325,31 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#a-stand-in-data-set" id="toc-a-stand-in-data-set" class="nav-link active" data-scroll-target="#a-stand-in-data-set"><span class="header-section-number">8.1</span> 1. A stand-in data set</a></li>
+  <li><a href="#look-at-the-data" id="toc-look-at-the-data" class="nav-link" data-scroll-target="#look-at-the-data"><span class="header-section-number">8.2</span> 2. Look at the data</a></li>
+  <li><a href="#a-first-try-and-the-warnings" id="toc-a-first-try-and-the-warnings" class="nav-link" data-scroll-target="#a-first-try-and-the-warnings"><span class="header-section-number">8.3</span> 3. A first try, and the warnings</a></li>
+  <li><a href="#the-model" id="toc-the-model" class="nav-link" data-scroll-target="#the-model"><span class="header-section-number">8.4</span> 4. The model</a></li>
+  <li><a href="#check-the-fit" id="toc-check-the-fit" class="nav-link" data-scroll-target="#check-the-fit"><span class="header-section-number">8.5</span> 5. Check the fit</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">8.6</span> 6. Results</a>
+  <ul class="collapse">
+  <li><a href="#against-the-truth" id="toc-against-the-truth" class="nav-link" data-scroll-target="#against-the-truth"><span class="header-section-number">8.6.1</span> Against the truth</a></li>
+  <li><a href="#the-solids" id="toc-the-solids" class="nav-link" data-scroll-target="#the-solids"><span class="header-section-number">8.6.2</span> The solids</a></li>
+  </ul></li>
+  <li><a href="#writing-it-up" id="toc-writing-it-up" class="nav-link" data-scroll-target="#writing-it-up"><span class="header-section-number">8.7</span> 7. Writing it up</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-animal-model.html">Pedigree heritability</a></li><li class="breadcrumb-item"><a href="./08-case-study.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">08-case-study</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-animal-model.html">Pedigree heritability</a></li><li class="breadcrumb-item"><a href="./08-case-study.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Case study: milk composition</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">08-case-study</span></h1>
+<h1 class="title"><span id="sec-pedigree-case-study" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Case study: milk composition</span></span></h1>
 </div>
 
 
@@ -315,18 +366,255 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div id="fig-pedigree" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Pedigree drawing with squares for males and circles for females: two grandparent couples, their son and daughter as a couple, and nine children.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-pedigree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/fig-pedigree.svg" class="img-fluid figure-img" alt="Pedigree drawing with squares for males and circles for females: two grandparent couples, their son and daughter as a couple, and nine children.">
+<p>This article follows one analysis from raw data to a results paragraph, the way it goes with real data: the columns are not named as the package expects, the parts are percentages, a covariate causes numerical trouble, and there is a herd effect to account for.</p>
+<p>The data are milk composition records from dairy cows: the percentages of fat, protein, lactose and water, with each cow’s herd and birth year, and a pedigree. Real herd-book data cannot be shipped with the package, so we simulate a stand-in with realistic means and genetic parameters. Every step after the simulation is what you would run on real data.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(compQG)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="a-stand-in-data-set" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="a-stand-in-data-set"><span class="header-section-number">8.1</span> 1. A stand-in data set</h2>
+<p>Skip this section with real data. It builds a pedigree of 2,500 cows, true genetic parameters around a typical milk composition, a herd effect, and the quirks of real records: an id column called <code>cow_id</code>, unknown parents coded <code>0</code>, and percentages rounded to two decimals.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ped <span class="ot">&lt;-</span> <span class="fu">simulate_pedigree</span>(<span class="at">n_gen =</span> <span class="dv">4</span>, <span class="at">n_per_gen =</span> <span class="dv">500</span>, <span class="at">n_sires =</span> <span class="dv">25</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                         <span class="at">dams_per_sire =</span> <span class="dv">8</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>truth <span class="ot">&lt;-</span> <span class="fu">comp_params</span>(<span class="fu">c</span>(<span class="at">fat =</span> <span class="fl">0.040</span>, <span class="at">prot =</span> <span class="fl">0.033</span>, <span class="at">lcts =</span> <span class="fl">0.048</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                       <span class="at">water =</span> <span class="fl">0.879</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                     <span class="at">h2 =</span> <span class="fl">0.35</span>, <span class="at">var_amount =</span> <span class="fl">0.02</span>, <span class="at">structure =</span> <span class="st">"pleio"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>milk <span class="ot">&lt;-</span> <span class="fu">simulate_comp</span>(ped, truth)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># A herd effect on the ilr scale, then back to percentages.</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>milk<span class="sc">$</span>herd <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">sprintf</span>(<span class="st">"H%02d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">40</span>), <span class="fu">nrow</span>(milk), <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>Z <span class="ot">&lt;-</span> <span class="fu">comp_ilr</span>(milk[<span class="fu">c</span>(<span class="st">"fat"</span>, <span class="st">"prot"</span>, <span class="st">"lcts"</span>, <span class="st">"water"</span>)], truth<span class="sc">$</span>basis)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>herd_eff <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">mvrnorm</span>(<span class="dv">40</span>, <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">3</span>), <span class="fl">0.15</span> <span class="sc">*</span> truth<span class="sc">$</span>VR)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(herd_eff) <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"H%02d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">40</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">comp_ilr_inv</span>(Z <span class="sc">+</span> herd_eff[milk<span class="sc">$</span>herd, ], truth<span class="sc">$</span>basis)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>milk[<span class="fu">c</span>(<span class="st">"fat"</span>, <span class="st">"prot"</span>, <span class="st">"lcts"</span>, <span class="st">"water"</span>)] <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> Y, <span class="dv">2</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>milk<span class="sc">$</span>birth_year <span class="ot">&lt;-</span> <span class="dv">2015</span> <span class="sc">+</span> ped<span class="sc">$</span>gen[<span class="fu">match</span>(milk<span class="sc">$</span>animal, ped<span class="sc">$</span>animal)] <span class="sc">+</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sample</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="fu">nrow</span>(milk), <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(milk)[<span class="fu">names</span>(milk) <span class="sc">==</span> <span class="st">"animal"</span>] <span class="ot">&lt;-</span> <span class="st">"cow_id"</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>ped[<span class="fu">is.na</span>(ped)] <span class="ot">&lt;-</span> <span class="st">"0"</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>ped <span class="ot">&lt;-</span> ped[<span class="fu">c</span>(<span class="st">"animal"</span>, <span class="st">"sire"</span>, <span class="st">"dam"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="look-at-the-data" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="look-at-the-data"><span class="header-section-number">8.2</span> 2. Look at the data</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(milk)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   cow_id  fat prot lcts water herd birth_year</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1   g0_1 3.71 3.31 4.08 88.90  H24       2015</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2   g0_2 3.89 3.40 4.40 88.32  H12       2015</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3   g0_3 4.97 4.28 6.78 83.96  H17       2016</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   g0_4 3.28 2.77 4.44 89.51  H21       2016</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5   g0_5 4.00 2.96 5.37 87.67  H09       2015</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6   g0_6 5.31 4.67 5.81 84.21  H21       2015</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(milk[<span class="fu">c</span>(<span class="st">"fat"</span>, <span class="st">"prot"</span>, <span class="st">"lcts"</span>, <span class="st">"water"</span>)])</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       fat             prot            lcts            water      </span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Min.   :2.170   Min.   :1.700   Min.   : 2.280   Min.   :77.23  </span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  1st Qu.:3.490   1st Qu.:2.870   1st Qu.: 4.070   1st Qu.:86.24  </span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Median :4.010   Median :3.250   Median : 4.780   Median :87.89  </span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Mean   :4.101   Mean   :3.318   Mean   : 4.932   Mean   :87.65  </span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:4.660   3rd Qu.:3.710   3rd Qu.: 5.650   3rd Qu.:89.26  </span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Max.   :8.590   Max.   :6.440   Max.   :10.190   Max.   :93.02</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">rowSums</span>(milk[<span class="fu">c</span>(<span class="st">"fat"</span>, <span class="st">"prot"</span>, <span class="st">"lcts"</span>, <span class="st">"water"</span>)]))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   99.99  100.00  100.00  100.00  100.00  100.01</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ped)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   animal sire dam</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1   g0_1    0   0</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2   g0_2    0   0</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3   g0_3    0   0</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   g0_4    0   0</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5   g0_5    0   0</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6   g0_6    0   0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Three things to note before fitting:</p>
+<ul>
+<li>The parts are percentages, and rounding makes row sums differ slightly from 100. <code>compQG</code> closes each row to 1, and says so.</li>
+<li>Every part must be present, including water. Leaving water out and analysing fat, protein and lactose as a three-part composition would change every log-ratio, because their shares of the solids are a different composition from their shares of the milk.</li>
+<li>There are no zeros. With real data, check with <code>colSums(milk[parts] == 0)</code>; see <code>vignette("compositional-primer", package = "compcore")</code>.</li>
+</ul>
+</section>
+<section id="a-first-try-and-the-warnings" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="a-first-try-and-the-warnings"><span class="header-section-number">8.3</span> 3. A first try, and the warnings</h2>
+<p>A very short run shows whether the data are read correctly before spending time on a long chain:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>parts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"fat"</span>, <span class="st">"prot"</span>, <span class="st">"lcts"</span>, <span class="st">"water"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>fit0 <span class="ot">&lt;-</span> <span class="fu">fit_comp_animal</span>(milk, parts, ped, <span class="at">id =</span> <span class="st">"cow_id"</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">covariates =</span> <span class="st">"birth_year"</span>, <span class="at">random =</span> <span class="st">"herd"</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                        <span class="at">nitt =</span> <span class="dv">1000</span>, <span class="at">burnin =</span> <span class="dv">500</span>, <span class="at">thin =</span> <span class="dv">1</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning: Rows of `data[parts]` rescaled to sum to 1 (row sums range from 99.99 to 100).</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning: Covariate(s) `birth_year` have a large mean for their spread; consider `scale_covariates = TRUE`.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first warning comes from rounding: rows sum to between 99.99 and 100.01 and were rescaled, which is harmless. A wider range would point to a missing or mis-coded part.</p>
+<p>The second is about <code>birth_year</code>, whose mean is near 2017 and standard deviation near 1. It is nearly collinear with the intercept, and on the ilr scale, where variances are small, that can make MCMCglmm’s equations singular. With 30,000 real records it did (“Mixed model equations singular”). <code>scale_covariates = TRUE</code> fixes it and changes only the units of the slope.</p>
+<p>The pedigree was read by column name (<code>sire</code> and <code>dam</code> in any order), with <code>0</code> taken as an unknown parent, and <code>id = "cow_id"</code> matched the records to it.</p>
+</section>
+<section id="the-model" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="the-model"><span class="header-section-number">8.4</span> 4. The model</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">fit_comp_animal</span>(milk, parts, ped, <span class="at">id =</span> <span class="st">"cow_id"</span>,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>                       <span class="at">covariates =</span> <span class="st">"birth_year"</span>, <span class="at">scale_covariates =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">random =</span> <span class="st">"herd"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                       <span class="at">nitt =</span> <span class="dv">43000</span>, <span class="at">burnin =</span> <span class="dv">3000</span>, <span class="at">thin =</span> <span class="dv">40</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning: Rows of `data[parts]` rescaled to sum to 1 (row sums range from 99.99 to 100).</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>fit</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Compositional animal model (ilr scale, MCMCglmm)</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Parts (4): fat, prot, lcts, water</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Records: 2500 on 2500 individuals</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Covariates: birth_year</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Variance components: animal, herd, units</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Posterior draws kept: 1000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For publication, run four chains of at least <code>nitt = 203000, thin = 200</code> with <code>comp_gelman()</code> (see <code>vignette("priors-convergence")</code>). Here one chain of 40,000 iterations keeps the article quick to rebuild.</p>
+</section>
+<section id="check-the-fit" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="check-the-fit"><span class="header-section-number">8.5</span> 5. Check the fit</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">comp_diagnostics</span>(fit)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>verdict</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                               check   value                                                                                  worst threshold status</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    Smallest effective sample size 460.000                                                                 traitz2:traitz1.animal    &gt;= 400     ok</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     Largest lag-1 autocorrelation   0.258                                                                 traitz3:traitz2.animal    &lt;= 0.1  CHECK</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Heidelberger-Welch failures (VCV)   4.000 traitz2:traitz1.herd, traitz3:traitz1.herd, traitz1:traitz2.herd, traitz1:traitz3.herd         0  CHECK</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pc <span class="ot">&lt;-</span> <span class="fu">comp_prior_check</span>(fit, <span class="at">n_draws =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>pc</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Prior against posterior: medians and 95% intervals</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; width_ratio: posterior over prior interval width; flagged above 0.5.</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 of 45 summaries flagged.</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                      parameter prior_median prior_lower prior_upper post_median post_lower post_upper width_ratio</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    R2_fixed_logratio[fat/prot]     2.71e-05    1.46e-06    1.56e-04    0.000531   1.32e-06    0.00562       36.31</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    R2_fixed_logratio[fat/lcts]     1.87e-04    7.29e-06    1.05e-03    0.001854   1.43e-05    0.00923        8.88</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   R2_fixed_logratio[fat/water]     1.38e-06    7.61e-08    6.32e-06    0.000406   2.10e-06    0.00396      632.86</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   R2_fixed_logratio[prot/lcts]     3.64e-04    1.83e-05    2.26e-03    0.001985   7.73e-06    0.01044        4.65</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  R2_fixed_logratio[prot/water]     4.33e-05    1.76e-06    2.59e-04    0.000496   2.25e-06    0.00495       19.21</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  R2_fixed_logratio[lcts/water]     1.90e-04    6.88e-06    1.30e-03    0.000773   1.28e-06    0.00635        4.92</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Seed: 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The coordinate key in <code>summary(fit)</code> tells us what MCMCglmm’s traits are:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(fit<span class="sc">$</span>basis, <span class="st">"contrasts"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "fat / prot+lcts+water" "prot / lcts+water"     "lcts / water"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="results" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="results"><span class="header-section-number">8.6</span> 6. Results</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">compQG</span>(fit, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>s</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Compositional animal model: posterior median and 95% HPD interval</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Heritabilities are conditional on the fixed effects.</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Covariates explain 0.041% to 0.2% of log-ratio variance.</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Range of h2 over all log-contrasts</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  parameter estimate  lower upper ess</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     h2_min    0.105 0.0651 0.148 445</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     h2_max    0.574 0.5123 0.644 623</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Leading genetic axis: share of genetic variance, clr loadings</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    parameter estimate  lower  upper ess</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   gmax_share    0.784  0.726  0.838 569</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    gmax[fat]    0.456  0.400  0.513 784</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   gmax[prot]   -0.501 -0.583 -0.435 817</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   gmax[lcts]    0.541  0.487  0.591 798</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  gmax[water]   -0.496 -0.559 -0.409 802</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Heritability of log-ratios</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                parameter estimate  lower upper  ess</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    h2_logratio[fat/prot]    0.504 0.4378 0.575  910</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    h2_logratio[fat/lcts]    0.128 0.0779 0.190  452</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   h2_logratio[fat/water]    0.361 0.3033 0.430  592</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   h2_logratio[prot/lcts]    0.420 0.3463 0.487  823</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  h2_logratio[prot/water]    0.137 0.0898 0.203  464</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  h2_logratio[lcts/water]    0.317 0.2485 0.383 1036</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Evolvability: V_A of log-ratios (mean-standardised) and CV_A (%) of proportions</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                parameter estimate    lower    upper  ess</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    VA_logratio[fat/prot]  0.01923  0.01608  0.02240  858</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    VA_logratio[fat/lcts]  0.00374  0.00214  0.00562  439</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   VA_logratio[fat/water]  0.01910  0.01531  0.02319  607</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   VA_logratio[prot/lcts]  0.02220  0.01825  0.02700  841</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  VA_logratio[prot/water]  0.00632  0.00385  0.00934  507</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  VA_logratio[lcts/water]  0.02174  0.01671  0.02709 1000</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            CVA_prop[fat] 12.49501 11.29839 13.81106  606</span></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;           CVA_prop[prot]  7.41477  5.96270  9.00298  535</span></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;           CVA_prop[lcts] 13.40086 11.80828 15.04051 1000</span></span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          CVA_prop[water]  1.34027  1.16237  1.51312  630</span></span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Variance shares of other random effects</span></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                       parameter estimate  lower upper  ess</span></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    prop_herd_logratio[fat/prot]   0.1011 0.0637 0.153 1000</span></span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    prop_herd_logratio[fat/lcts]   0.1286 0.0815 0.195 1000</span></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   prop_herd_logratio[fat/water]   0.0867 0.0542 0.135 1000</span></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   prop_herd_logratio[prot/lcts]   0.0872 0.0542 0.133  800</span></span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  prop_herd_logratio[prot/water]   0.1301 0.0810 0.195 1000</span></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  prop_herd_logratio[lcts/water]   0.0968 0.0532 0.150 1000</span></span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Variance share explained by covariates</span></span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                      parameter estimate    lower   upper  ess</span></span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    R2_fixed_logratio[fat/prot] 0.000531 1.13e-10 0.00427 1000</span></span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    R2_fixed_logratio[fat/lcts] 0.001854 1.10e-07 0.00745 1000</span></span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   R2_fixed_logratio[fat/water] 0.000406 2.03e-09 0.00325 1000</span></span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   R2_fixed_logratio[prot/lcts] 0.001985 7.60e-10 0.00897 1000</span></span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  R2_fixed_logratio[prot/water] 0.000496 4.09e-10 0.00357 1000</span></span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  R2_fixed_logratio[lcts/water] 0.000773 2.56e-10 0.00530 1000</span></span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Heritability of proportions</span></span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       parameter estimate  lower upper  ess</span></span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    h2_prop[fat]    0.362 0.3000 0.430  617</span></span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   h2_prop[prot]    0.143 0.0971 0.212  247</span></span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   h2_prop[lcts]    0.312 0.2462 0.379 1000</span></span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  h2_prop[water]    0.267 0.2010 0.330  744</span></span>
+<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Genetic correlations of proportions (shaped by the unit sum)</span></span>
+<span id="cb9-68"><a href="#cb9-68" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            parameter estimate  lower   upper ess</span></span>
+<span id="cb9-69"><a href="#cb9-69" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    rG_prop[fat/prot]    0.107 -0.111  0.3128 151</span></span>
+<span id="cb9-70"><a href="#cb9-70" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    rG_prop[fat/lcts]    0.891  0.839  0.9377 385</span></span>
+<span id="cb9-71"><a href="#cb9-71" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rG_prop[fat/water]   -0.947 -0.969 -0.9221 399</span></span>
+<span id="cb9-72"><a href="#cb9-72" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rG_prop[prot/lcts]    0.075 -0.162  0.2821 589</span></span>
+<span id="cb9-73"><a href="#cb9-73" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  rG_prop[prot/water]   -0.300 -0.502 -0.0967 148</span></span>
+<span id="cb9-74"><a href="#cb9-74" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  rG_prop[lcts/water]   -0.955 -0.975 -0.9292 568</span></span>
+<span id="cb9-75"><a href="#cb9-75" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-76"><a href="#cb9-76" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Monte Carlo seed: 1</span></span>
+<span id="cb9-77"><a href="#cb9-77" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Some effective sample sizes are below 400.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>h2_min</code> and <code>h2_max</code> bracket the heritability of every log-contrast of the four parts. The g_max loadings show which parts move together genetically, relative to the rest. <code>h2_logratio[fat/prot]</code> is the heritability of the fat-to-protein ratio, which breeders already use. <code>prop_herd_logratio</code> is the herd share of each log-ratio’s variance, and <code>R2_fixed_logratio</code> the share explained by birth year; it is near zero, so whether it counts in the phenotypic variance does not matter. Water dominates the milk, so its proportion moves almost exactly opposite to the solids, and <code>rG_prop</code> between water and each solid is negative for that reason alone.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(s, <span class="at">sections =</span> <span class="fu">c</span>(<span class="st">"logratio"</span>, <span class="st">"other"</span>, <span class="st">"h2_prop"</span>, <span class="st">"rG_prop"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="figure">
+<p><img src="figures/case-study-plot-1.png" alt="plot of chunk plot" width="672"></p>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pedigree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.1: A three-generation pedigree: four grandparents, two parents and nine children.
-</figcaption>
-</figure>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(s, <span class="at">type =</span> <span class="st">"partition"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="figure">
+<p><img src="figures/case-study-plot-partition-1.png" alt="plot of chunk plot-partition" width="672"></p>
 </div>
+<section id="against-the-truth" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="against-the-truth"><span class="header-section-number">8.6.1</span> Against the truth</h3>
+<p>Because the data are simulated we can check the proportion-scale heritabilities against their true values (without the herd effect, which adds a little to the phenotypic variance in the data):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">comp_to_proportion</span>(truth<span class="sc">$</span>mu, truth<span class="sc">$</span>VA, truth<span class="sc">$</span>VR, truth<span class="sc">$</span>basis)<span class="sc">$</span>h2, <span class="dv">2</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   fat  prot  lcts water </span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  0.37  0.14  0.32  0.25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="the-solids" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="the-solids"><span class="header-section-number">8.6.2</span> The solids</h3>
+<p>Questions about the solids alone, such as the heritability of the fat share of the solids, concern log-ratios among fat, protein and lactose. The full model already answers them, without refitting and without dropping water:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>s_sol <span class="ot">&lt;-</span> <span class="fu">compQG</span>(fit, <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">logratios =</span> <span class="fu">c</span>(<span class="st">"fat/prot+lcts"</span>, <span class="st">"prot/lcts"</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"fat+prot+lcts/water"</span>))</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>s_sol[<span class="fu">grepl</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">+"</span>, s_sol<span class="sc">$</span>parameter), ]</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Compositional animal model: posterior median and 95% HPD interval</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Heritabilities are conditional on the fixed effects.</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Named log-ratios</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                                         parameter estimate  lower  upper ess</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                        h2_logratio[fat/prot+lcts]    0.291  0.221  0.350 756</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  h2_logratio[fat+prot+lcts/water]    0.251  0.195  0.322 560</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            rG_logratio[fat/prot+lcts ~ prot/lcts]   -0.674 -0.793 -0.532 426</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  rG_logratio[fat/prot+lcts ~ fat+prot+lcts/water]    0.540  0.376  0.692 431</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      rG_logratio[prot/lcts ~ fat+prot+lcts/water]   -0.672 -0.806 -0.542 569</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Monte Carlo seed: 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>h2_logratio[fat+prot+lcts/water]</code> is the heritability of the solids against water, the dry matter content on the log-ratio scale.</p>
+</section>
+</section>
+<section id="writing-it-up" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="writing-it-up"><span class="header-section-number">8.7</span> 7. Writing it up</h2>
+<p>A results sentence for this analysis could read:</p>
+<blockquote class="blockquote">
+<p>Milk composition was heritable in every direction: the heritability of log-contrasts among fat, protein, lactose and water ranged from 0.1 to 0.57 (posterior medians). The fat-to-protein log-ratio had a heritability of 0.5 (95% HPD 0.44 to 0.58).</p>
+</blockquote>
+<p>with a methods paragraph following the checklist at the end of <code>vignette("priors-convergence")</code>.</p>
+<p><code>generics::tidy(s)</code> gives a data frame for tables, and <code>comp_posterior(fit)</code> the full posterior for any further comparison.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -807,13 +1095,13 @@ Figure&nbsp;8.1: A three-generation pedigree: four grandparents, two parents and
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./07-random-regression.html" class="pagination-link" aria-label="07-random-regression">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">07-random-regression</span></span>
+      <a href="./07-random-regression.html" class="pagination-link" aria-label="Repeated measures and random regression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Repeated measures and random regression</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./09-joint-scans.html" class="pagination-link" aria-label="09-joint-scans">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">09-joint-scans</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./09-joint-scans.html" class="pagination-link" aria-label="Joint scans">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Joint scans</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

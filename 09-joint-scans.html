@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>9&nbsp; 09-joint-scans – Quantitative genetics of compositional traits</title>
+<title>9&nbsp; Joint scans – Quantitative genetics of compositional traits</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -89,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-joint-scans.html">QTL mapping in diversity populations</a></li><li class="breadcrumb-item"><a href="./09-joint-scans.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">09-joint-scans</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-joint-scans.html">QTL mapping in diversity populations</a></li><li class="breadcrumb-item"><a href="./09-joint-scans.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Joint scans</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -164,25 +199,25 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-animal-model.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">05-animal-model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The animal model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-priors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">06-priors</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Priors and convergence</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-random-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">07-random-regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Repeated measures and random regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-case-study.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">08-case-study</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Case study: milk composition</span></span></a>
   </div>
 </li>
       </ul>
@@ -196,19 +231,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-joint-scans.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">09-joint-scans</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Joint scans</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-strain-panels.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">10-strain-panels</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Strain panels</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-GxE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">11-GxE</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Gene-by-environment scans</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -290,15 +325,25 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#one-scan-per-part" id="toc-one-scan-per-part" class="nav-link active" data-scroll-target="#one-scan-per-part"><span class="header-section-number">9.1</span> One scan per part</a></li>
+  <li><a href="#one-joint-scan" id="toc-one-joint-scan" class="nav-link" data-scroll-target="#one-joint-scan"><span class="header-section-number">9.2</span> One joint scan</a></li>
+  <li><a href="#scans-of-ilr-coordinates-depend-on-the-basis" id="toc-scans-of-ilr-coordinates-depend-on-the-basis" class="nav-link" data-scroll-target="#scans-of-ilr-coordinates-depend-on-the-basis"><span class="header-section-number">9.3</span> Scans of ilr coordinates depend on the basis</a></li>
+  <li><a href="#scans-of-single-log-ratios-alongside-the-joint-test" id="toc-scans-of-single-log-ratios-alongside-the-joint-test" class="nav-link" data-scroll-target="#scans-of-single-log-ratios-alongside-the-joint-test"><span class="header-section-number">9.4</span> Scans of single log-ratios alongside the joint test</a></li>
+  <li><a href="#which-parts-move" id="toc-which-parts-move" class="nav-link" data-scroll-target="#which-parts-move"><span class="header-section-number">9.5</span> Which parts move</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-joint-scans.html">QTL mapping in diversity populations</a></li><li class="breadcrumb-item"><a href="./09-joint-scans.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">09-joint-scans</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-joint-scans.html">QTL mapping in diversity populations</a></li><li class="breadcrumb-item"><a href="./09-joint-scans.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Joint scans</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">09-joint-scans</span></h1>
+<h1 class="title"><span id="sec-joint-scans" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Joint scans</span></span></h1>
 </div>
 
 
@@ -315,8 +360,141 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>The usual way to map a composition is one scan per part, each proportion treated as its own trait. This article runs those scans with <code>qtl2::scan1()</code> beside the joint scan of <code>scan1comp()</code> on the same data, to show what the joint test changes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(qtl2comp)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(compcore)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">sim_comp_cross</span>(<span class="at">n =</span> <span class="dv">200</span>, <span class="at">n_chr =</span> <span class="dv">3</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>In the simulation, founders A and B at the middle of chromosome 1 raise the first pivot coordinate, cardiomyocytes against the other three cell types.</p>
+<section id="one-scan-per-part" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="one-scan-per-part"><span class="header-section-number">9.1</span> One scan per part</h2>
+<p>Scan each proportion as a separate trait with qtl2’s linear mixed model and LOCO kinship. qtl2 reports LOD scores; converting them to <code>-log10 p</code> with 7 degrees of freedom (8 founders) puts them on the scale of <code>scan1comp()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>single <span class="ot">&lt;-</span> qtl2<span class="sc">::</span><span class="fu">scan1</span>(sim<span class="sc">$</span>genoprobs, sim<span class="sc">$</span>pheno, sim<span class="sc">$</span>kinship)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>lod_to_p <span class="ot">&lt;-</span> <span class="cf">function</span>(lod, df) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span>stats<span class="sc">::</span><span class="fu">pchisq</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">10</span>) <span class="sc">*</span> lod, df, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">log.p =</span> <span class="cn">TRUE</span>) <span class="sc">/</span> <span class="fu">log</span>(<span class="dv">10</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>single_p <span class="ot">&lt;-</span> single</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>single_p[] <span class="ot">&lt;-</span> <span class="fu">lod_to_p</span>(single, <span class="at">df =</span> <span class="dv">7</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>tol <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#332288"</span>, <span class="st">"#88CCEE"</span>, <span class="st">"#44AA99"</span>, <span class="st">"#CC6677"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>ylim <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(single_p) <span class="sc">*</span> <span class="fl">1.05</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) {</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  qtl2<span class="sc">::</span><span class="fu">plot_scan1</span>(single_p, sim<span class="sc">$</span>map, <span class="at">lodcolumn =</span> j, <span class="at">col =</span> tol[j],</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>                   <span class="at">add =</span> j <span class="sc">&gt;</span> <span class="dv">1</span>, <span class="at">ylim =</span> ylim,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>                   <span class="at">ylab =</span> <span class="fu">expression</span>(<span class="sc">-</span>log[<span class="dv">10</span>]<span class="sc">~</span><span class="fu">italic</span>(p)))</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>graphics<span class="sc">::</span><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="fu">colnames</span>(sim<span class="sc">$</span>pheno), <span class="at">col =</span> tol, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>                 <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">ncol =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="09-joint-scans_files/figure-html/single-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The QTL appears in several parts. Closure forces it: when cardiomyocytes go up, the other shares must go down, so a single locus gives a peak in more than one proportion, and the four scans are views of one signal rather than separate findings. They are also four tests at every marker, and a genome-wide threshold has to allow for that.</p>
+</section>
+<section id="one-joint-scan" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="one-joint-scan"><span class="header-section-number">9.2</span> One joint scan</h2>
+<p><code>scan1comp()</code> tests the founder effects on all three ilr coordinates at once: one test per marker, with <code>7 x 3 = 21</code> degrees of freedom.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>joint <span class="ot">&lt;-</span> <span class="fu">scan1comp</span>(sim<span class="sc">$</span>genoprobs, sim<span class="sc">$</span>pheno, sim<span class="sc">$</span>kinship)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>chr <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">names</span>(sim<span class="sc">$</span>map), <span class="fu">lengths</span>(sim<span class="sc">$</span>map))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>peaks <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">joint =</span> <span class="fu">tapply</span>(joint[, <span class="dv">1</span>], chr, max))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (part <span class="cf">in</span> <span class="fu">colnames</span>(single_p)) {</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  peaks <span class="ot">&lt;-</span> <span class="fu">rbind</span>(peaks, <span class="fu">tapply</span>(single_p[, part], chr, max))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames</span>(peaks)[<span class="fu">nrow</span>(peaks)] <span class="ot">&lt;-</span> part</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(peaks, <span class="dv">2</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            1    2    3</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; joint   8.06 2.68 2.78</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; CM     10.04 2.26 2.97</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Fib     2.70 2.00 2.19</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Endo    4.29 1.82 2.53</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Immune  3.39 2.72 0.99</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Each row is the largest <code>-log10 p</code> on each chromosome. The joint test counts each locus once, its p-value already allows for every way the composition could change, and its permutation threshold (<code>scan1comp_perm()</code>) covers the whole composition in one step.</p>
+</section>
+<section id="scans-of-ilr-coordinates-depend-on-the-basis" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="scans-of-ilr-coordinates-depend-on-the-basis"><span class="header-section-number">9.3</span> Scans of ilr coordinates depend on the basis</h2>
+<p>Scanning ilr coordinates one at a time avoids closure, but the answer then depends on the basis. The first pivot coordinate lines up with the simulated QTL. Rotate the basis, and the same signal is spread over coordinates differently:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pivot <span class="ot">&lt;-</span> <span class="fu">comp_ilr</span>(sim<span class="sc">$</span>pheno)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Q <span class="ot">&lt;-</span> <span class="fu">qr.Q</span>(<span class="fu">qr</span>(withr<span class="sc">::</span><span class="fu">with_seed</span>(<span class="dv">5</span>, <span class="fu">matrix</span>(stats<span class="sc">::</span><span class="fu">rnorm</span>(<span class="dv">9</span>), <span class="dv">3</span>))))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>rotated <span class="ot">&lt;-</span> <span class="fu">comp_ilr</span>(sim<span class="sc">$</span>pheno, <span class="fu">comp_ilr_basis</span>(<span class="dv">4</span>, <span class="at">rotation =</span> Q,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                                              <span class="at">parts =</span> <span class="fu">colnames</span>(sim<span class="sc">$</span>pheno)))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>coord_peak <span class="ot">&lt;-</span> <span class="cf">function</span>(Z) {</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  Z <span class="ot">&lt;-</span> <span class="fu">unclass</span>(Z)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">attr</span>(Z, <span class="st">"basis"</span>) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> qtl2<span class="sc">::</span><span class="fu">scan1</span>(sim<span class="sc">$</span>genoprobs, Z, sim<span class="sc">$</span>kinship)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">apply</span>(out[<span class="fu">names</span>(sim<span class="sc">$</span>map[[<span class="st">"1"</span>]]), ], <span class="dv">2</span>, <span class="cf">function</span>(lod) <span class="fu">max</span>(<span class="fu">lod_to_p</span>(lod, <span class="dv">7</span>)))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">pivot =</span> <span class="fu">coord_peak</span>(pivot), <span class="at">rotated =</span> <span class="fu">coord_peak</span>(rotated)), <span class="dv">2</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            z1   z2   z3</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; pivot   13.16 2.03 2.88</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; rotated  2.14 6.51 6.74</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The joint test is the same in every basis, because it uses all coordinates and their full genetic and residual covariance (<code>vignette("qtl2comp")</code> shows this with a balance basis).</p>
+</section>
+<section id="scans-of-single-log-ratios-alongside-the-joint-test" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="scans-of-single-log-ratios-alongside-the-joint-test"><span class="header-section-number">9.4</span> Scans of single log-ratios alongside the joint test</h2>
+<p>The joint test spends <code>7 x 3 = 21</code> degrees of freedom at every marker. That suits a locus that shifts the whole composition. A locus that moves a single log-ratio, though, adds signal to one direction and only noise to the others, so the joint test loses power there. In a trial on the Diversity Outbred open-field data of Recla et al.&nbsp;(2014), a locus on chromosome 12 that moved only the share of time spent in the periphery was clear in a scan of that log-ratio but fell short in the joint test.</p>
+<p><code>scan1comp_lr()</code> scans log-ratios one at a time, each with 7 degrees of freedom. By default it scans each part against the geometric mean of the rest. <code>logratios = "coords"</code> scans each coordinate of a basis, such as a balance basis from <code>comp_sbp_basis()</code>, and a character vector scans log-ratios chosen in advance.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>by_part <span class="ot">&lt;-</span> <span class="fu">scan1comp_lr</span>(sim<span class="sc">$</span>genoprobs, sim<span class="sc">$</span>pheno, sim<span class="sc">$</span>kinship)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>chosen <span class="ot">&lt;-</span> <span class="fu">scan1comp_lr</span>(sim<span class="sc">$</span>genoprobs, sim<span class="sc">$</span>pheno, sim<span class="sc">$</span>kinship,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">logratios =</span> <span class="st">"CM+Fib/Endo+Immune"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>lr_peaks <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">joint =</span> <span class="fu">tapply</span>(joint[, <span class="dv">1</span>], chr, max))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (s <span class="cf">in</span> <span class="fu">list</span>(by_part, chosen)) {</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (lr <span class="cf">in</span> <span class="fu">colnames</span>(s)) {</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    lr_peaks <span class="ot">&lt;-</span> <span class="fu">rbind</span>(lr_peaks, <span class="fu">tapply</span>(s[, lr], chr, max))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rownames</span>(lr_peaks)[<span class="fu">nrow</span>(lr_peaks)] <span class="ot">&lt;-</span> lr</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(lr_peaks, <span class="dv">2</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                        1    2    3</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; joint               8.06 2.68 2.78</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; CM/rest            10.48 2.21 1.82</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Fib/rest            1.61 2.20 2.57</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Endo/rest           2.72 2.10 3.01</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Immune/rest         3.43 2.50 1.09</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; CM+Fib/Endo+Immune  4.61 1.40 1.95</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The simulated QTL acts on cardiomyocytes against the rest, so that log-ratio scores higher than the joint test at the same marker.</p>
+<p>Several log-ratios are several tests at every marker. <code>scan1comp_lr_perm()</code> permutes the genotypes once per permutation and scans every log-ratio with the same shuffle; its <code>max</code> column, the largest <code>-log10 p</code> over every log-ratio and the whole genome, gives a threshold that covers them all.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>lr_perm <span class="ot">&lt;-</span> <span class="fu">scan1comp_lr_perm</span>(sim<span class="sc">$</span>genoprobs, sim<span class="sc">$</span>pheno, sim<span class="sc">$</span>kinship,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>                             <span class="at">n_perm =</span> <span class="dv">50</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lr_perm, <span class="at">alpha =</span> <span class="fl">0.1</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; LOD thresholds (50 permutations)</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     CM/rest Fib/rest Endo/rest Immune/rest  max</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.1    2.77     2.73      2.98        3.09 4.08</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Use at least 1,000 permutations in practice. Choose the log-ratios before looking at the scans, and report them beside the joint scan rather than instead of it: scans of coordinates depend on the basis, as the previous section showed, and a locus whose effect falls between the chosen log-ratios is split over them.</p>
+</section>
+<section id="which-parts-move" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="which-parts-move"><span class="header-section-number">9.5</span> Which parts move</h2>
+<p>A joint peak says that the composition changes, not which parts. <code>scan1comp_coef()</code> answers that with clr effects, which do not depend on the basis.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>peak <span class="ot">&lt;-</span> <span class="fu">rownames</span>(joint)[<span class="fu">which.max</span>(joint)]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>eff <span class="ot">&lt;-</span> <span class="fu">scan1comp_coef</span>(sim<span class="sc">$</span>genoprobs, sim<span class="sc">$</span>pheno, sim<span class="sc">$</span>kinship, <span class="at">marker =</span> peak)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(eff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="09-joint-scans_files/figure-html/coef-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Founders A and B raise cardiomyocytes at the expense of the other parts, the one effect that the single-part scans split into separate peaks.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -797,13 +975,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./08-case-study.html" class="pagination-link" aria-label="08-case-study">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">08-case-study</span></span>
+      <a href="./08-case-study.html" class="pagination-link" aria-label="Case study: milk composition">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Case study: milk composition</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./10-strain-panels.html" class="pagination-link" aria-label="10-strain-panels">
-        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">10-strain-panels</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./10-strain-panels.html" class="pagination-link" aria-label="Strain panels">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Strain panels</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

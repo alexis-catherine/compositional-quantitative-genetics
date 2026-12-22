@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; 05-animal-model – Quantitative genetics of compositional traits</title>
+<title>5&nbsp; The animal model – Quantitative genetics of compositional traits</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -77,6 +112,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -89,7 +153,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-animal-model.html">Pedigree heritability</a></li><li class="breadcrumb-item"><a href="./05-animal-model.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">05-animal-model</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-animal-model.html">Pedigree heritability</a></li><li class="breadcrumb-item"><a href="./05-animal-model.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The animal model</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -164,25 +228,25 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-animal-model.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">05-animal-model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The animal model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-priors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">06-priors</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Priors and convergence</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-random-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">07-random-regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Repeated measures and random regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-case-study.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">08-case-study</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Case study: milk composition</span></span></a>
   </div>
 </li>
       </ul>
@@ -196,19 +260,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-joint-scans.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">09-joint-scans</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Joint scans</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-strain-panels.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">10-strain-panels</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Strain panels</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-GxE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">11-GxE</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Gene-by-environment scans</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -290,15 +354,28 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#from-pedigree-to-relatedness" id="toc-from-pedigree-to-relatedness" class="nav-link active" data-scroll-target="#from-pedigree-to-relatedness"><span class="header-section-number">5.1</span> From pedigree to relatedness</a></li>
+  <li><a href="#a-pedigree-with-a-known-answer" id="toc-a-pedigree-with-a-known-answer" class="nav-link" data-scroll-target="#a-pedigree-with-a-known-answer"><span class="header-section-number">5.2</span> A pedigree with a known answer</a></li>
+  <li><a href="#fitting-the-model" id="toc-fitting-the-model" class="nav-link" data-scroll-target="#fitting-the-model"><span class="header-section-number">5.3</span> Fitting the model</a></li>
+  <li><a href="#heritabilities" id="toc-heritabilities" class="nav-link" data-scroll-target="#heritabilities"><span class="header-section-number">5.4</span> Heritabilities</a></li>
+  <li><a href="#sec-denominator" id="toc-sec-denominator" class="nav-link" data-scroll-target="#sec-denominator"><span class="header-section-number">5.5</span> What goes in the denominator</a></li>
+  <li><a href="#sec-shared-environment" id="toc-sec-shared-environment" class="nav-link" data-scroll-target="#sec-shared-environment"><span class="header-section-number">5.6</span> What relatives share besides genes</a></li>
+  <li><a href="#what-to-report" id="toc-what-to-report" class="nav-link" data-scroll-target="#what-to-report"><span class="header-section-number">5.7</span> What to report</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-animal-model.html">Pedigree heritability</a></li><li class="breadcrumb-item"><a href="./05-animal-model.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">05-animal-model</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-animal-model.html">Pedigree heritability</a></li><li class="breadcrumb-item"><a href="./05-animal-model.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The animal model</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">05-animal-model</span></h1>
+<h1 class="title"><span id="sec-animal-model" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The animal model</span></span></h1>
 </div>
 
 
@@ -315,6 +392,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><a href="03-back-transform.html" class="quarto-xref"><span>Chapter 3</span></a> took the genetic and residual covariance matrices <code>VA</code> and <code>VR</code> as given. This chapter estimates them. The animal model does it by comparing relatives: if a trait is heritable, close relatives resemble each other more than distant ones, in proportion to the genes they share.</p>
 <div id="fig-animal-model" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Phenotype equals fixed effects plus genetic value plus residual. An arrow links a five by five relatedness matrix to the genetic value. Heritability is genetic variance over the sum of genetic, residual and fixed-effect variance.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-animal-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -325,8 +403,239 @@ Figure&nbsp;5.1: The animal model. A phenotype is split into fixed effects, a ge
 </figcaption>
 </figure>
 </div>
+<section id="from-pedigree-to-relatedness" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="from-pedigree-to-relatedness"><span class="header-section-number">5.1</span> From pedigree to relatedness</h2>
+<p>The relatedness matrix <code>A</code> comes from the pedigree alone. Its off-diagonal entries are the expected share of genes two individuals have in common: 0.5 for parent and offspring or full siblings, 0.25 for half-siblings. This is the family in <a href="#fig-animal-model" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>family <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">animal =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                     <span class="at">dam  =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="cn">NA</span>),</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                     <span class="at">sire =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">as.matrix</span>(MCMCglmm<span class="sc">::</span><span class="fu">inverseA</span>(family)<span class="sc">$</span>Ainv))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(A) <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(A, <span class="dv">2</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     1   2    3    4    5</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 1.0 0.0 0.50 0.50 0.50</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 0.0 1.0 0.50 0.50 0.00</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 0.5 0.5 1.00 0.50 0.25</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 0.5 0.5 0.50 1.00 0.25</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 0.5 0.0 0.25 0.25 1.00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>For a single trait, the model for individual <span class="math inline">\(i\)</span> is</p>
+<p><span class="math display">\[y_i = \text{fixed effects}_i + a_i + e_i, \qquad
+\operatorname{Cov}(a_i, a_j) = A_{ij} V_A, \qquad
+\operatorname{Var}(e_i) = V_R .\]</span></p>
+<p>Residuals are independent between individuals, so only the genetic values make relatives alike. That is what lets the two variances be told apart.</p>
+<p>A composition of <code>D</code> parts has <code>D - 1</code> ilr coordinates, and each individual gets a genetic value for every one of them. The variances become matrices:</p>
+<p><span class="math display">\[\operatorname{Cov}(\mathbf{a}_i, \mathbf{a}_j) = A_{ij} \mathbf{V}_A,
+\qquad \operatorname{Var}(\mathbf{e}_i) = \mathbf{V}_R .\]</span></p>
+<p>These are the <code>VA</code> and <code>VR</code> of <a href="03-back-transform.html" class="quarto-xref"><span>Chapter 3</span></a>, so everything in that chapter applies to them: single entries depend on the basis, and log-ratio and proportion summaries do not. The coordinates have to be fitted together. Separate models for each one would miss the genetic covariances, and without those no log-ratio other than the coordinates themselves has a heritability.</p>
+</section>
+<section id="a-pedigree-with-a-known-answer" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="a-pedigree-with-a-known-answer"><span class="header-section-number">5.2</span> A pedigree with a known answer</h2>
+<p>The mice here come from three generations of breeding. Each generation, 40 sires are mated to two dams each, and each dam has one litter of five. <code>comp_params()</code> sets the true genetic parameters and <code>simulate_comp()</code> draws a composition for every mouse born in the colony; the founders have no records.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ped <span class="ot">&lt;-</span> <span class="fu">simulate_pedigree</span>(<span class="at">n_gen =</span> <span class="dv">3</span>, <span class="at">n_per_gen =</span> <span class="dv">400</span>, <span class="at">n_sires =</span> <span class="dv">40</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>truth <span class="ot">&lt;-</span> <span class="fu">comp_params</span>(<span class="fu">c</span>(<span class="at">neut =</span> <span class="fl">0.50</span>, <span class="at">lymph =</span> <span class="fl">0.30</span>, <span class="at">mono =</span> <span class="fl">0.15</span>, <span class="at">eos =</span> <span class="fl">0.05</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">h2 =</span> <span class="fl">0.3</span>, <span class="at">structure =</span> <span class="st">"pleio"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>mice <span class="ot">&lt;-</span> <span class="fu">simulate_comp</span>(ped, truth, <span class="at">phenotyped =</span> ped<span class="sc">$</span>animal[ped<span class="sc">$</span>gen <span class="sc">&gt;</span> <span class="dv">0</span>])</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>parts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"neut"</span>, <span class="st">"lymph"</span>, <span class="st">"mono"</span>, <span class="st">"eos"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Two more things affect real blood counts, so they are added here. With each month of age neutrophils rise and lymphocytes fall, and littermates share an environment that shifts all four parts at random. As in <a href="04-testing.html" class="quarto-xref"><span>Chapter 4</span></a>, the effects are on the log amounts.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mice<span class="sc">$</span>litter <span class="ot">&lt;-</span> ped<span class="sc">$</span>dam[<span class="fu">match</span>(mice<span class="sc">$</span>animal, ped<span class="sc">$</span>animal)]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>mice<span class="sc">$</span>age <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">runif</span>(<span class="fu">nrow</span>(mice), <span class="dv">3</span>, <span class="dv">24</span>), <span class="dv">1</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>age_shift <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">neut =</span> <span class="fl">0.03</span>, <span class="at">lymph =</span> <span class="sc">-</span><span class="fl">0.03</span>, <span class="at">mono =</span> <span class="dv">0</span>, <span class="at">eos =</span> <span class="dv">0</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>litters <span class="ot">&lt;-</span> <span class="fu">unique</span>(mice<span class="sc">$</span>litter)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>litter_shift <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">4</span> <span class="sc">*</span> <span class="fu">length</span>(litters), <span class="at">sd =</span> <span class="fl">0.25</span>), <span class="at">ncol =</span> <span class="dv">4</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                       <span class="at">dimnames =</span> <span class="fu">list</span>(litters, parts))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>shift <span class="ot">&lt;-</span> <span class="fu">outer</span>(mice<span class="sc">$</span>age, age_shift) <span class="sc">+</span> litter_shift[mice<span class="sc">$</span>litter, ]</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>mice[parts] <span class="ot">&lt;-</span> <span class="fu">closure</span>(<span class="fu">as.matrix</span>(mice[parts]) <span class="sc">*</span> <span class="fu">exp</span>(shift))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mice, <span class="dv">3</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   animal      neut      lymph       mono        eos litter  age</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1   g1_1 0.6754548 0.08932682 0.07437335 0.16084500 g0_354 16.7</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2   g1_2 0.6755303 0.13214580 0.16632229 0.02600160 g0_354  7.9</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3   g1_3 0.5547583 0.04423974 0.38648387 0.01451809 g0_354 23.7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The litter effects have the same variance, 0.25², for every part and are independent between parts, so on any ilr basis their covariance matrix is 0.25² times the identity. That gives the true heritability of every log-ratio:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Psi <span class="ot">&lt;-</span> truth<span class="sc">$</span>basis</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>VL <span class="ot">&lt;-</span> <span class="fl">0.25</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">diag</span>(<span class="dv">3</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>VP <span class="ot">&lt;-</span> truth<span class="sc">$</span>VA <span class="sc">+</span> truth<span class="sc">$</span>VR <span class="sc">+</span> VL</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"neut/lymph"</span>, <span class="st">"neut/mono"</span>, <span class="st">"neut/eos"</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>           <span class="st">"lymph/mono"</span>, <span class="st">"lymph/eos"</span>, <span class="st">"mono/eos"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">parse_logratios</span>(pairs, parts)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>lr_var <span class="ot">&lt;-</span> <span class="cf">function</span>(V) <span class="fu">diag</span>(<span class="fu">t</span>(W) <span class="sc">%*%</span> Psi <span class="sc">%*%</span> V <span class="sc">%*%</span> <span class="fu">t</span>(Psi) <span class="sc">%*%</span> W)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>h2_true <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">lr_var</span>(truth<span class="sc">$</span>VA) <span class="sc">/</span> <span class="fu">lr_var</span>(VP), pairs)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(h2_true, <span class="dv">2</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; neut/lymph  neut/mono   neut/eos lymph/mono  lymph/eos   mono/eos </span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       0.44       0.13       0.29       0.36       0.09       0.26</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="fitting-the-model" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="fitting-the-model"><span class="header-section-number">5.3</span> Fitting the model</h2>
+<p><code>fit_comp_animal()</code> closes the parts, moves them to ilr coordinates and fits the multivariate animal model with MCMCglmm (Hadfield 2010). It needs the data, the names of the part columns and the pedigree. Age is a fixed effect, and litter is a random effect with its own covariance matrix.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">fit_comp_animal</span>(mice, parts, ped,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">covariates =</span> <span class="st">"age"</span>, <span class="at">random =</span> <span class="st">"litter"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                       <span class="at">nitt =</span> <span class="dv">63000</span>, <span class="at">burnin =</span> <span class="dv">3000</span>, <span class="at">thin =</span> <span class="dv">60</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The fits here take several minutes each, so this chapter loads saved copies of them and their summaries. The script that made them is <code>data/animal-model-fits.R</code>.</p>
+<p>MCMCglmm returns draws from the posterior distribution of the variances rather than a single estimate. Before reading them, check that there are enough effectively independent draws:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">comp_diagnostics</span>(fit)<span class="sc">$</span>verdict</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                               check   value</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    Smallest effective sample size 397.000</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     Largest lag-1 autocorrelation   0.355</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Heidelberger-Welch failures (VCV)   2.000</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                                            worst threshold status</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1                         traitz3:traitz1.animal    &gt;= 400  CHECK</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2                         traitz3:traitz2.animal    &lt;= 0.1  CHECK</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 traitz3:traitz2.litter, traitz2:traitz3.litter         0  CHECK</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>All three checks are flagged. The chain mixes slowly for some covariances, because the model has to divide family resemblance between genes and litter. A second chain gave the same median heritabilities to within 0.01, which is good enough for an example, but results for a paper need a chain several times longer. <a href="./06-priors.html">Chapter 6</a> covers convergence and priors.</p>
+</section>
+<section id="heritabilities" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="heritabilities"><span class="header-section-number">5.4</span> Heritabilities</h2>
+<p><code>compQG()</code> turns every draw of <code>VA</code>, <code>VR</code> and the litter matrix into the summaries of <a href="03-back-transform.html" class="quarto-xref"><span>Chapter 3</span></a>, and reports the median and a 95% credible interval for each:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">compQG</span>(fit, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>s[<span class="fu">grepl</span>(<span class="st">"^h2_(min|max|logratio)"</span>, s<span class="sc">$</span>parameter), ]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Compositional animal model: posterior median and 95% HPD interval</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Heritabilities are conditional on the fixed effects.</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Range of h2 over all log-contrasts</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  parameter estimate  lower upper  ess</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     h2_min   0.0836 0.0134 0.159  146</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     h2_max   0.5106 0.4015 0.622 1000</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Heritability of log-ratios</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                parameter estimate  lower upper  ess</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  h2_logratio[neut/lymph]    0.462 0.3461 0.585 1000</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   h2_logratio[neut/mono]    0.146 0.0562 0.257  361</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    h2_logratio[neut/eos]    0.254 0.1435 0.373  504</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  h2_logratio[lymph/mono]    0.383 0.2824 0.498  833</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   h2_logratio[lymph/eos]    0.183 0.0701 0.308  312</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    h2_logratio[mono/eos]    0.280 0.1534 0.405  785</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Monte Carlo seed: 1</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Some effective sample sizes are below 400.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Set beside the true values:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>h2 <span class="ot">&lt;-</span> s[<span class="fu">grepl</span>(<span class="st">"^h2_logratio"</span>, s<span class="sc">$</span>parameter), ]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">logratio =</span> pairs, <span class="at">true =</span> <span class="fu">round</span>(h2_true, <span class="dv">2</span>),</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">estimate =</span> <span class="fu">round</span>(h2<span class="sc">$</span>estimate, <span class="dv">2</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">lower =</span> <span class="fu">round</span>(h2<span class="sc">$</span>lower, <span class="dv">2</span>), <span class="at">upper =</span> <span class="fu">round</span>(h2<span class="sc">$</span>upper, <span class="dv">2</span>),</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">row.names =</span> <span class="cn">NULL</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     logratio true estimate lower upper</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 neut/lymph 0.44     0.46  0.35  0.59</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  neut/mono 0.13     0.15  0.06  0.26</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3   neut/eos 0.29     0.25  0.14  0.37</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 lymph/mono 0.36     0.38  0.28  0.50</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  lymph/eos 0.09     0.18  0.07  0.31</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6   mono/eos 0.26     0.28  0.15  0.40</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>All six intervals contain the true value. They are also wide: 1,200 mice in 240 litters place a heritability to within about 0.1 either way, which is normal for a study of this size.</p>
+<p>An interval that stops short of zero is not a test here. A variance cannot be negative, so the interval for a heritability lies above zero even when there is no genetic variance at all. <a href="./06-priors.html">Chapter 6</a> compares each estimate with what the prior alone would give.</p>
+<p>The same fit gives heritabilities of the proportions:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> truth<span class="sc">$</span>mu <span class="sc">+</span> <span class="fu">mean</span>(mice<span class="sc">$</span>age) <span class="sc">*</span> <span class="fu">drop</span>(age_shift <span class="sc">%*%</span> Psi)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>prop_true <span class="ot">&lt;-</span> <span class="fu">comp_to_proportion</span>(mu, truth<span class="sc">$</span>VA, truth<span class="sc">$</span>VR <span class="sc">+</span> VL, Psi,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>                                <span class="at">n_mc =</span> <span class="fl">1e5</span>, <span class="at">seed =</span> <span class="dv">1</span>)<span class="sc">$</span>h2</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>prop <span class="ot">&lt;-</span> s[<span class="fu">grepl</span>(<span class="st">"^h2_prop"</span>, s<span class="sc">$</span>parameter), ]</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">part =</span> parts, <span class="at">true =</span> <span class="fu">round</span>(prop_true, <span class="dv">2</span>),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>           <span class="at">estimate =</span> <span class="fu">round</span>(prop<span class="sc">$</span>estimate, <span class="dv">2</span>),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">lower =</span> <span class="fu">round</span>(prop<span class="sc">$</span>lower, <span class="dv">2</span>), <span class="at">upper =</span> <span class="fu">round</span>(prop<span class="sc">$</span>upper, <span class="dv">2</span>),</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>           <span class="at">row.names =</span> <span class="cn">NULL</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    part true estimate lower upper</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  neut 0.30     0.30  0.18  0.42</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 lymph 0.38     0.41  0.32  0.52</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  mono 0.14     0.16  0.07  0.25</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   eos 0.16     0.15  0.08  0.25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The true values are for a mouse of average age, because on this scale heritability depends on where the composition is centred. That is one more reason to report log-ratios first.</p>
+</section>
+<section id="sec-denominator" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-denominator"><span class="header-section-number">5.5</span> What goes in the denominator</h2>
+<p>Heritability is genetic variance over phenotypic variance, and there is more than one phenotypic variance to choose from. The rows above leave out the variance caused by age: they are the heritability among mice of the same age. The formula in <a href="#fig-animal-model" class="quarto-xref">Figure&nbsp;<span>5.1</span></a> counts it, which gives the heritability in the population as sampled, all ages together. In <code>compQG()</code> that is <code>fixed_variance = "include"</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>s_all <span class="ot">&lt;-</span> <span class="fu">compQG</span>(fit, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">fixed_variance =</span> <span class="st">"include"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pick <span class="ot">&lt;-</span> <span class="cf">function</span>(s, row) s<span class="sc">$</span>estimate[<span class="fu">grepl</span>(row, s<span class="sc">$</span>parameter)]</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">logratio =</span> pairs,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">same_age =</span> <span class="fu">round</span>(<span class="fu">pick</span>(s, <span class="st">"^h2_logratio"</span>), <span class="dv">2</span>),</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">all_ages =</span> <span class="fu">round</span>(<span class="fu">pick</span>(s_all, <span class="st">"^h2_logratio"</span>), <span class="dv">2</span>),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">age_share =</span> <span class="fu">round</span>(<span class="fu">pick</span>(s, <span class="st">"^R2_fixed_logratio"</span>), <span class="dv">2</span>))</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     logratio same_age all_ages age_share</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 neut/lymph     0.46     0.40      0.13</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  neut/mono     0.15     0.14      0.06</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3   neut/eos     0.25     0.24      0.04</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 lymph/mono     0.38     0.38      0.02</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  lymph/eos     0.18     0.18      0.02</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6   mono/eos     0.28     0.28      0.00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Age moves neutrophils and lymphocytes in opposite directions, so it matters most for <code>neut/lymph</code> and not at all for <code>mono/eos</code>. Each heritability is multiplied by <code>1 - age_share</code>.</p>
+<p>Neither version is more correct. Variance from age spread, sex or an experimental treatment often reflects how the study was designed, which is a reason to leave it out. Where it is part of the natural variation that selection acts on, there is a reason to count it (Wilson 2008; de Villemereuil et al.&nbsp;2018). Heritabilities from two studies are comparable only if they made the same choice, so report which one was used and which fixed effects were in the model.</p>
+<p>Random effects are different. The litter variance is always part of the phenotypic variance.</p>
+</section>
+<section id="sec-shared-environment" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-shared-environment"><span class="header-section-number">5.6</span> What relatives share besides genes</h2>
+<p>The model credits genes with any resemblance that follows the pedigree. Littermates are full siblings, but they also shared a dam, a cage and the same first weeks. Leave litter out of the model and that resemblance has nowhere to go but <code>VA</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>fit_no_litter <span class="ot">&lt;-</span> <span class="fu">fit_comp_animal</span>(mice, parts, ped, <span class="at">covariates =</span> <span class="st">"age"</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">nitt =</span> <span class="dv">63000</span>, <span class="at">burnin =</span> <span class="dv">3000</span>, <span class="at">thin =</span> <span class="dv">60</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>s_no_litter <span class="ot">&lt;-</span> <span class="fu">compQG</span>(fit_no_litter, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>h2_no_litter <span class="ot">&lt;-</span> s_no_litter[<span class="fu">grepl</span>(<span class="st">"^h2_logratio"</span>, s_no_litter<span class="sc">$</span>parameter), ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-litter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six log-ratios, each with two interval bars. The estimates without litter lie to the right of those with litter for every log-ratio. The true values fall inside all the intervals with litter, but clearly outside two of the intervals without it, neut/mono and lymph/eos.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-litter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-animal-model_files/figure-html/fig-litter-1.png" class="img-fluid figure-img" alt="Six log-ratios, each with two interval bars. The estimates without litter lie to the right of those with litter for every log-ratio. The true values fall inside all the intervals with litter, but clearly outside two of the intervals without it, neut/mono and lymph/eos." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-litter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: Heritability of each log-ratio with and without litter in the model: posterior medians and 95% credible intervals. Black bars mark the true values.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Without litter every heritability is overestimated (<a href="#fig-litter" class="quarto-xref">Figure&nbsp;<span>5.2</span></a>), and the ones that are truly low suffer most: <code>neut/mono</code> and <code>lymph/eos</code> come out at two or more times their true values, with intervals that exclude them. Nothing in the output warns of it. The chain passes more of the convergence checks than the correct model did, and most of the intervals are narrower.</p>
+<p>What makes genes and litter separable is the design. A mouse shares genes with its sire’s other litter, with its parents and with its cousins, but shares a litter environment only with its littermates. If every sire had one dam and there were a single generation, litter and family would be the same thing and no model could divide them (Kruuk and Hadfield 2007).</p>
+<p>The same reasoning applies to anything relatives have in common: cage, household, batch, clinic. Put it in <code>random</code> if it was recorded, and say so if it was not. Dams can also pass on a heritable maternal effect, which <code>fit_comp_animal(maternal = TRUE)</code> fits; see <code>vignette("model-extensions", package = "compQG")</code>.</p>
+</section>
+<section id="what-to-report" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="what-to-report"><span class="header-section-number">5.7</span> What to report</h2>
+<ul>
+<li>The log-ratio or proportion each heritability refers to, with its credible interval.</li>
+<li>The fixed effects, and whether their variance is in the denominator.</li>
+<li>The random effects, and any shared environment that could not be modelled.</li>
+<li>The size and depth of the pedigree, and how many of its members have records.</li>
+<li>The prior, the chain length and the smallest effective sample size (<a href="./06-priors.html">Chapter 6</a>).</li>
+</ul>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<ol type="1">
+<li>Draw the ages between 3 and 6 months instead of 3 and 24, and refit. Which columns of the table in <a href="#sec-denominator" class="quarto-xref"><span>Section 5.5</span></a> change, and why not the others?</li>
+<li>Regress each mouse’s <code>log(neut / lymph)</code>, adjusted for age, on the mean of its two parents. The slope estimates heritability with no animal model at all. Why doesn’t the litter effect inflate it?</li>
+<li>Refit with a different basis from <code>comp_ilr_basis(4, rotation = Q, parts = parts)</code>. Which numbers in <code>summary(fit)</code> change, and which rows of <code>compQG(fit)</code> stay the same up to sampling noise?</li>
+<li>Simulate one generation with one dam per sire (<code>n_gen = 1</code>, <code>n_sires = 80</code>, <code>dams_per_sire = 1</code>), again without records on the founders. What happens to the intervals for the genetic and litter variances?</li>
+</ol>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -812,8 +1121,8 @@ Figure&nbsp;5.1: The animal model. A phenotype is split into fixed effects, a ge
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./06-priors.html" class="pagination-link" aria-label="06-priors">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">06-priors</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./06-priors.html" class="pagination-link" aria-label="Priors and convergence">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Priors and convergence</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
