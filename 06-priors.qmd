@@ -1,1 +1,367 @@
-# 06-priors
+# Priors and convergence {#sec-priors}
+
+`compQG` fits its models by Markov chain Monte Carlo (MCMC) in MCMCglmm.
+Two things then need checking before any result is reported: that the
+chain has converged and sampled enough, and that the prior is not doing
+the work the data should do. This article covers both, and ends with a
+checklist for the methods section of a paper.
+
+
+```r
+library(compQG)
+set.seed(1)
+ped <- simulate_pedigree(n_gen = 3, n_per_gen = 400, n_sires = 40)
+truth <- comp_params(c(neut = 0.50, lymph = 0.30, mono = 0.15, eos = 0.05),
+                     h2 = 0.3, structure = "pleio")
+dat <- simulate_comp(ped, truth)
+parts <- c("neut", "lymph", "mono", "eos")
+```
+
+## 1. The priors
+
+Every covariance matrix in the model (genetic, residual, and any extra
+random effect) gets a prior. `fit_comp_animal(prior = )` offers three. All
+use the same isotropic scale, half the average variance of the ilr
+coordinates, so none of them favours one basis or one log-ratio over
+another.
+
+| `prior` | Random-effect matrices | Residual matrix | Implied prior on a log-ratio h2 |
+| --- | --- | --- | --- |
+| `"px"` (default) | parameter-expanded, `alpha.V = 1`, `nu = d + 1` | inverse-Wishart, `nu = d + 1` | close to flat between 0 and 1 |
+| `"iw"` | inverse-Wishart, `nu = d` | inverse-Wishart, `nu = d` | U-shaped: extra mass near 0 and 1 |
+| `"px_wide"` | parameter-expanded, `alpha.V = 1000`, `nu = d` | inverse-Wishart, `nu = d` | most mass near 1; kept only to compare with earlier results |
+
+Here `d` is the size of the matrix. Parameter expansion (Gelman 2006)
+gives a prior on standard deviations with a heavy tail and no spike at
+zero, which mixes better and does not pull small variances up. The
+inverse-Wishart prior is the classical choice, but with few degrees of
+freedom it pushes heritabilities toward the ends of their range.
+
+The prior used is stored in `fit$prior` (the list passed to MCMCglmm) and
+`fit$prior_spec`, so it can be reported exactly.
+
+
+```r
+fit <- fit_comp_animal(dat, parts, ped,
+                       nitt = 23000, burnin = 3000, thin = 20)
+str(fit$prior, max.level = 2)
+#>  chr "px"
+```
+
+Threshold outside traits get extra care by default
+(`threshold_prior = "probit"`): their means get a weakly informative
+normal prior instead of a flat one, and their rows of a parameter-expanded
+prior keep a working variance of 1. See `vignette("outside-traits")`.
+
+## 2. Prior against posterior: comp_prior_check()
+
+`comp_prior_check()` draws variance components from the prior, computes
+every summary from those draws exactly as `compQG()` does from the
+posterior, and puts prior and posterior side by side. No refit is needed.
+Summaries whose posterior interval is more than half as wide as their
+prior interval are flagged: the data say little about them.
+
+
+```r
+pc <- comp_prior_check(fit, n_draws = 500, seed = 1)
+pc
+#> Prior against posterior: medians and 95% intervals
+#> width_ratio: posterior over prior interval width; flagged above 0.5.
+#>
+#> 0 of 23 summaries flagged.
+#> The least informed:
+#>                parameter prior_median prior_lower prior_upper post_median
+#>               gmax_share       0.8716    5.54e-01       0.998       0.738
+#>                   h2_min       0.0158    1.53e-05       0.321       0.103
+#>        rG_prop[mono/eos]       0.4009   -9.88e-01       0.999      -0.513
+#>                   h2_max       0.8453    2.31e-01       0.996       0.557
+#>       rG_prop[neut/mono]      -0.6184   -9.95e-01       0.952       0.277
+#>  h2_logratio[neut/lymph]       0.3653    7.06e-03       0.967       0.521
+#>           h2_prop[lymph]       0.3711    6.11e-03       0.973       0.506
+#>       rG_prop[lymph/eos]       0.1152   -9.81e-01       0.987       0.605
+#>            h2_prop[neut]       0.3084    5.64e-03       0.979       0.449
+#>        rG_prop[neut/eos]      -0.2710   -9.92e-01       0.989      -0.619
+#>  post_lower post_upper width_ratio
+#>      0.6505      0.821       0.385
+#>      0.0521      0.168       0.362
+#>     -0.7313     -0.223       0.256
+#>      0.4620      0.651       0.247
+#>      0.0316      0.499       0.240
+#>      0.4259      0.618       0.200
+#>      0.4084      0.600       0.199
+#>      0.4023      0.791       0.198
+#>      0.3554      0.547       0.197
+#>     -0.7836     -0.405       0.191
+#>
+#> Seed: 1
+```
+
+
+```r
+plot(pc, parameters = "^h2_(min|max|logratio|prop)")
+```
+
+<div class="figure">
+<img src="figures/priors-convergence-prior-check-plot-1.png" alt="plot of chunk prior-check-plot" width="672" />
+<p class="caption">plot of chunk prior-check-plot</p>
+</div>
+
+`parameters` is a regular expression choosing the panels. Grey is the
+prior and orange the posterior. With 1,600 animals and a
+heritability around 0.3, every summary here is well informed. The ones
+most often flagged in real data are maternal shares, cross-sex genetic
+correlations, threshold traits and the higher-order terms of random
+regressions: report those with their prior.
+
+## 3. Sensitivity to the prior: comp_prior_sensitivity()
+
+A summary can be well informed and still move with the prior.
+`comp_prior_sensitivity()` refits the model with another prior (`"iw"`
+if you used `"px"`, and the reverse) and compares every summary. Those
+whose estimate moves by more than a quarter of the credible interval
+width are flagged:
+
+
+```r
+ps <- comp_prior_sensitivity(fit, seed = 1)
+ps
+#> Prior sensitivity: px (fitted) against iw (refit)
+#> 1 of 23 summaries move by more than 0.25 of their interval width.
+#>
+#> Flagged (largest moves first):
+#>  parameter    px    iw  shift shift_rel
+#>     h2_min 0.103 0.137 0.0339     0.293
+#>
+#> Seed: 1
+```
+
+`ps$table` holds every summary under both priors. Pass a different prior
+with `prior =` and any other argument for the refit through `...`. The
+refit takes as long as the original fit.
+
+## 4. Convergence of one chain: comp_diagnostics()
+
+`comp_diagnostics()` runs the usual single-chain checks and puts a verdict
+first:
+
+* the smallest effective sample size (ESS) of any fixed effect or
+  variance component, against `ess_min = 400`;
+* the largest lag-1 autocorrelation between kept draws, against
+  `autocorr_max = 0.1`;
+* any variance component that fails the Heidelberger-Welch
+  stationarity test.
+
+
+```r
+d <- comp_diagnostics(fit)
+d
+#> MCMC diagnostics (1000 kept draws)
+#>
+#>  check                             value
+#>  Smallest effective sample size    324.0
+#>  Largest lag-1 autocorrelation       0.4
+#>  Heidelberger-Welch failures (VCV)   2.0
+#>  worst                                        threshold status
+#>  traitz2:traitz3.animal                       >= 400    CHECK
+#>  traitz3:traitz2.animal                       <= 0.1    CHECK
+#>  traitz3:traitz1.units, traitz1:traitz3.units 0         CHECK
+#>
+#> Some checks failed.
+#>
+#> --- Effective sample sizes: fixed effects (Sol) ---
+#> traitz1 traitz2 traitz3
+#>  1000.0   828.9   771.1
+#>
+#> --- Effective sample sizes: variance components (VCV) ---
+#> traitz1:traitz1.animal traitz2:traitz1.animal traitz3:traitz1.animal
+#>                 1076.9                  397.0                  507.5
+#> traitz1:traitz2.animal traitz2:traitz2.animal traitz3:traitz2.animal
+#>                  397.0                  775.3                  323.9
+#> traitz1:traitz3.animal traitz2:traitz3.animal traitz3:traitz3.animal
+#>                  507.5                  323.9                  976.2
+#>  traitz1:traitz1.units  traitz2:traitz1.units  traitz3:traitz1.units
+#>                  972.0                  408.3                  665.4
+#>  traitz1:traitz2.units  traitz2:traitz2.units  traitz3:traitz2.units
+#>                  408.3                  763.9                  472.3
+#>  traitz1:traitz3.units  traitz2:traitz3.units  traitz3:traitz3.units
+#>                  665.4                  472.3                  910.2
+#>
+#> --- Autocorrelation: fixed effects (Sol) ---
+#>       traitz1 traitz2 traitz3
+#> Lag 0   1.000   1.000   1.000
+#> Lag 1  -0.013   0.042   0.013
+#>
+#> --- Autocorrelation: variance components (VCV) ---
+#>       traitz1:traitz1.animal traitz2:traitz1.animal traitz3:traitz1.animal
+#> Lag 0                  1.000                  1.000                  1.000
+#> Lag 1                  0.091                  0.352                  0.301
+#>       traitz1:traitz2.animal traitz2:traitz2.animal traitz3:traitz2.animal
+#> Lag 0                  1.000                  1.000                    1.0
+#> Lag 1                  0.352                  0.126                    0.4
+#>       traitz1:traitz3.animal traitz2:traitz3.animal traitz3:traitz3.animal
+#> Lag 0                  1.000                    1.0                  1.000
+#> Lag 1                  0.301                    0.4                  0.072
+#>       traitz1:traitz1.units traitz2:traitz1.units traitz3:traitz1.units
+#> Lag 0                 1.000                 1.000                   1.0
+#> Lag 1                 0.133                 0.255                   0.2
+#>       traitz1:traitz2.units traitz2:traitz2.units traitz3:traitz2.units
+#> Lag 0                 1.000                 1.000                 1.000
+#> Lag 1                 0.255                 0.133                 0.265
+#>       traitz1:traitz3.units traitz2:traitz3.units traitz3:traitz3.units
+#> Lag 0                   1.0                 1.000                 1.000
+#> Lag 1                   0.2                 0.265                 0.047
+#>
+#> --- Heidelberger-Welch tests: variance components (VCV) ---
+#>
+#>                        Stationarity start     p-value
+#>                        test         iteration
+#> traitz1:traitz1.animal passed        1        0.84817
+#> traitz2:traitz1.animal passed        1        0.23352
+#> traitz3:traitz1.animal passed        1        0.10367
+#> traitz1:traitz2.animal passed        1        0.23352
+#> traitz2:traitz2.animal passed        1        0.28869
+#> traitz3:traitz2.animal passed        1        0.40542
+#> traitz1:traitz3.animal passed        1        0.10367
+#> traitz2:traitz3.animal passed        1        0.40542
+#> traitz3:traitz3.animal passed        1        0.64526
+#> traitz1:traitz1.units  passed        1        0.82662
+#> traitz2:traitz1.units  passed        1        0.31853
+#> traitz3:traitz1.units  failed       NA        0.00771
+#> traitz1:traitz2.units  passed        1        0.31853
+#> traitz2:traitz2.units  passed        1        0.37202
+#> traitz3:traitz2.units  passed        1        0.38309
+#> traitz1:traitz3.units  failed       NA        0.00771
+#> traitz2:traitz3.units  passed        1        0.38309
+#> traitz3:traitz3.units  passed        1        0.57476
+#>
+#>                        Halfwidth Mean    Halfwidth
+#>                        test
+#> traitz1:traitz1.animal passed     0.1349 0.001182
+#> traitz2:traitz1.animal passed    -0.0833 0.001449
+#> traitz3:traitz1.animal passed     0.0986 0.001695
+#> traitz1:traitz2.animal passed    -0.0833 0.001449
+#> traitz2:traitz2.animal passed     0.1307 0.001727
+#> traitz3:traitz2.animal passed    -0.0884 0.002204
+#> traitz1:traitz3.animal passed     0.0986 0.001695
+#> traitz2:traitz3.animal passed    -0.0884 0.002204
+#> traitz3:traitz3.animal passed     0.2029 0.002305
+#> traitz1:traitz1.units  passed     0.2043 0.000914
+#> traitz2:traitz1.units  passed     0.0653 0.001177
+#> traitz3:traitz1.units  <NA>           NA       NA
+#> traitz1:traitz2.units  passed     0.0653 0.001177
+#> traitz2:traitz2.units  passed     0.3584 0.001469
+#> traitz3:traitz2.units  passed     0.0266 0.001613
+#> traitz1:traitz3.units  <NA>           NA       NA
+#> traitz2:traitz3.units  passed     0.0266 0.001613
+#> traitz3:traitz3.units  passed     0.5062 0.002054
+```
+
+`comp_diagnostics(fit, file = "out/model1")` also writes the report to
+`out/model1_diagnostics.txt` and trace and density plots to
+`out/model1_traces.pdf`. `plot(fit, type = "trace")` draws traces on
+screen.
+
+The ESS that matters most is that of the summaries you report, which
+`compQG()` shows in its `ess` column. Non-linear summaries such as
+`h2_min` and `gmax_share` usually have the lowest.
+
+## 5. Several chains: comp_gelman()
+
+One chain can look stable and still be stuck in one region.
+`comp_gelman()` runs more chains of the same model, each starting from
+variance components drawn far from the posterior (`disperse = 5` scales
+the start values up and down by up to five-fold), and computes the
+Gelman-Rubin statistic (R-hat) for every variance component and every
+summary. Values below 1.1 (`rhat_max`) mean the chains agree. Chains run
+in parallel on `cores` processes (on Windows, one after another).
+
+
+```r
+g <- comp_gelman(fit, chains = 4, seed = 1)
+g
+#> Gelman-Rubin check with 4 chains (seed 1)
+#>
+#>  level   max_psrf worst                  n_above threshold status
+#>  model   1.002    traitz3:traitz2.animal 0       1.1       ok
+#>  summary 1.002    rG_prop[neut/eos]      0       1.1       ok
+#>
+#> All chains agree.
+```
+
+The chains are also pooled into one fit, `g$pooled`, which `compQG()`
+and `comp_diagnostics()` accept like any other; they add ESS across
+chains and run within-chain tests:
+
+
+```r
+s_pooled <- compQG(g$pooled, seed = 1)
+s_pooled[s_pooled$parameter %in% c("h2_min", "h2_max",
+                                   "h2_logratio[neut/lymph]"), ]
+#> Compositional animal model: posterior median and 95% HPD interval
+#> Heritabilities are conditional on the fixed effects.
+#>
+#> Range of h2 over all log-contrasts
+#>  parameter estimate  lower upper  ess
+#>     h2_min    0.103 0.0456 0.164  770
+#>     h2_max    0.557 0.4621 0.652 2892
+#>
+#> Heritability of log-ratios
+#>                parameter estimate lower upper  ess
+#>  h2_logratio[neut/lymph]    0.521 0.431 0.621 3142
+#>
+#> Monte Carlo seed: 1
+```
+
+Four chains of the length you would run anyway is a good default: it
+quadruples the draws and checks convergence at the same wall-clock cost
+on a machine with four cores.
+
+## 6. How long to run
+
+The chains in these articles are short so that they build quickly. For
+results you report:
+
+1. Start with `nitt = 103000, burnin = 3000, thin = 100`, giving 1,000
+   kept draws. Time a short run first: run time grows linearly with
+   `nitt`, roughly linearly with the number of records, and with the cube
+   of the number of ilr coordinates plus outside traits.
+2. Check that every summary you report has ESS of at least 400, the
+   lag-1 autocorrelation is below 0.1, and R-hat across four chains is
+   below 1.1. If not, double `nitt` and `thin` and try again.
+3. Burn-in of a few thousand iterations is usually ample for these
+   models; the trace plots show whether the start is still visible.
+4. Slow mixers: outside threshold traits, maternal effects,
+   `by` models and random regressions of degree 2 or more need longer
+   chains, often 5 to 10 times longer.
+
+In an interactive session `fit_comp_animal()` shows a progress bar with
+an estimated time remaining, and the chain runs in a background R
+process. On a cluster, run independent chains as separate jobs with
+different seeds and combine them with `comp_gelman()`, or run
+`comp_gelman()` itself with `cores` set to the cores you requested.
+
+## 7. What to report
+
+The methods should give the parts and basis, the covariates and random
+effects, how zeros were replaced, the prior (`"px"`: `alpha.V = 1`,
+`nu = d + 1`, scale half the mean ilr variance) and the outcome of
+`comp_prior_sensitivity()`, the chain settings with the number of chains,
+the largest R-hat and the smallest ESS among reported summaries, and
+whether heritabilities are conditional on the fixed effects. Results
+should state their scale (log-ratio or proportion) and be given as
+posterior medians with 95% HPD intervals. Summaries flagged by
+`comp_prior_check()` are best reported with their prior intervals. Cite
+the package and MCMCglmm (`citation("compQG")`, `citation("MCMCglmm")`).
+
+## References
+
+* Gelman A (2006). Prior distributions for variance parameters in
+  hierarchical models. *Bayesian Analysis* 1:515-534.
+  [doi:10.1214/06-BA117A](https://doi.org/10.1214/06-BA117A)
+* Gelman A, Rubin DB (1992). Inference from iterative simulation using
+  multiple sequences. *Statistical Science* 7:457-472.
+  [doi:10.1214/ss/1177011136](https://doi.org/10.1214/ss/1177011136)
+* Hadfield JD (2010). MCMC methods for multi-response generalized linear
+  mixed models: the MCMCglmm R package. *Journal of Statistical Software*
+  33(2):1-22.
+  [doi:10.18637/jss.v033.i02](https://doi.org/10.18637/jss.v033.i02)

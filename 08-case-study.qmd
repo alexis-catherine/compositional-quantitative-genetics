@@ -1,3 +1,359 @@
-# 08-case-study
+# Case study: milk composition {#sec-pedigree-case-study}
 
-![A three-generation pedigree: four grandparents, two parents and nine children.](images/fig-pedigree.svg){#fig-pedigree fig-alt="Pedigree drawing with squares for males and circles for females: two grandparent couples, their son and daughter as a couple, and nine children."}
+This article follows one analysis from raw data to a results paragraph,
+the way it goes with real data: the columns are not named as the package
+expects, the parts are percentages, a covariate causes numerical trouble,
+and there is a herd effect to account for.
+
+The data are milk composition records from dairy cows: the percentages of
+fat, protein, lactose and water, with each cow's herd and birth year, and
+a pedigree. Real herd-book data cannot be shipped with the package, so we
+simulate a stand-in with realistic means and genetic parameters. Every
+step after the simulation is what you would run on real data.
+
+
+``` r
+library(compQG)
+```
+
+## 1. A stand-in data set
+
+Skip this section with real data. It builds a pedigree of 2,500 cows,
+true genetic parameters around a typical milk composition, a herd effect,
+and the quirks of real records: an id column called `cow_id`, unknown
+parents coded `0`, and percentages rounded to two decimals.
+
+
+``` r
+set.seed(2024)
+ped <- simulate_pedigree(n_gen = 4, n_per_gen = 500, n_sires = 25,
+                         dams_per_sire = 8)
+truth <- comp_params(c(fat = 0.040, prot = 0.033, lcts = 0.048,
+                       water = 0.879),
+                     h2 = 0.35, var_amount = 0.02, structure = "pleio")
+milk <- simulate_comp(ped, truth)
+
+# A herd effect on the ilr scale, then back to percentages.
+milk$herd <- sample(sprintf("H%02d", 1:40), nrow(milk), replace = TRUE)
+Z <- comp_ilr(milk[c("fat", "prot", "lcts", "water")], truth$basis)
+herd_eff <- MASS::mvrnorm(40, rep(0, 3), 0.15 * truth$VR)
+rownames(herd_eff) <- sprintf("H%02d", 1:40)
+Y <- comp_ilr_inv(Z + herd_eff[milk$herd, ], truth$basis)
+milk[c("fat", "prot", "lcts", "water")] <- round(100 * Y, 2)
+
+milk$birth_year <- 2015 + ped$gen[match(milk$animal, ped$animal)] +
+  sample(0:1, nrow(milk), replace = TRUE)
+names(milk)[names(milk) == "animal"] <- "cow_id"
+ped[is.na(ped)] <- "0"
+ped <- ped[c("animal", "sire", "dam")]
+```
+
+## 2. Look at the data
+
+
+``` r
+head(milk)
+#>   cow_id  fat prot lcts water herd birth_year
+#> 1   g0_1 3.71 3.31 4.08 88.90  H24       2015
+#> 2   g0_2 3.89 3.40 4.40 88.32  H12       2015
+#> 3   g0_3 4.97 4.28 6.78 83.96  H17       2016
+#> 4   g0_4 3.28 2.77 4.44 89.51  H21       2016
+#> 5   g0_5 4.00 2.96 5.37 87.67  H09       2015
+#> 6   g0_6 5.31 4.67 5.81 84.21  H21       2015
+summary(milk[c("fat", "prot", "lcts", "water")])
+#>       fat             prot            lcts            water      
+#>  Min.   :2.170   Min.   :1.700   Min.   : 2.280   Min.   :77.23  
+#>  1st Qu.:3.490   1st Qu.:2.870   1st Qu.: 4.070   1st Qu.:86.24  
+#>  Median :4.010   Median :3.250   Median : 4.780   Median :87.89  
+#>  Mean   :4.101   Mean   :3.318   Mean   : 4.932   Mean   :87.65  
+#>  3rd Qu.:4.660   3rd Qu.:3.710   3rd Qu.: 5.650   3rd Qu.:89.26  
+#>  Max.   :8.590   Max.   :6.440   Max.   :10.190   Max.   :93.02
+summary(rowSums(milk[c("fat", "prot", "lcts", "water")]))
+#>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+#>   99.99  100.00  100.00  100.00  100.00  100.01
+head(ped)
+#>   animal sire dam
+#> 1   g0_1    0   0
+#> 2   g0_2    0   0
+#> 3   g0_3    0   0
+#> 4   g0_4    0   0
+#> 5   g0_5    0   0
+#> 6   g0_6    0   0
+```
+
+Three things to note before fitting:
+
+* The parts are percentages, and rounding makes row sums differ
+  slightly from 100. `compQG` closes each row to 1, and says so.
+* Every part must be present, including water. Leaving water out and
+  analysing fat, protein and lactose as a three-part composition would
+  change every log-ratio, because their shares of the solids are a
+  different composition from their shares of the milk.
+* There are no zeros. With real data, check with
+  `colSums(milk[parts] == 0)`; see `vignette("compositional-primer", package = "compcore")`.
+
+## 3. A first try, and the warnings
+
+A very short run shows whether the data are read correctly before
+spending time on a long chain:
+
+
+``` r
+parts <- c("fat", "prot", "lcts", "water")
+fit0 <- fit_comp_animal(milk, parts, ped, id = "cow_id",
+                        covariates = "birth_year", random = "herd",
+                        nitt = 1000, burnin = 500, thin = 1)
+#> Warning: Rows of `data[parts]` rescaled to sum to 1 (row sums range from 99.99 to 100).
+#> Warning: Covariate(s) `birth_year` have a large mean for their spread; consider `scale_covariates = TRUE`.
+```
+
+The first warning comes from rounding: rows sum to between 99.99 and
+100.01 and were rescaled, which is harmless. A wider range would point to
+a missing or mis-coded part.
+
+The second is about `birth_year`, whose mean is near 2017 and standard
+deviation near 1. It is nearly collinear with the intercept, and on the
+ilr scale, where variances are small, that can make MCMCglmm's equations
+singular. With 30,000 real records it did ("Mixed model equations
+singular"). `scale_covariates = TRUE` fixes it and changes only the units
+of the slope.
+
+The pedigree was read by column name (`sire` and `dam` in any order), with
+`0` taken as an unknown parent, and `id = "cow_id"` matched the records to
+it.
+
+## 4. The model
+
+
+``` r
+fit <- fit_comp_animal(milk, parts, ped, id = "cow_id",
+                       covariates = "birth_year", scale_covariates = TRUE,
+                       random = "herd",
+                       nitt = 43000, burnin = 3000, thin = 40)
+#> Warning: Rows of `data[parts]` rescaled to sum to 1 (row sums range from 99.99 to 100).
+fit
+#> Compositional animal model (ilr scale, MCMCglmm)
+#>   Parts (4): fat, prot, lcts, water
+#>   Records: 2500 on 2500 individuals
+#>   Covariates: birth_year
+#>   Variance components: animal, herd, units
+#>   Posterior draws kept: 1000
+```
+
+For publication, run four chains of at least `nitt = 203000,
+thin = 200` with `comp_gelman()` (see `vignette("priors-convergence")`).
+Here one chain of 40,000 iterations keeps the article quick to rebuild.
+
+## 5. Check the fit
+
+
+``` r
+d <- comp_diagnostics(fit)
+d$verdict
+#>                               check   value                                                                                  worst threshold status
+#> 1    Smallest effective sample size 460.000                                                                 traitz2:traitz1.animal    >= 400     ok
+#> 2     Largest lag-1 autocorrelation   0.258                                                                 traitz3:traitz2.animal    <= 0.1  CHECK
+#> 3 Heidelberger-Welch failures (VCV)   4.000 traitz2:traitz1.herd, traitz3:traitz1.herd, traitz1:traitz2.herd, traitz1:traitz3.herd         0  CHECK
+```
+
+
+``` r
+pc <- comp_prior_check(fit, n_draws = 500, seed = 1)
+pc
+#> Prior against posterior: medians and 95% intervals
+#> width_ratio: posterior over prior interval width; flagged above 0.5.
+#> 
+#> 6 of 45 summaries flagged.
+#>                      parameter prior_median prior_lower prior_upper post_median post_lower post_upper width_ratio
+#>    R2_fixed_logratio[fat/prot]     2.71e-05    1.46e-06    1.56e-04    0.000531   1.32e-06    0.00562       36.31
+#>    R2_fixed_logratio[fat/lcts]     1.87e-04    7.29e-06    1.05e-03    0.001854   1.43e-05    0.00923        8.88
+#>   R2_fixed_logratio[fat/water]     1.38e-06    7.61e-08    6.32e-06    0.000406   2.10e-06    0.00396      632.86
+#>   R2_fixed_logratio[prot/lcts]     3.64e-04    1.83e-05    2.26e-03    0.001985   7.73e-06    0.01044        4.65
+#>  R2_fixed_logratio[prot/water]     4.33e-05    1.76e-06    2.59e-04    0.000496   2.25e-06    0.00495       19.21
+#>  R2_fixed_logratio[lcts/water]     1.90e-04    6.88e-06    1.30e-03    0.000773   1.28e-06    0.00635        4.92
+#> 
+#> Seed: 1
+```
+
+The coordinate key in `summary(fit)` tells us what MCMCglmm's traits are:
+
+
+``` r
+attr(fit$basis, "contrasts")
+#> [1] "fat / prot+lcts+water" "prot / lcts+water"     "lcts / water"
+```
+
+## 6. Results
+
+
+``` r
+s <- compQG(fit, seed = 1)
+s
+#> Compositional animal model: posterior median and 95% HPD interval
+#> Heritabilities are conditional on the fixed effects.
+#> Covariates explain 0.041% to 0.2% of log-ratio variance.
+#> 
+#> Range of h2 over all log-contrasts
+#>  parameter estimate  lower upper ess
+#>     h2_min    0.105 0.0651 0.148 445
+#>     h2_max    0.574 0.5123 0.644 623
+#> 
+#> Leading genetic axis: share of genetic variance, clr loadings
+#>    parameter estimate  lower  upper ess
+#>   gmax_share    0.784  0.726  0.838 569
+#>    gmax[fat]    0.456  0.400  0.513 784
+#>   gmax[prot]   -0.501 -0.583 -0.435 817
+#>   gmax[lcts]    0.541  0.487  0.591 798
+#>  gmax[water]   -0.496 -0.559 -0.409 802
+#> 
+#> Heritability of log-ratios
+#>                parameter estimate  lower upper  ess
+#>    h2_logratio[fat/prot]    0.504 0.4378 0.575  910
+#>    h2_logratio[fat/lcts]    0.128 0.0779 0.190  452
+#>   h2_logratio[fat/water]    0.361 0.3033 0.430  592
+#>   h2_logratio[prot/lcts]    0.420 0.3463 0.487  823
+#>  h2_logratio[prot/water]    0.137 0.0898 0.203  464
+#>  h2_logratio[lcts/water]    0.317 0.2485 0.383 1036
+#> 
+#> Evolvability: V_A of log-ratios (mean-standardised) and CV_A (%) of proportions
+#>                parameter estimate    lower    upper  ess
+#>    VA_logratio[fat/prot]  0.01923  0.01608  0.02240  858
+#>    VA_logratio[fat/lcts]  0.00374  0.00214  0.00562  439
+#>   VA_logratio[fat/water]  0.01910  0.01531  0.02319  607
+#>   VA_logratio[prot/lcts]  0.02220  0.01825  0.02700  841
+#>  VA_logratio[prot/water]  0.00632  0.00385  0.00934  507
+#>  VA_logratio[lcts/water]  0.02174  0.01671  0.02709 1000
+#>            CVA_prop[fat] 12.49501 11.29839 13.81106  606
+#>           CVA_prop[prot]  7.41477  5.96270  9.00298  535
+#>           CVA_prop[lcts] 13.40086 11.80828 15.04051 1000
+#>          CVA_prop[water]  1.34027  1.16237  1.51312  630
+#> 
+#> Variance shares of other random effects
+#>                       parameter estimate  lower upper  ess
+#>    prop_herd_logratio[fat/prot]   0.1011 0.0637 0.153 1000
+#>    prop_herd_logratio[fat/lcts]   0.1286 0.0815 0.195 1000
+#>   prop_herd_logratio[fat/water]   0.0867 0.0542 0.135 1000
+#>   prop_herd_logratio[prot/lcts]   0.0872 0.0542 0.133  800
+#>  prop_herd_logratio[prot/water]   0.1301 0.0810 0.195 1000
+#>  prop_herd_logratio[lcts/water]   0.0968 0.0532 0.150 1000
+#> 
+#> Variance share explained by covariates
+#>                      parameter estimate    lower   upper  ess
+#>    R2_fixed_logratio[fat/prot] 0.000531 1.13e-10 0.00427 1000
+#>    R2_fixed_logratio[fat/lcts] 0.001854 1.10e-07 0.00745 1000
+#>   R2_fixed_logratio[fat/water] 0.000406 2.03e-09 0.00325 1000
+#>   R2_fixed_logratio[prot/lcts] 0.001985 7.60e-10 0.00897 1000
+#>  R2_fixed_logratio[prot/water] 0.000496 4.09e-10 0.00357 1000
+#>  R2_fixed_logratio[lcts/water] 0.000773 2.56e-10 0.00530 1000
+#> 
+#> Heritability of proportions
+#>       parameter estimate  lower upper  ess
+#>    h2_prop[fat]    0.362 0.3000 0.430  617
+#>   h2_prop[prot]    0.143 0.0971 0.212  247
+#>   h2_prop[lcts]    0.312 0.2462 0.379 1000
+#>  h2_prop[water]    0.267 0.2010 0.330  744
+#> 
+#> Genetic correlations of proportions (shaped by the unit sum)
+#>            parameter estimate  lower   upper ess
+#>    rG_prop[fat/prot]    0.107 -0.111  0.3128 151
+#>    rG_prop[fat/lcts]    0.891  0.839  0.9377 385
+#>   rG_prop[fat/water]   -0.947 -0.969 -0.9221 399
+#>   rG_prop[prot/lcts]    0.075 -0.162  0.2821 589
+#>  rG_prop[prot/water]   -0.300 -0.502 -0.0967 148
+#>  rG_prop[lcts/water]   -0.955 -0.975 -0.9292 568
+#> 
+#> Monte Carlo seed: 1
+#> Some effective sample sizes are below 400.
+```
+
+`h2_min` and `h2_max` bracket the heritability of every log-contrast of
+the four parts. The g_max loadings show which parts move together
+genetically, relative to the rest. `h2_logratio[fat/prot]` is the
+heritability of the fat-to-protein ratio, which breeders already use.
+`prop_herd_logratio` is the herd share of each log-ratio's variance, and
+`R2_fixed_logratio` the share explained by birth year; it is near zero, so
+whether it counts in the phenotypic variance does not matter. Water
+dominates the milk, so its proportion moves almost exactly opposite to
+the solids, and `rG_prop` between water and each solid is negative for
+that reason alone.
+
+
+``` r
+plot(s, sections = c("logratio", "other", "h2_prop", "rG_prop"))
+```
+
+<div class="figure">
+<img src="figures/case-study-plot-1.png" alt="plot of chunk plot" width="672" />
+</div>
+
+
+``` r
+plot(s, type = "partition")
+```
+
+<div class="figure">
+<img src="figures/case-study-plot-partition-1.png" alt="plot of chunk plot-partition" width="672" />
+</div>
+
+### Against the truth
+
+Because the data are simulated we can check the proportion-scale
+heritabilities against their true values (without the herd effect, which
+adds a little to the phenotypic variance in the data):
+
+
+``` r
+set.seed(1)
+round(comp_to_proportion(truth$mu, truth$VA, truth$VR, truth$basis)$h2, 2)
+#>   fat  prot  lcts water 
+#>  0.37  0.14  0.32  0.25
+```
+
+### The solids
+
+Questions about the solids alone, such as the heritability of the fat
+share of the solids, concern log-ratios among fat, protein and lactose.
+The full model already answers them, without refitting and without
+dropping water:
+
+
+``` r
+s_sol <- compQG(fit, seed = 1,
+                logratios = c("fat/prot+lcts", "prot/lcts",
+                              "fat+prot+lcts/water"))
+s_sol[grepl("\\+", s_sol$parameter), ]
+#> Compositional animal model: posterior median and 95% HPD interval
+#> Heritabilities are conditional on the fixed effects.
+#> 
+#> Named log-ratios
+#>                                         parameter estimate  lower  upper ess
+#>                        h2_logratio[fat/prot+lcts]    0.291  0.221  0.350 756
+#>                  h2_logratio[fat+prot+lcts/water]    0.251  0.195  0.322 560
+#>            rG_logratio[fat/prot+lcts ~ prot/lcts]   -0.674 -0.793 -0.532 426
+#>  rG_logratio[fat/prot+lcts ~ fat+prot+lcts/water]    0.540  0.376  0.692 431
+#>      rG_logratio[prot/lcts ~ fat+prot+lcts/water]   -0.672 -0.806 -0.542 569
+#> 
+#> Monte Carlo seed: 1
+```
+
+`h2_logratio[fat+prot+lcts/water]` is the heritability of the solids
+against water, the dry matter content on the log-ratio scale.
+
+## 7. Writing it up
+
+A results sentence for this analysis could read:
+
+> Milk composition was heritable in every direction: the heritability of
+> log-contrasts among fat, protein, lactose and water ranged from
+> 0.1 to
+> 0.57 (posterior medians).
+> The fat-to-protein log-ratio had a heritability of
+> 0.5
+> (95% HPD 0.44
+> to 0.58).
+
+with a methods paragraph following the checklist at the end of
+`vignette("priors-convergence")`.
+
+`generics::tidy(s)` gives a data frame for tables, and
+`comp_posterior(fit)` the full posterior for any further comparison.

@@ -1,1 +1,585 @@
-# 07-random-regression
+# Repeated measures and random regression {#sec-random-regression}
+
+Compositions are often measured more than once on the same individual:
+blood differentials at several ages, milk composition across a lactation,
+the gut microbiome over a season. Repeated records carry more information
+than single ones, but they are not independent, and treating them as if
+they were overstates the evidence and inflates the heritability.
+
+`compQG` offers two ways to model them:
+
+1. A repeatability model (`repeated = TRUE`). Each individual gets a
+   permanent-environment effect shared by all its records. Genetic and
+   permanent variances are the same at every age. This is the place to
+   start, and it gives the repeatability of every log-ratio, part and
+   balance.
+2. A random regression model (`age = "age"`). Each individual's
+   genetic and permanent values follow a curve in age, so variances,
+   heritabilities and repeatabilities can change with age, and the
+   genetic correlation between ages can be below one.
+
+
+``` r
+library(compQG)
+set.seed(1)
+ped <- simulate_pedigree(n_gen = 2, n_per_gen = 400, n_sires = 40)
+tp <- comp_params(c(neut = 0.50, lymph = 0.30, mono = 0.15, eos = 0.05),
+                  h2 = 0.3)
+parts <- c("neut", "lymph", "mono", "eos")
+```
+
+## 1. Data
+
+Repeated records need one row per record, with the individual's id in
+every row. Other columns, such as age or date, identify the record.
+`simulate_comp()` simulates such data. Here each individual has three
+records, and a permanent-environment covariance (`VPE`) half the size of
+the within-individual residual (`params$VR`):
+
+
+``` r
+dat <- simulate_comp(ped, tp, n_records = 3, VPE = 0.5 * tp$VR)
+head(dat)
+#>   animal record      neut      lymph       mono        eos
+#> 1   g0_1      1 0.1492520 0.63463999 0.19190533 0.02420272
+#> 2   g0_2      1 0.4040268 0.21903297 0.36533120 0.01160906
+#> 3   g0_3      1 0.7366763 0.05192942 0.14747383 0.06392041
+#> 4   g0_4      1 0.5694418 0.37069560 0.04113876 0.01872380
+#> 5   g0_5      1 0.3327095 0.35273096 0.30022318 0.01433632
+#> 6   g0_6      1 0.2758752 0.45958826 0.20403217 0.06050440
+table(table(dat$animal))
+#> 
+#>    3 
+#> 1200
+```
+
+Individuals with a single record can stay in the data: they still inform
+the genetic and residual variances.
+
+## 2. The repeatability model
+
+```
+random = ~ us(trait):animal + us(trait):permanent
+```
+
+`repeated = TRUE` adds the permanent-environment term. It captures
+everything that makes an individual consistently different from others
+that is not additive genetic: non-additive genetic effects, early
+environment, lasting condition.
+
+
+``` r
+fit_rep <- fit_comp_animal(dat, parts, ped, repeated = TRUE,
+                           nitt = 23000, burnin = 3000, thin = 20)
+fit_rep
+#> Compositional animal model (ilr scale, MCMCglmm)
+#>   Parts (4): neut, lymph, mono, eos
+#>   Records: 3600 on 1200 individuals
+#>   Variance components: animal, permanent, units
+#>   Posterior draws kept: 1000
+s_rep <- compQG(fit_rep, seed = 1)
+s_rep
+#> Compositional animal model: posterior median and 95% HPD interval
+#> Heritabilities are conditional on the fixed effects.
+#> 
+#> Range of h2 over all log-contrasts
+#>  parameter estimate  lower upper ess
+#>     h2_min    0.103 0.0519 0.155 331
+#>     h2_max    0.329 0.2372 0.421 486
+#> 
+#> Leading genetic axis: share of genetic variance, clr loadings
+#>    parameter estimate  lower upper ess
+#>   gmax_share    0.465  0.386 0.566 422
+#>   gmax[neut]   -0.399 -0.841 0.190 531
+#>  gmax[lymph]   -0.131 -0.865 0.681 623
+#>   gmax[mono]    0.723  0.148 0.866 401
+#>    gmax[eos]   -0.185 -0.731 0.435 713
+#> 
+#> Heritability of log-ratios
+#>                parameter estimate  lower upper ess
+#>  h2_logratio[neut/lymph]    0.283 0.1899 0.398 347
+#>   h2_logratio[neut/mono]    0.274 0.1887 0.359 439
+#>    h2_logratio[neut/eos]    0.142 0.0824 0.218 311
+#>  h2_logratio[lymph/mono]    0.218 0.1319 0.308 420
+#>   h2_logratio[lymph/eos]    0.154 0.0972 0.221 503
+#>    h2_logratio[mono/eos]    0.149 0.0795 0.216 641
+#> 
+#> Evolvability: V_A of log-ratios (mean-standardised) and CV_A (%) of proportions
+#>                parameter estimate  lower  upper ess
+#>  VA_logratio[neut/lymph]    0.246  0.148  0.350 327
+#>   VA_logratio[neut/mono]    0.307  0.200  0.417 470
+#>    VA_logratio[neut/eos]    0.190  0.111  0.308 312
+#>  VA_logratio[lymph/mono]    0.291  0.168  0.422 422
+#>   VA_logratio[lymph/eos]    0.251  0.153  0.366 504
+#>    VA_logratio[mono/eos]    0.266  0.142  0.401 648
+#>           CVA_prop[neut]   20.465 16.626 24.350 502
+#>          CVA_prop[lymph]   26.469 20.197 31.714 372
+#>           CVA_prop[mono]   34.675 28.285 41.120 409
+#>            CVA_prop[eos]   31.782 22.826 38.898 289
+#> 
+#> Variance shares of other random effects
+#>                            parameter estimate lower upper ess
+#>  prop_permanent_logratio[neut/lymph]    0.266 0.179 0.354 335
+#>   prop_permanent_logratio[neut/mono]    0.222 0.147 0.295 441
+#>    prop_permanent_logratio[neut/eos]    0.266 0.198 0.331 346
+#>  prop_permanent_logratio[lymph/mono]    0.256 0.183 0.342 467
+#>   prop_permanent_logratio[lymph/eos]    0.276 0.216 0.340 534
+#>    prop_permanent_logratio[mono/eos]    0.237 0.175 0.303 672
+#> 
+#> Heritability of proportions
+#>       parameter estimate  lower upper ess
+#>   h2_prop[neut]   0.2876 0.1936 0.389 480
+#>  h2_prop[lymph]   0.2365 0.1416 0.328 375
+#>   h2_prop[mono]   0.2075 0.1399 0.282 412
+#>    h2_prop[eos]   0.0839 0.0432 0.125 304
+#> 
+#> Repeatability
+#>                 parameter estimate lower upper  ess
+#>  rep_logratio[neut/lymph]    0.551 0.514 0.583  791
+#>   rep_logratio[neut/mono]    0.498 0.462 0.537 1000
+#>    rep_logratio[neut/eos]    0.411 0.377 0.448 1000
+#>  rep_logratio[lymph/mono]    0.476 0.439 0.510  773
+#>   rep_logratio[lymph/eos]    0.431 0.399 0.468 1000
+#>    rep_logratio[mono/eos]    0.387 0.348 0.426 1000
+#>            rep_prop[neut]    0.517 0.479 0.556  870
+#>           rep_prop[lymph]    0.495 0.457 0.532  808
+#>            rep_prop[mono]    0.407 0.368 0.442  884
+#>             rep_prop[eos]    0.277 0.248 0.309 1000
+#> 
+#> Genetic correlations of proportions (shaped by the unit sum)
+#>            parameter estimate  lower   upper ess
+#>  rG_prop[neut/lymph]  -0.7178 -0.841 -0.5630 344
+#>   rG_prop[neut/mono]  -0.5331 -0.723 -0.3221 315
+#>    rG_prop[neut/eos]  -0.1156 -0.433  0.1797 335
+#>  rG_prop[lymph/mono]  -0.1694 -0.459  0.0854 426
+#>   rG_prop[lymph/eos]  -0.1731 -0.487  0.1616 325
+#>    rG_prop[mono/eos]   0.0452 -0.285  0.3665 582
+#> 
+#> Monte Carlo seed: 1
+#> Some effective sample sizes are below 400.
+```
+
+### What the rows mean
+
+With repeated records the phenotypic variance of a log-ratio splits into
+additive genetic (V_A), permanent-environment (V_PE) and residual
+(V_R) variance, plus any other random effects:
+
+| Row | Formula | Meaning |
+| --- | --- | --- |
+| `h2_logratio[a/b]` | V_A / V_P | heritability of log(a / b) |
+| `prop_permanent_logratio[a/b]` | V_PE / V_P | share due to the permanent environment |
+| `rep_logratio[a/b]` | (V_A + V_PE) / V_P | repeatability of log(a / b) |
+| `rep_prop[part]` | as above, on the proportion scale | repeatability of the part's proportion |
+| `rep_coord[balance]` | as above, for one ilr coordinate | repeatability of a balance (with `coords = TRUE`) |
+
+Repeatability is the correlation between two records of the same
+individual: how consistent individuals are. It is an upper bound for
+heritability, so `rep_logratio` is always at least `h2_logratio`, and
+`rep_logratio = h2_logratio + prop_permanent_logratio` holds draw by
+draw. With `maternal = TRUE`, the maternal genetic variance is shared by
+all records of an individual and counts toward repeatability too. Other
+random effects in `random`, such as batch or year, change between
+records and are not counted.
+
+`rep_prop[part]` uses the same back-transformation as `h2_prop`
+(`vignette("reading-output")`), so it is on the scale the parts were
+measured on and is always at least `h2_prop[part]`.
+
+
+``` r
+s_rep[grepl("^rep_|^h2_prop", s_rep$parameter), ]
+#> Compositional animal model: posterior median and 95% HPD interval
+#> Heritabilities are conditional on the fixed effects.
+#> 
+#> Heritability of proportions
+#>       parameter estimate  lower upper ess
+#>   h2_prop[neut]   0.2876 0.1936 0.389 480
+#>  h2_prop[lymph]   0.2365 0.1416 0.328 375
+#>   h2_prop[mono]   0.2075 0.1399 0.282 412
+#>    h2_prop[eos]   0.0839 0.0432 0.125 304
+#> 
+#> Repeatability
+#>                 parameter estimate lower upper  ess
+#>  rep_logratio[neut/lymph]    0.551 0.514 0.583  791
+#>   rep_logratio[neut/mono]    0.498 0.462 0.537 1000
+#>    rep_logratio[neut/eos]    0.411 0.377 0.448 1000
+#>  rep_logratio[lymph/mono]    0.476 0.439 0.510  773
+#>   rep_logratio[lymph/eos]    0.431 0.399 0.468 1000
+#>    rep_logratio[mono/eos]    0.387 0.348 0.426 1000
+#>            rep_prop[neut]    0.517 0.479 0.556  870
+#>           rep_prop[lymph]    0.495 0.457 0.532  808
+#>            rep_prop[mono]    0.407 0.368 0.442  884
+#>             rep_prop[eos]    0.277 0.248 0.309 1000
+#> 
+#> Monte Carlo seed: 1
+#> Some effective sample sizes are below 400.
+```
+
+### Repeatability of balances
+
+To get the repeatability of each balance of a partition you chose, fit in
+that basis and ask for coordinates (see `vignette("custom-bases")`):
+
+
+``` r
+partition <- cbind(
+  myeloid_vs_lymphoid = c(neut = 1, lymph = -1, mono = 1, eos = 1),
+  neut_vs_mono_eos    = c(1, 0, -1, -1),
+  mono_vs_eos         = c(0, 0, 1, -1))
+rownames(partition) <- parts
+fit_rep_sbp <- fit_comp_animal(dat, parts, ped, repeated = TRUE,
+                               basis = comp_sbp_basis(partition),
+                               nitt = 23000, burnin = 3000, thin = 20)
+s_sbp <- compQG(fit_rep_sbp, seed = 1, coords = TRUE)
+s_sbp[grepl("_coord\\[", s_sbp$parameter) &
+        !grepl("^rG_", s_sbp$parameter), ]
+#> Compositional animal model: posterior median and 95% HPD interval
+#> Heritabilities are conditional on the fixed effects.
+#> 
+#> Repeatability
+#>                         parameter estimate lower upper  ess
+#>  rep_coord[neut+mono+eos / lymph]    0.503 0.466 0.535  855
+#>        rep_coord[neut / mono+eos]    0.487 0.451 0.524  851
+#>             rep_coord[mono / eos]    0.387 0.349 0.423 1000
+#> 
+#> ilr coordinates (basis-dependent)
+#>                        parameter estimate  lower upper ess
+#>  h2_coord[neut+mono+eos / lymph]    0.220 0.1271 0.309 551
+#>        h2_coord[neut / mono+eos]    0.237 0.1527 0.322 507
+#>             h2_coord[mono / eos]    0.146 0.0799 0.218 548
+#> 
+#> Monte Carlo seed: 1
+```
+
+### Plots
+
+The repeatability rows have their own section in forest plots, and
+`type = "partition"` shows how each log-ratio's variance splits into
+genetic, permanent-environment and residual parts:
+
+
+``` r
+plot(s_rep, sections = c("logratio", "repeatability"))
+```
+
+<div class="figure">
+<img src="figures/repeated-measures-rep-plot-1.png" alt="plot of chunk rep-plot" width="672" />
+</div>
+
+
+``` r
+plot(s_rep, type = "partition")
+```
+
+<div class="figure">
+<img src="figures/repeated-measures-rep-partition-1.png" alt="plot of chunk rep-partition" width="672" />
+</div>
+
+### Covariates that change between records
+
+Age, season or date usually change from record to record. Put them in
+`covariates`, as fixed effects on the mean; with `scale_covariates = TRUE`
+for calendar variables (see `vignette("model-extensions")`). The variances
+are then assumed the same at every age. When that is doubtful, go on to
+random regression.
+
+## 3. Random regression on age
+
+A repeatability model assumes the genetic variance is constant and the
+genetic correlation between any two ages is one: the same genes act
+throughout life. Random regression relaxes both. Each individual's
+genetic value for each ilr coordinate is a curve in age, a Legendre
+polynomial of degree `age_order`:
+
+$$a_i(t) = a_{i0} \phi_0(t) + a_{i1} \phi_1(t) + \dots$$
+
+The coefficients have their own genetic covariance matrix, of size
+k (age_order + 1) for k coordinates. With `repeated = TRUE`, the
+permanent-environment values follow the same kind of curve, and the mean
+curve gets the same polynomial as fixed effects (Kirkpatrick et al. 1990;
+Schaeffer 2004).
+
+```
+fixed  = cbind(z1, ..., zk) ~ trait - 1 + trait:L1
+random = ~ us(trait + trait:L1):animal + us(trait + trait:L1):permanent
+```
+
+Here we simulate four records per individual at ages 1, 3, 5 and 7, with
+genetic slopes, so the genetic variance is lowest in the middle of the
+age range and the genetic correlation between ages is below one. The true
+per-age values are attached to the data:
+
+
+``` r
+dat_rr <- simulate_comp(ped, tp, n_records = 4, VPE = 0.5 * tp$VR,
+                        ages = c(1, 3, 5, 7), VA_slope = 0.5 * tp$VA)
+head(dat_rr)
+#>   animal record age      neut      lymph       mono        eos
+#> 1   g0_1      1   1 0.7797548 0.11562495 0.04839812 0.05622218
+#> 2   g0_2      1   1 0.8249443 0.08143192 0.07050097 0.02312285
+#> 3   g0_3      1   1 0.2468322 0.61835299 0.09088745 0.04392738
+#> 4   g0_4      1   1 0.5279820 0.22238196 0.14678686 0.10284915
+#> 5   g0_5      1   1 0.2294112 0.13887013 0.40363013 0.22808858
+#> 6   g0_6      1   1 0.5451952 0.17943845 0.11332450 0.16204184
+truth <- attr(dat_rr, "truth")
+truth[grepl("neut/lymph", names(truth))]
+#> age=1:VA_logratio[neut/lymph] age=1:h2_logratio[neut/lymph] age=3:VA_logratio[neut/lymph] age=3:h2_logratio[neut/lymph] age=5:VA_logratio[neut/lymph] 
+#>                     0.4520833                     0.4246575                     0.2798611                     0.3136187                     0.2798611 
+#> age=5:h2_logratio[neut/lymph] age=7:VA_logratio[neut/lymph] age=7:h2_logratio[neut/lymph] 
+#>                     0.3136187                     0.4520833                     0.4246575
+```
+
+
+``` r
+fit_rr <- fit_comp_animal(dat_rr, parts, ped, age = "age",
+                          repeated = TRUE, age_order = 1,
+                          nitt = 15000, burnin = 3000, thin = 12)
+fit_rr
+#> Compositional animal model (ilr scale, MCMCglmm)
+#>   Parts (4): neut, lymph, mono, eos
+#>   Records: 4800 on 1200 individuals
+#>   Variance components: animal, permanent, units
+#>   Posterior draws kept: 1000
+```
+
+### Summaries at chosen ages
+
+`compQG(fit, ages = )` reports every summary at each age, with rows
+prefixed `age=t:`. Two kinds of rows are new:
+
+* `age=t:VA_logratio[a/b]`: the additive genetic variance of log(a / b)
+  at age t. Variance shares hide whether genetic variance itself changes,
+  so this is reported in absolute terms.
+* `rG_age=s_age=t[a/b]`: the genetic correlation of log(a / b) between
+  ages s and t. Well below one means different genes act at different
+  ages.
+
+With `repeated = TRUE`, the repeatability rows are reported at every age
+too.
+
+
+``` r
+s_rr <- compQG(fit_rr, ages = c(1, 4, 7), seed = 1)
+s_rr[grepl("\\[neut/lymph\\]", s_rr$parameter), ]
+#> Compositional animal model: posterior median and 95% HPD interval
+#> Heritabilities are conditional on the fixed effects.
+#> 
+#> Heritability of log-ratios
+#>                      parameter estimate lower upper ess
+#>  age=1:h2_logratio[neut/lymph]    0.444 0.359 0.522 240
+#>  age=4:h2_logratio[neut/lymph]    0.306 0.220 0.375 271
+#>  age=7:h2_logratio[neut/lymph]    0.417 0.328 0.486 236
+#> 
+#> Evolvability: V_A of log-ratios (mean-standardised) and CV_A (%) of proportions
+#>                      parameter estimate lower upper ess
+#>  age=1:VA_logratio[neut/lymph]    0.512 0.391 0.636 300
+#>  age=4:VA_logratio[neut/lymph]    0.275 0.196 0.357 289
+#>  age=7:VA_logratio[neut/lymph]    0.450 0.336 0.549 290
+#> 
+#> Variance shares of other random effects
+#>                                  parameter estimate lower upper ess
+#>  age=1:prop_permanent_logratio[neut/lymph]    0.203 0.140 0.275 217
+#>  age=4:prop_permanent_logratio[neut/lymph]    0.243 0.186 0.328 274
+#>  age=7:prop_permanent_logratio[neut/lymph]    0.208 0.147 0.285 161
+#> 
+#> Repeatability
+#>                       parameter estimate lower upper ess
+#>  age=1:rep_logratio[neut/lymph]    0.647 0.610 0.674 841
+#>  age=4:rep_logratio[neut/lymph]    0.550 0.518 0.581 714
+#>  age=7:rep_logratio[neut/lymph]    0.626 0.593 0.658 761
+#> 
+#> Genetic correlations of proportions (shaped by the unit sum)
+#>                  parameter estimate  lower  upper ess
+#>  age=1:rG_prop[neut/lymph]   -0.793 -0.870 -0.708 234
+#>  age=4:rG_prop[neut/lymph]   -0.741 -0.847 -0.639 321
+#>  age=7:rG_prop[neut/lymph]   -0.711 -0.811 -0.618 286
+#> 
+#> Genetic correlations between groups or ages
+#>                   parameter estimate   lower upper ess
+#>  rG_age=1_age=4[neut/lymph]    0.774  0.7056 0.846 270
+#>  rG_age=1_age=7[neut/lymph]    0.150 -0.0344 0.324 394
+#>  rG_age=4_age=7[neut/lymph]    0.742  0.6618 0.812 336
+#> 
+#> Monte Carlo seed: 1
+#> Some effective sample sizes are below 400.
+```
+
+Compare `age=1:VA_logratio[neut/lymph]` and `age=7:...` with the truth
+above: the genetic variance is higher at the ends of the range than in the
+middle. The true genetic correlation between ages 1 and 7 is 0.14, so
+`rG_age=1_age=7` near 0.15 means largely different genetic effects early
+and late in this simulation. Without `ages`, `compQG()` uses every distinct age when there are
+at most eight, and otherwise six evenly spaced ages.
+
+### Age plots
+
+`plot(type = "age")` draws V_A and h2 of each log-ratio against age, with
+a band for the credible interval and tick marks showing how many records
+fall at each age. `type = "partition"` gives one bar per age.
+
+
+``` r
+s_curve <- compQG(fit_rr, ages = seq(1, 7, by = 1), seed = 1,
+                  prop_method = "delta")
+plot(s_curve, type = "age")
+```
+
+<div class="figure">
+<img src="figures/repeated-measures-rr-plot-1.png" alt="plot of chunk rr-plot" width="672" />
+</div>
+
+
+``` r
+plot(s_curve, type = "partition")
+```
+
+<div class="figure">
+<img src="figures/repeated-measures-rr-partition-1.png" alt="plot of chunk rr-partition" width="672" />
+</div>
+
+### Residual variance that changes with age
+
+The model above has one residual matrix for all ages. If the residual
+variance really changes with age, forcing it to be equal pushes the
+difference into the genetic curves, inflating genetic variance where the
+residual is truly largest. `age_breaks` gives each age class its own
+residual matrix:
+
+
+``` r
+fit_comp_animal(dat_rr, parts, ped, age = "age", repeated = TRUE,
+                age_breaks = c(2, 4, 6))   # classes <2, 2-4, 4-6, >=6
+```
+
+Every class needs records; `fit_comp_animal()` stops with a message if one
+is empty.
+
+### Choosing the degree
+
+`comp_age_models()` refits a random regression model for each
+combination of genetic and permanent-environment degree, with and
+without residual matrices by age class, and ranks the fits by DIC. All
+fits share the same fixed mean curve, so their DIC values can be
+compared. The DIC integrates out the random effects, as REML likelihoods
+do. The DIC that MCMCglmm prints conditions on them instead, and in
+simulations it chose the richest model even when the true curves were
+straight lines. Degree 0 means no change with age: degree 0 for the genetic
+term is the repeatability model with age-specific residuals.
+
+
+``` r
+fit_rr <- fit_comp_animal(dat_rr, parts, ped, age = "age", repeated = TRUE,
+                          age_breaks = 4, nitt = 15000, burnin = 3000,
+                          thin = 12)
+cmp <- comp_age_models(fit_rr, orders = 0:2, permanent_orders = 0:1,
+                       cores = 4)
+cmp
+compQG(cmp$best)
+```
+
+For one data set simulated with straight-line genetic curves (degree 1),
+a constant permanent-environment effect (degree 0) and one residual
+matrix, the ranking was:
+
+```
+Random regression models ranked by DIC (mean curve of degree 2)
+ genetic permanent     residual n_par     DIC   pD   dDIC
+       1         1          one    48 31544.4 41.9    0.0
+       1         0          one    33 31545.5 41.3    1.2
+       2         0          one    57 31547.4 46.7    3.1
+       1         0 by age class    39 31549.1 46.2    4.8
+       2         0 by age class    63 31552.4 51.9    8.0
+       1         1 by age class    54 31553.0 48.9    8.6
+       2         1          one    72 31554.8 51.1   10.5
+       2         1 by age class    78 31558.7 55.1   14.4
+       0         1          one    33 32346.0 39.2  801.6
+       0         1 by age class    39 32350.8 45.6  806.5
+       0         0          one    18 33719.8 21.0 2175.5
+       0         0 by age class    24 33728.3 28.1 2183.9
+```
+
+The true model is second, 1.2 above the best, so the two tie; degree 0
+for the genetic term is far worse, and degree 2 adds nothing.
+
+`cmp$fits` holds every fit, so the curves of two candidates can be
+compared with `plot(compQG(cmp$fits[[2]]), type = "age")`. Treat DIC
+differences under about 5 as ties and prefer the simpler model, and keep a
+higher degree only if it changes the curves where there are records, not
+just at the ends of the age range.
+
+`age_order` takes two values when the genetic and permanent-environment
+curves need different degrees, such as `age_order = c(2, 1)`.
+
+A common choice in wild populations, first-order curves for the genetic
+and permanent-environment effects and residual variances for juveniles,
+1-2, 3-4 and 5 or more years, is
+
+
+``` r
+fit_comp_animal(dat, parts, ped, age = "age", repeated = TRUE,
+                age_order = 1, age_breaks = c(1, 3, 5))
+```
+
+compQG scales the degree-0 polynomial to 1 rather than 1 / sqrt(2), which
+changes the intercept variance but not the variances or correlations at
+any age.
+
+### Binned ages
+
+With ages measured in days or with many distinct values, `age_bin` rounds
+them to the nearest multiple of a bin width before fitting:
+
+
+``` r
+fit_comp_animal(dat, parts, ped, age = "age_days", repeated = TRUE,
+                age_bin = 30)   # months, roughly
+```
+
+The polynomials, residual classes, summaries and plots then use the
+binned ages, and `comp_age_models()` keeps the same bins for every
+refit.
+
+### Practical points
+
+Order 1 has 2k coefficients per individual and order 2 has 3k, so with
+four parts the genetic matrix is 6 x 6 or 9 x 9, and the
+permanent-environment matrix the same. Higher orders need many records
+per individual across the age range. Polynomials are poorly constrained
+where records are sparse: `fit_comp_animal()` warns when few records fall
+near either end, and the age plots mark the record counts. Slope
+variances are often weakly informed, so compare prior and posterior with
+`comp_prior_check(fit_rr, ages = c(1, 4, 7))`, and expect slower mixing
+than in the repeatability model. Random regression cannot yet be combined
+with `by` or `traits`.
+
+## 4. Which model to use
+
+| Question | Model |
+| --- | --- |
+| How consistent are individuals? How heritable is the composition, using every record? | `repeated = TRUE` |
+| Does genetic variance or heritability change with age? | `age =`, `repeated = TRUE` |
+| Do the same genes act early and late? | `age =`, read `rG_age=s_age=t` |
+| Few records per individual, or few distinct ages | `repeated = TRUE`, age as a covariate |
+
+A practical route: fit the repeatability model first. Then fit a
+first-order random regression and look at `VA_logratio` across ages and
+`rG_age`. `comp_age_models()` checks whether a higher degree, a
+different permanent-environment degree or age-specific residuals fit
+better. If the genetic variance is flat and the cross-age correlations
+are close to one, the simpler model is adequate, and its estimates are
+more precise.
+
+## References
+
+* Kirkpatrick M, Lofsvold D, Bulmer M (1990). Analysis of the inheritance,
+  selection and evolution of growth trajectories. *Genetics*
+  124:979-993.
+  [doi:10.1093/genetics/124.4.979](https://doi.org/10.1093/genetics/124.4.979)
+* Nakagawa S, Schielzeth H (2010). Repeatability for Gaussian and
+  non-Gaussian data: a practical guide for biologists. *Biological
+  Reviews* 85:935-956.
+  [doi:10.1111/j.1469-185X.2010.00141.x](https://doi.org/10.1111/j.1469-185X.2010.00141.x)
+* Schaeffer LR (2004). Application of random regression models in animal
+  breeding. *Livestock Production Science* 86:35-45.
+  [doi:10.1016/S0301-6226(03)00151-9](https://doi.org/10.1016/S0301-6226(03)00151-9)
