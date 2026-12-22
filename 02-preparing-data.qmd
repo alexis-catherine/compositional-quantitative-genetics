@@ -14,6 +14,97 @@ props <- closure(amounts)
 ```
 
 ![Three scales for the same composition. Taking log-ratios removes the bounds, and rotating to isometric log-ratios removes the redundant dimension.](images/fig-transformations.svg){#fig-transformations fig-alt="Three boxes joined by arrows: raw proportions, then centered log-ratios by taking log-ratios, then isometric log-ratios by rotation, each with a list of its properties."}
+@fig-three-scales shows the same 500 simulated individuals on each scale, cut
+down to three parts so that every pair fits in one plot.
+
+::: {#fig-three-scales}
+
+::: {.panel-tabset .text-start}
+
+### Proportions
+
+```{r}
+#| fig-alt: "Pairs plot of neutrophil, lymphocyte and monocyte proportions. Neutrophils and lymphocytes fall along a tight downward band, and the monocyte distribution has a long right tail."
+#| fig-width: 6.5
+#| fig-height: 5.5
+#| echo: false
+three <- closure(amounts[1:500, c("neut", "lymph", "mono")])
+part_names <- c("Neutrophils", "Lymphocytes", "Monocytes")
+
+# densities on the diagonal, points below it, correlations above it
+plot_pairs <- function(x, labels, fill, point = fill, label_y = 0.9) {
+  pairs(unclass(x), labels = labels, gap = 0.4, las = 1, cex.labels = 1.3,
+        label.pos = label_y, oma = c(2.5, 2.5, 2.5, 2.5),
+        lower.panel = function(x, y, ...)
+          points(x, y, pch = 16, cex = 0.5, col = adjustcolor(point, 0.5)),
+        upper.panel = function(x, y, ...)
+          text(mean(par("usr")[1:2]), mean(par("usr")[3:4]),
+               sprintf("r = %.2f", cor(x, y)), cex = 1.4),
+        diag.panel = function(x, ...) {
+          usr <- par("usr")
+          d <- density(x, from = min(x), to = max(x))
+          height <- 0.7 * diff(usr[3:4]) * d$y / max(d$y)
+          polygon(c(d$x[1], d$x, max(d$x)), usr[3] + c(0, height, 0),
+                  col = fill, border = "#333333")
+        })
+}
+
+plot_pairs(three, part_names, fill = "#A3D9C9", point = "#2E8B74")
+```
+
+- The parts sum to 1, and each stays between 0 and 1.
+- Summing to 1 forces some negative correlation, but not equally for every
+  pair. The amounts were simulated independently, yet neutrophils and
+  lymphocytes, the two largest parts, are strongly negatively correlated.
+- The covariance matrix is singular: any two parts give the third.
+
+### clr
+
+```{r}
+#| fig-alt: "Pairs plot of the three centred log-ratios. All three distributions are roughly symmetric, and all three pairs slope downward to a similar degree, with correlations near -0.5."
+#| fig-width: 6.5
+#| fig-height: 5.5
+#| echo: false
+plot_pairs(clr(three), part_names, fill = "#1760A6")
+```
+
+- There is one value per part, its log-ratio to the geometric mean of all the
+  parts, and the values have no upper or lower limit.
+- The values sum to 0, which also forces negative correlation. With three
+  parts of equal clr variance every correlation is exactly -0.5, so the
+  values near -0.5 here say nothing about biology.
+- The covariance matrix is still singular.
+
+### ilr
+
+```{r}
+#| fig-alt: "Pairs plot of the two isometric log-ratio coordinates. Both distributions are roughly symmetric and the points form a round cloud with a correlation near zero."
+#| fig-width: 6.5
+#| fig-height: 5.5
+#| echo: false
+plot_pairs(comp_ilr(three),
+           c("ilr 1: neutrophils\nvs the other two",
+             "ilr 2: lymphocytes\nvs monocytes"),
+           fill = "#9A3B1E", label_y = 0.86)
+```
+
+- Three parts give two coordinates, with no limits and a covariance matrix
+  that is not singular, so standard multivariate methods work.
+- Distances between individuals are the same as on the clr scale.
+- Log-ratios are often closer to normal than proportions, but the transform
+  does not guarantee it. Here they are normal because the amounts were
+  simulated as log-normal.
+- The coordinates are harder to read than parts, and their correlation
+  depends on the basis. It is near zero here in any basis, because the
+  amounts are independent and equally variable on the log scale. Real data
+  will rarely be this tidy.
+
+:::
+
+The same 500 simulated individuals as proportions, centred log-ratios (clr) and isometric log-ratios (ilr). Each tab shows distributions on the diagonal, pairs of values below it and their correlations above it.
+
+:::
+
 
 ## Coordinates: the ilr transform
 
