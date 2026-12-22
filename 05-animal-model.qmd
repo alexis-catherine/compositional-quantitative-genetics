@@ -1,4 +1,3 @@
-# 05-animal-model
 # The animal model {#sec-animal-model}
 
 ```{r}
@@ -113,11 +112,26 @@ the data, the names of the part columns and the pedigree. Age is a fixed
 effect, and litter is a random effect with its own covariance matrix.
 
 ```{r fit}
+#| eval: false
 set.seed(2)
 fit <- fit_comp_animal(mice, parts, ped,
                        covariates = "age", random = "litter",
                        nitt = 63000, burnin = 3000, thin = 60)
 ```
+
+```{r load-fits}
+#| include: false
+# made by data/animal-model-fits.R
+saved <- readRDS("data/animal-model-fits.rds")
+mice <- saved$mice
+fit <- saved$fit
+s <- saved$s
+s_all <- saved$s_all
+s_no_litter <- saved$s_no_litter
+```
+
+The fits here take several minutes each, so this chapter loads saved copies
+of them and their summaries. The script that made them is `data/animal-model-fits.R`.
 
 MCMCglmm returns draws from the posterior distribution of the variances
 rather than a single estimate. Before reading them, check that there are
@@ -140,8 +154,12 @@ priors.
 summaries of @sec-backtransform, and reports the median and a 95% credible
 interval for each:
 
-```{r summary}
+```{r summary-call}
+#| eval: false
 s <- compQG(fit, seed = 1)
+```
+
+```{r summary}
 s[grepl("^h2_(min|max|logratio)", s$parameter), ]
 ```
 
@@ -190,8 +208,12 @@ same age. The formula in @fig-animal-model counts it, which gives the
 heritability in the population as sampled, all ages together. In `compQG()`
 that is `fixed_variance = "include"`:
 
-```{r denominator}
+```{r denominator-call}
+#| eval: false
 s_all <- compQG(fit, seed = 1, fixed_variance = "include")
+```
+
+```{r denominator}
 pick <- function(s, row) s$estimate[grepl(row, s$parameter)]
 data.frame(logratio = pairs,
            same_age = round(pick(s, "^h2_logratio"), 2),
@@ -222,10 +244,14 @@ same first weeks. Leave litter out of the model and that resemblance has
 nowhere to go but `VA`:
 
 ```{r fit-no-litter}
+#| eval: false
 set.seed(2)
 fit_no_litter <- fit_comp_animal(mice, parts, ped, covariates = "age",
                                  nitt = 63000, burnin = 3000, thin = 60)
 s_no_litter <- compQG(fit_no_litter, seed = 1)
+```
+
+```{r summary-no-litter}
 h2_no_litter <- s_no_litter[grepl("^h2_logratio", s_no_litter$parameter), ]
 ```
 
