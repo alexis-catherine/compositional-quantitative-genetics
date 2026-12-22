@@ -13,8 +13,7 @@ props <- closure(amounts)
 Psi <- comp_ilr_basis(4, parts = colnames(props))
 ```
 
-![Three scales for the same composition. Taking log-ratios removes the bounds, and rotating to isometric log-ratios removes the redundant dimension.](images/fig-transformations.svg){#fig-transformations fig-alt="Three boxes joined by arrows: raw proportions, then centered log-ratios by taking log-ratios, then isometric log-ratios by rotation, each with a list of its properties."}
-
+![Why results are translated back. The scales that suit a multivariate model best are the hardest to read directly.](images/fig-transformation-tradeoffs.svg){#fig-transformation-tradeoffs fig-alt="Raw proportions, centered log-ratios and isometric log-ratios in a row. Statistical utility increases to the right and interpretability increases to the left."}
 ## Results that do not depend on the basis
 
 A model fitted to ilr coordinates gives `(D - 1) x (D - 1)` genetic and
