@@ -1,1 +1,3 @@
 # 17-decision-guide
+
+![Where a composition can enter a model of another trait: left out, as a fixed effect, or as a response modelled jointly with the trait.](images/fig-where-composition-enters.svg){#fig-where-composition-enters fig-alt="Three stacked labels: no inclusion of blood composition, blood composition as a fixed effect, blood composition as a trait in the multivariate block."}

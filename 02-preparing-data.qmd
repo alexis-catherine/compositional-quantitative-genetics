@@ -13,6 +13,8 @@ amounts <- cbind(neut = rlnorm(n, log(50), 0.4),
 props <- closure(amounts)
 ```
 
+![Three scales for the same composition. Taking log-ratios removes the bounds, and rotating to isometric log-ratios removes the redundant dimension.](images/fig-transformations.svg){#fig-transformations fig-alt="Three boxes joined by arrows: raw proportions, then centered log-ratios by taking log-ratios, then isometric log-ratios by rotation, each with a list of its properties."}
+
 ## Coordinates: the ilr transform
 
 With `D` parts there are many log-ratios, but only `D - 1` are free. A

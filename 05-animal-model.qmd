@@ -1,1 +1,3 @@
 # 05-animal-model
+
+![The animal model. A phenotype is split into fixed effects, a genetic value and a residual. The relatedness matrix sets how genetic values covary: here 1 and 2 are the parents of 3 and 4, and 5 is a half-sibling of 3 and 4 through 1. In this version of heritability the denominator includes the fixed-effect variance.](images/fig-animal-model.svg){#fig-animal-model fig-alt="Phenotype equals fixed effects plus genetic value plus residual. An arrow links a five by five relatedness matrix to the genetic value. Heritability is genetic variance over the sum of genetic, residual and fixed-effect variance."}

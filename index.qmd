@@ -1,5 +1,5 @@
 # Preface {.unnumbered}
 
-This is a Quarto book.
+Many traits are made of parts of a whole. In @fig-preface-setup, blood is the whole and the cell types are its parts. This book is about the genetics of traits like that.
 
-To learn more about Quarto books visit <https://quarto.org/docs/books>.
+![A composition and its components. Seven red blood cells, four white blood cells and eleven platelets make up 32%, 18% and 50% of the sample. The shares must sum to 100%, so no part can change without at least one other changing.](images/fig-preface-setup.png){#fig-preface-setup fig-alt="Pie chart of a blood sample beside rows of its cells: red blood cells 32%, white blood cells 18%, platelets 50%, total 100%."}

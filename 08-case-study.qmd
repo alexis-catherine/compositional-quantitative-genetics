@@ -1,1 +1,3 @@
 # 08-case-study
+
+![A three-generation pedigree: four grandparents, two parents and nine children.](images/fig-pedigree.svg){#fig-pedigree fig-alt="Pedigree drawing with squares for males and circles for females: two grandparent couples, their son and daughter as a couple, and nine children."}
