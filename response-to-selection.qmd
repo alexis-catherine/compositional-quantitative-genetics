@@ -1,0 +1,309 @@
+# Predicting the response to selection {#sec-selection}
+
+```{r}
+#| include: false
+library(compcore)
+```
+
+A heritability says how far relatives resemble each other. The genetic
+covariance matrix `G` says more: which way the average composition will
+move if some animals are chosen as parents and others are not. This
+chapter makes that prediction for the dairy cows of the
+[milk case study](08-case-study.qmd), then checks it against the
+daughters. `G`, `P` and `R` here are the matrices called `VA`, `VP` and
+`VR` in earlier chapters; these are their usual names in selection theory.
+
+## The equations
+
+Let $\mathbf{z}$ be an animal's ilr coordinates. Selection is measured by
+the **selection differential**, the average of the chosen parents
+$\bar{\mathbf{z}}^*$ minus the average of everyone:
+
+$$\mathbf{s} = \bar{\mathbf{z}}^* - \bar{\mathbf{z}} .$$
+
+Part of that difference is indirect: parts that were not selected on differ
+too, because they are correlated with one that was. Dividing by the phenotypic
+covariance matrix removes the indirect part and leaves the **selection
+gradient**:
+
+$$\boldsymbol{\beta} = \mathbf{P}^{-1} \mathbf{s},
+\qquad \mathbf{P} = \mathbf{G} + \mathbf{R} .$$
+
+`P` holds every random effect that makes the measured animals differ. With
+a herd or litter effect in the model, its covariance matrix is added too.
+
+The **response** is the change in the average from the parents' generation
+to their offspring's. It is the multivariate breeder's equation, also
+called the Lande equation (Lande 1979; Lande and Arnold 1983):
+
+$$\Delta\bar{\mathbf{z}} = \mathbf{G} \boldsymbol{\beta}
+= \mathbf{G} \mathbf{P}^{-1} \mathbf{s} .$$
+
+With a single trait this is the familiar $R = h^2 S$.
+
+The last step returns to the parts. The basis $\boldsymbol{\Psi}$, with
+one row per part, turns the change in ilr coordinates into a change in clr
+values. Add it to the clr of the starting composition
+$\bar{\mathbf{y}}$, exponentiate and close to get the new composition, then
+subtract the old one:
+
+$$\bar{\mathbf{y}}_{new} = \mathcal{C}\!\left(\exp\!\left(
+\operatorname{clr}(\bar{\mathbf{y}}) +
+\boldsymbol{\Psi}\, \Delta\bar{\mathbf{z}}\right)\right),
+\qquad
+\Delta\bar{\mathbf{y}} = \bar{\mathbf{y}}_{new} - \bar{\mathbf{y}} .$$
+
+This is exact when $\bar{\mathbf{y}}$ is the centre of the composition: the
+average ilr coordinates, transformed back. @sec-which-average covers the
+ordinary average of the percentages.
+
+## The cows and the model
+
+The file loaded here holds the 500 cows of the case study's newest
+generation, and 1,000 posterior draws of the genetic (`G`), herd (`H`) and
+residual (`R`) matrices from its animal model, which was fitted to all
+2,500 animals. The model takes about 10 minutes to fit, so it was run once by
+`data/milk-selection-fit.R` and saved.
+
+```{r load}
+milk <- readRDS("data/milk-selection.rds")
+cows <- milk$cows
+parts <- c("fat", "prot", "lcts", "water")
+Psi <- milk$basis
+Z <- comp_ilr(closure(as.matrix(cows[parts])), Psi)
+head(cows, 3)
+```
+
+Herd is a random effect in this model, so `P` has three terms:
+
+```{r matrices}
+P <- Map(function(g, h, r) g + h + r, milk$G, milk$H, milk$R)
+```
+
+## Choosing the parents
+
+Cheese makers watch the balance of protein and fat, so suppose a breeder
+wants milk with more protein for its fat. The trait is `log(prot / fat)`,
+and the 100 cows with the highest values, one in five, become the mothers
+of the next generation.
+
+```{r select}
+ratio <- log(cows$prot / cows$fat)
+chosen <- rank(-ratio, ties.method = "first") <= 100
+s_dams <- colMeans(Z[chosen, ]) - colMeans(Z)
+```
+
+Bulls give no milk, so there is no record to choose them on. Here they are taken
+at random, and their selection differential is zero. A calf gets
+half its genes from each parent, so the differential that counts is the
+average of the two:
+
+```{r differential}
+s_sires <- c(0, 0, 0)
+s <- (s_dams + s_sires) / 2
+```
+
+Forgetting this doubles the predicted response. Real dairy
+breeding does select bulls, on the milk of their daughters and other
+relatives, and `s_sires` then has to come from their estimated breeding
+values.
+
+## What was selected, and what came along
+
+Written as clr values, the differential and the gradient answer different
+questions:
+
+```{r gradient}
+clr_values <- function(z) setNames(drop(Psi %*% z), parts)
+P_mean <- Reduce(`+`, P) / length(P)
+beta <- solve(P_mean, s)
+round(rbind(differential = clr_values(s), gradient = clr_values(beta)), 3)
+```
+
+The differential says how the chosen mothers differ from the herd: less fat and
+more protein, as intended, but also less lactose and slightly more water
+relative to the other parts.
+The gradient recovers the breeder's rule. It is close to equal and
+opposite for protein and fat and close to zero for lactose and water,
+because only the protein to fat ratio decided which cows were chosen. In a
+wild population, where nobody wrote the rule down, this is how selection
+that acts on a part is told apart from selection that acts on something
+correlated with it.
+
+## The predicted response
+
+Each posterior draw gives its own prediction, so the uncertainty in `G`
+and `P` carries through to the response:
+
+```{r response}
+respond <- function(G, P) drop(G %*% solve(P, s))
+dz <- t(mapply(respond, milk$G, P))
+```
+
+Then back to percentages, starting from the centre of the current herd:
+
+```{r back}
+z_bar <- colMeans(Z)
+y_bar <- comp_ilr_inv(z_bar, Psi)
+y_new <- comp_ilr_inv(sweep(dz, 2, z_bar, "+"), Psi)
+dy <- 100 * sweep(y_new, 2, y_bar)
+
+interval <- function(x) quantile(x, c(0.5, 0.025, 0.975))
+round(cbind(now = 100 * drop(y_bar), t(apply(dy, 2, interval))), 3)
+```
+
+The changes are in percentage points and add up to zero across the parts,
+draw by draw. Fat falls by about 0.23 points and
+protein rises by only 0.05. Lactose falls by more than either, although
+nobody selected on it: in these cows the genes that lower fat also lower
+lactose. Water makes up the rest. A breeder who looked only at the ratio
+would not see this coming.
+
+The log-ratio the breeder chose on can be read from the same draws. As a
+ratio, `exp()` of the change is a multiplier:
+
+```{r ratio}
+w <- parse_logratios("prot/fat", parts)
+round(exp(interval(dz %*% t(Psi) %*% w)), 3)
+```
+
+The average daughter should have a protein to fat ratio about 8% higher
+than the current herd, with an interval from 7% to 9%.
+
+## Did it work?
+
+These cows are simulated, so the next generation can be bred. The file
+also holds each cow's true genetic value, which no real study has. Every
+daughter gets the average of her parents' genetic values, plus a random
+draw for which half of each parent's genes she inherited (with variance
+`G / 2`), plus a residual. The unselected line uses all 500 cows as mothers, and
+the difference between the two lines is the response.
+
+```{r breed}
+set.seed(1)
+G_true <- milk$truth$VA
+R_true <- milk$truth$VR
+draw <- function(n, V) matrix(rnorm(3 * n), n) %*% chol(V)
+
+n <- 50000
+daughters <- function(mothers) {
+  dam <- milk$breeding_values[sample(mothers, n, replace = TRUE), ]
+  sire <- draw(n, G_true)
+  sweep((dam + sire) / 2 + draw(n, G_true / 2) + draw(n, R_true),
+        2, milk$truth$mu, "+")
+}
+selected <- colMeans(daughters(which(chosen)))
+control <- colMeans(daughters(1:500))
+observed <- 100 * (comp_ilr_inv(z_bar + selected - control, Psi) - y_bar)
+round(rbind(predicted = apply(dy, 2, median), observed = drop(observed)), 3)
+```
+
+```{r}
+#| label: fig-response
+#| fig-cap: "Change in milk composition after one generation of choosing mothers on their protein to fat ratio. Points and lines are the predicted medians and 95% credible intervals; black bars are the changes seen in the simulated daughters."
+#| fig-alt: "Four rows, one per part. Fat falls by about 0.23 percentage points, protein rises by about 0.05, lactose falls by about 0.27 and water rises by about 0.45. Every black bar lies inside its predicted interval."
+#| fig-width: 7
+#| fig-height: 3.2
+#| echo: false
+y <- 4:1
+ci <- apply(dy, 2, interval)
+par(mar = c(4, 6, 2.5, 1), las = 1)
+plot(NA, xlim = range(ci, observed, 0), ylim = c(0.6, 4.4), yaxt = "n",
+     xlab = "Change (percentage points)", ylab = "", bty = "n")
+abline(v = 0, col = "grey70", lty = 2)
+axis(2, at = y, labels = c("Fat", "Protein", "Lactose", "Water"), tick = FALSE)
+segments(ci[2, ], y, ci[3, ], y, col = "#0072B2", lwd = 2)
+points(ci[1, ], y, pch = 16, col = "#0072B2", cex = 1.3)
+segments(observed, y - 0.25, observed, y + 0.25, lwd = 3)
+legend("top", c("Predicted", "Seen in daughters"), col = c("#0072B2", "black"),
+       pch = c(16, 124), horiz = TRUE, bty = "n", inset = c(0, -0.2), xpd = NA)
+```
+
+All four changes fall inside their predicted intervals (@fig-response).
+The model never saw a daughter from this cross.
+
+## One coordinate at a time goes wrong
+
+It is tempting to apply $R = h^2 S$ to each ilr coordinate separately.
+That ignores the genetic covariances between them, and the answer then
+depends on the basis. Here are both methods in the default basis and in a
+rotated one:
+
+```{r basis}
+G_mean <- Reduce(`+`, milk$G) / length(milk$G)
+Q <- qr.Q(qr(matrix(c(1, 2, 0, -1, 1, 1, 0, 1, 3), 3)))
+
+change <- function(G, P, s, Psi) {
+  together <- G %*% solve(P, s)
+  separate <- diag(G) / diag(P) * s
+  clr_change <- cbind(together, separate)
+  out <- t(Psi %*% clr_change)
+  dimnames(out) <- list(c("together", "one at a time"), parts)
+  round(out, 4)
+}
+change(G_mean, P_mean, s, Psi)
+change(t(Q) %*% G_mean %*% Q, t(Q) %*% P_mean %*% Q, t(Q) %*% s, Psi %*% Q)
+```
+
+The changes are on the clr scale. The matrix equation gives the same
+prediction in both bases, because the rotation cancels. The separate
+version gives two different predictions from the same cows.
+
+## Which average? {#sec-which-average}
+
+The table above starts from the centre of the composition. A dairy would
+more likely quote the plain average of its cows' percentages, which is
+slightly different. To predict the change in that average, move every cow by the response
+and average again:
+
+```{r arithmetic}
+dz_mean <- colMeans(dz)
+before <- comp_ilr_inv(Z, Psi)
+after <- comp_ilr_inv(sweep(Z, 2, dz_mean, "+"), Psi)
+round(100 * rbind(
+  centre = drop(comp_ilr_inv(z_bar + dz_mean, Psi) - y_bar),
+  plain_average = colMeans(after) - colMeans(before)), 3)
+```
+
+The two differ by less than 0.01 of a percentage point here, because milk
+varies little from cow to cow. With rarer or more variable parts the gap
+grows, so say which average a reported response refers to.
+
+## What the prediction assumes
+
+* **Selection worked through the measured parts.** If the chosen cows also
+  differed in something else that affects milk and is inherited, the
+  equation misses it.
+* **One generation.** Selection uses up some of the genetic variance and
+  changes `G`, so repeating the calculation for ten generations with the
+  same matrix will usually promise too much.
+* **The same environment.** A change in feed or management between
+  generations is added to the response. An unselected control line, as used
+  above, separates the two.
+* **`G` and `P` describe the animals that were selected.** Estimates from
+  another breed or period may not carry over.
+
+The simulated cows have realistic average milk, but their genetic
+correlations were made up for the case study. Do not read the lactose result as a
+finding about dairy cattle.
+
+## What to report
+
+* How parents were chosen, what share of each sex, and the selection
+  differential.
+* The random effects included in `P`.
+* The response on a log-ratio scale and in percentage points, with
+  intervals from the posterior draws.
+* The starting composition, and which average it is.
+
+## Exercises {.unnumbered}
+
+1. Suppose the bulls were as strongly selected as the cows, so that
+   `s_sires` equals `s_dams`. What happens to the response, and to its
+   interval?
+2. Choose the 100 cows with the most protein, `cows$prot`, instead. Does
+   the ratio of protein to fat still rise? Compare the two gradients.
+3. Leave the herd matrix `H` out of `P`. Which way does the predicted
+   response change, and why?
+4. Choose the best 20% of cows within each herd instead of across all
+   herds. Which matrix no longer belongs in `P`?
