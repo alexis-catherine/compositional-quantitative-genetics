@@ -17,7 +17,7 @@ many cells were counted, how deeply a sample was sequenced).
 Because the total is fixed, the parts cannot vary on their own. That
 constraint, closure, is behind every problem below.
 
-![The same sample as amounts. The 22 cells counted reflect how much blood was sampled, so only the relative sizes of 7, 4 and 11 carry information.](images/fig-amounts-to-parts.png){#fig-amounts-to-parts fig-alt="A cluster of 22 blood cells beside rows sorted by type: 7 red blood cells, 4 white blood cells and 11 platelets."}
+![The same sample as amounts. The 22 cells counted reflect how much blood was sampled, so only the relative sizes carry information: 7, 4 and 11 cells are 32%, 18% and 50% of the total.](images/fig-amounts-to-parts.png){#fig-amounts-to-parts fig-alt="A cluster of 22 blood cells beside rows sorted by type: 7 red blood cells, 4 white blood cells and 11 platelets."}
 
 ## Correlations from closure
 
