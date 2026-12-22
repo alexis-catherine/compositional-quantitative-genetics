@@ -330,12 +330,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#results-that-do-not-depend-on-the-basis" id="toc-results-that-do-not-depend-on-the-basis" class="nav-link active" data-scroll-target="#results-that-do-not-depend-on-the-basis"><span class="header-section-number">3.1</span> Results that do not depend on the basis</a></li>
-  <li><a href="#two-scales-log-ratios-and-proportions" id="toc-two-scales-log-ratios-and-proportions" class="nav-link" data-scroll-target="#two-scales-log-ratios-and-proportions"><span class="header-section-number">3.2</span> Two scales: log-ratios and proportions</a>
+  <li><a href="#two-scales-log-ratios-and-proportions" id="toc-two-scales-log-ratios-and-proportions" class="nav-link active" data-scroll-target="#two-scales-log-ratios-and-proportions"><span class="header-section-number">3.1</span> Two scales: log-ratios and proportions</a>
   <ul class="collapse">
-  <li><a href="#genetic-correlations-and-closure" id="toc-genetic-correlations-and-closure" class="nav-link" data-scroll-target="#genetic-correlations-and-closure"><span class="header-section-number">3.2.1</span> Genetic correlations and closure</a></li>
+  <li><a href="#genetic-correlations-and-closure" id="toc-genetic-correlations-and-closure" class="nav-link" data-scroll-target="#genetic-correlations-and-closure"><span class="header-section-number">3.1.1</span> Genetic correlations and closure</a></li>
   </ul></li>
-  <li><a href="#sec-comp-effect" id="toc-sec-comp-effect" class="nav-link" data-scroll-target="#sec-comp-effect"><span class="header-section-number">3.3</span> Effects of a locus or variant</a></li>
+  <li><a href="#sec-comp-effect" id="toc-sec-comp-effect" class="nav-link" data-scroll-target="#sec-comp-effect"><span class="header-section-number">3.2</span> Effects of a locus or variant</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
   </ul>
 </nav>
@@ -362,8 +361,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="results-that-do-not-depend-on-the-basis" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="results-that-do-not-depend-on-the-basis"><span class="header-section-number">3.1</span> Results that do not depend on the basis</h2>
+<p><img src="images/fig-transformation-tradeoffs.svg" id="fig-transformation-tradeoffs" class="img-fluid" alt="Raw proportions, centered log-ratios and isometric log-ratios in a row. Statistical utility increases to the right and interpretability increases to the left."> ## Results that do not depend on the basis</p>
 <p>A model fitted to ilr coordinates gives <code>(D - 1) x (D - 1)</code> genetic and residual covariance matrices, <code>VA</code> and <code>VR</code>. Their entries depend on the basis: the heritability of <code>z1</code> in one basis is the heritability of a different log-contrast from <code>z1</code> in another.</p>
 <p>Any log-ratio can be written as a vector <code>w</code> of weights on the centred log-ratio (clr) scale: +1 on <code>a</code> and -1 on <code>b</code> for <code>log(a / b)</code>. Its genetic variance is <code>w' Psi VA Psi' w</code>. Rotating the basis by an orthogonal <code>Q</code> turns <code>VA</code> into <code>Q' VA Q</code> and <code>Psi</code> into <code>Psi Q</code>, so <code>Psi VA Psi'</code>, and every log-ratio heritability, is unchanged.</p>
 <div class="cell">
@@ -428,9 +426,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       0.721       0.171      -0.283      -0.609</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Report log-ratio heritabilities, genetic correlations between log-ratios, and proportion-scale summaries, all of which are basis-free. Report coordinate heritabilities only for a basis chosen for its meaning.</p>
-</section>
-<section id="two-scales-log-ratios-and-proportions" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="two-scales-log-ratios-and-proportions"><span class="header-section-number">3.2</span> Two scales: log-ratios and proportions</h2>
+<section id="two-scales-log-ratios-and-proportions" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="two-scales-log-ratios-and-proportions"><span class="header-section-number">3.1</span> Two scales: log-ratios and proportions</h2>
 <p>Log-ratios are the natural scale for a model, but many questions are about the proportions themselves, such as the heritability of the neutrophil percentage. <code>comp_to_proportion()</code> pushes the ilr-scale genetic and residual distributions through the inverse transform. The default <code>"exact"</code> method integrates over the phenotypic distribution by Monte Carlo; <code>"delta"</code> uses the Jacobian at the centre only.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">comp_ilr</span>(<span class="fu">rbind</span>(<span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.3</span>, <span class="fl">0.15</span>, <span class="fl">0.05</span>)), Psi))</span>
@@ -452,8 +449,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; exact 0.326 0.255 0.297 0.139</span></span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; delta 0.354 0.302 0.372 0.409</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="genetic-correlations-and-closure" class="level3" data-number="3.2.1">
-<h3 data-number="3.2.1" class="anchored" data-anchor-id="genetic-correlations-and-closure"><span class="header-section-number">3.2.1</span> Genetic correlations and closure</h3>
+<section id="genetic-correlations-and-closure" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="genetic-correlations-and-closure"><span class="header-section-number">3.1.1</span> Genetic correlations and closure</h3>
 <p>Genetic correlations between proportions describe how two percentages, as measured, move together genetically. Part of each is forced by closure: the rows of a proportion-scale covariance matrix sum to zero, so the genetic covariances of one part with all the others add to minus its own genetic variance.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(ps<span class="sc">$</span>rG, <span class="dv">2</span>)</span>
@@ -480,8 +477,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 </section>
-<section id="sec-comp-effect" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="sec-comp-effect"><span class="header-section-number">3.3</span> Effects of a locus or variant</h2>
+<section id="sec-comp-effect" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-comp-effect"><span class="header-section-number">3.2</span> Effects of a locus or variant</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
