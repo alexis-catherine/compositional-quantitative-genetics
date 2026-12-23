@@ -4,7 +4,27 @@
     "href": "index.html",
     "title": "Quantitative genetics of compositional traits",
     "section": "",
-    "text": "Preface\nMany traits are made of parts of a whole. In Figure 1, blood is the whole and the cell types are its parts. This book is about the genetics of traits like that.\n\n\n\n\n\n\nFigure 1: A composition and its components. Seven red blood cells, four white blood cells and eleven platelets make up 32%, 18% and 50% of the sample. The shares must sum to 100%, so no part can change without at least one other changing.",
+    "text": "Preface\nCompositions are everywhere. The cell types in a tissue, the fat, protein and water in a body, the food groups on a plate, the sleep stages in a night and the nutrients in a glass of milk are all parts of a whole.\nA composition is a set of parts that add up to a total. The total may be the same for every sample, like the 24 hours in a day, or it may vary, like the number of cells counted in a blood smear. Either way, the information is in the relative sizes of the parts. In Figure 1, blood is the whole and the cell types are its parts.\nThis book is about the proper treatment of the genetics of traits like these.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#why-compositions-are-tricky",
+    "href": "index.html#why-compositions-are-tricky",
+    "title": "Quantitative genetics of compositional traits",
+    "section": "Why compositions are tricky",
+    "text": "Why compositions are tricky\n\nClosure creates correlations. Parts whose amounts are independent tend to become negatively correlated once they are expressed as shares of a total (Chayes, 1960).\nCovariances depend on what was measured. The covariance between two parts changes with which other parts are in the dataset.\nCovariance matrices are singular. The parts sum to a constant, so the last one is fixed by the others.\nParts cannot be exactly normal. Shares are bounded between 0 and 1, and a normal distribution is not.\n\n1  What makes a trait compositional shows the first two with simulated data.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#what-a-good-method-should-do",
+    "href": "index.html#what-a-good-method-should-do",
+    "title": "Quantitative genetics of compositional traits",
+    "section": "What a good method should do",
+    "text": "What a good method should do\n\nScale invariance: results should not depend on the arbitrary total of a composition.\nPerturbation invariance: comparisons between individuals should not depend on multiplicative biases that are specific to a part but the same in every sample, such as the units chosen for each part.\nSubcompositional coherence: relationships between parts should not change when you analyze a subset of the parts instead of the whole.\nPermutation invariance: results should not depend on the order of the parts.\n\nComparing individuals by the log-ratio of two parts meets all four, which is why this book is built on log-ratios.",
     "crumbs": [
       "Preface"
     ]

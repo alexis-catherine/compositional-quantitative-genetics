@@ -301,7 +301,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a></li>
+  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
+  <ul class="collapse">
+  <li><a href="#why-compositions-are-tricky" id="toc-why-compositions-are-tricky" class="nav-link" data-scroll-target="#why-compositions-are-tricky">Why compositions are tricky</a></li>
+  <li><a href="#what-a-good-method-should-do" id="toc-what-a-good-method-should-do" class="nav-link" data-scroll-target="#what-a-good-method-should-do">What a good method should do</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -335,7 +339,9 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="preface" class="level1 unnumbered">
 <h1 class="unnumbered">Preface</h1>
-<p>Many traits are made of parts of a whole. In <a href="#fig-preface-setup" class="quarto-xref">Figure&nbsp;<span>1</span></a>, blood is the whole and the cell types are its parts. This book is about the genetics of traits like that.</p>
+<p>Compositions are everywhere. The cell types in a tissue, the fat, protein and water in a body, the food groups on a plate, the sleep stages in a night and the nutrients in a glass of milk are all parts of a whole.</p>
+<p>A <strong>composition</strong> is a set of parts that add up to a total. The total may be the same for every sample, like the 24 hours in a day, or it may vary, like the number of cells counted in a blood smear. Either way, the information is in the relative sizes of the parts. In <a href="#fig-preface-setup" class="quarto-xref">Figure&nbsp;<span>1</span></a>, blood is the whole and the cell types are its parts.</p>
+<p>This book is about the proper treatment of the genetics of traits like these.</p>
 <div id="fig-preface-setup" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Pie chart of a blood sample beside rows of its cells: red blood cells 32%, white blood cells 18%, platelets 50%, total 100%.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-preface-setup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -346,8 +352,28 @@ Figure&nbsp;1: A composition and its components. Seven red blood cells, four whi
 </figcaption>
 </figure>
 </div>
+<section id="why-compositions-are-tricky" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="why-compositions-are-tricky">Why compositions are tricky</h2>
+<ul>
+<li><strong>Closure creates correlations.</strong> Parts whose amounts are independent tend to become negatively correlated once they are expressed as shares of a total (<a href="https://doi.org/10.1029/jz065i012p04185">Chayes, 1960</a>).</li>
+<li><strong>Covariances depend on what was measured.</strong> The covariance between two parts changes with which other parts are in the dataset.</li>
+<li><strong>Covariance matrices are singular.</strong> The parts sum to a constant, so the last one is fixed by the others.</li>
+<li><strong>Parts cannot be exactly normal.</strong> Shares are bounded between 0 and 1, and a normal distribution is not.</li>
+</ul>
+<p><a href="01-what-is-compositional.html" class="quarto-xref"><span>1&nbsp; What makes a trait compositional</span></a> shows the first two with simulated data.</p>
+</section>
+<section id="what-a-good-method-should-do" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="what-a-good-method-should-do">What a good method should do</h2>
+<ul>
+<li><strong>Scale invariance:</strong> results should not depend on the arbitrary total of a composition.</li>
+<li><strong>Perturbation invariance:</strong> comparisons between individuals should not depend on multiplicative biases that are specific to a part but the same in every sample, such as the units chosen for each part.</li>
+<li><strong>Subcompositional coherence:</strong> relationships between parts should not change when you analyze a subset of the parts instead of the whole.</li>
+<li><strong>Permutation invariance:</strong> results should not depend on the order of the parts.</li>
+</ul>
+<p>Comparing individuals by the log-ratio of two parts meets all four, which is why this book is built on log-ratios.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
