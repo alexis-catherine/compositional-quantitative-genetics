@@ -1,5 +1,27 @@
 # Preface {.unnumbered}
 
-Many traits are made of parts of a whole. In @fig-preface-setup, blood is the whole and the cell types are its parts. This book is about the genetics of traits like that.
+Compositions are everywhere. The cell types in a tissue, the fat, protein and water in a body, the food groups on a plate, the sleep stages in a night and the nutrients in a glass of milk are all parts of a whole.
+
+A **composition** is a set of parts that add up to a total. The total may be the same for every sample, like the 24 hours in a day, or it may vary, like the number of cells counted in a blood smear. Either way, the information is in the relative sizes of the parts. In @fig-preface-setup, blood is the whole and the cell types are its parts.
+
+This book is about the proper treatment of the genetics of traits like these.
 
 ![A composition and its components. Seven red blood cells, four white blood cells and eleven platelets make up 32%, 18% and 50% of the sample. The shares must sum to 100%, so no part can change without at least one other changing.](images/fig-preface-setup.png){#fig-preface-setup fig-alt="Pie chart of a blood sample beside rows of its cells: red blood cells 32%, white blood cells 18%, platelets 50%, total 100%."}
+
+## Why compositions are tricky {.unnumbered}
+
+- **Closure creates correlations.** Parts whose amounts are independent tend to become negatively correlated once they are expressed as shares of a total ([Chayes, 1960](https://doi.org/10.1029/jz065i012p04185)).
+- **Covariances depend on what was measured.** The covariance between two parts changes with which other parts are in the dataset.
+- **Covariance matrices are singular.** The parts sum to a constant, so the last one is fixed by the others.
+- **Parts cannot be exactly normal.** Shares are bounded between 0 and 1, and a normal distribution is not.
+
+@sec-compositional shows the first two with simulated data.
+
+## What a good method should do {.unnumbered}
+
+- **Scale invariance:** results should not depend on the arbitrary total of a composition.
+- **Perturbation invariance:** comparisons between individuals should not depend on multiplicative biases that are specific to a part but the same in every sample, such as the units chosen for each part.
+- **Subcompositional coherence:** relationships between parts should not change when you analyze a subset of the parts instead of the whole.
+- **Permutation invariance:** results should not depend on the order of the parts.
+
+Comparing individuals by the log-ratio of two parts meets all four, which is why this book is built on log-ratios.
